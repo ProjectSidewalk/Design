@@ -64,6 +64,7 @@ The v2 logos are in [Logos/Logo_Horizontal/v2](Logos/Logo_Horizontal/v2) and [Lo
 - `*.ai`: the Illustrator masters.
 - `<name>.svg` and `<name>_<width>x<height>.png`: full color.
 - `Monochrome/<Color>/<name>_<Color>.svg` and `.png`: single color, in White, Black, Navy, Orange, Yellow and Green.
+- `PS_Logo_Horizontal_WhiteTile_648x204.png`: the full-color landscape logo on a white rounded tile, for email and anywhere else the background may turn dark (dark mode). The newsletter uses it.
 
 In the single-color versions, a thin transparent gap separates the wheel from the sidewalk below it, so the wheel still reads as a circle.
 
