@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar New Year raised-arm lantern riffs</title>
+<meta name="claude:search" content="Round 5 of the Project Sidewalk seasonal logo concept board. Six riffs on the Lunar New Year logo where the wheelchair rider's raised front arm carries a red lantern, compared with the shipped lantern on a pole. Each card shows the full-size logo, a small-size version and the 28 px navbar rendering, with pros and cons. Light page of logo cards, also called a design riff sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the shipped design as a wide reference card, then one card per riff: big logo beside its small-size version, the real 28 px navbar strip under them, then pros and cons. Same tokens as the round 4 board. */
+:root{
+  --bg:#f5f4f8; --surface:#ffffff; --ink:#2d2a3f; --muted:#5d5a72; --line:#dcd9e6;
+  --accent:#a83f22; --tile:#ffffff;
+  --pro:#14523a; --con:#7a2a12;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+    --accent:#f3a085; --tile:#f4f2f8; --pro:#9fe0c4; --con:#ffb9a3;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+  --accent:#f3a085; --tile:#f4f2f8; --pro:#9fe0c4; --con:#ffb9a3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 72px;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:800}
+h3{font-size:21px;font-weight:600}
+p{margin:0;text-wrap:pretty}
+.lede{max-width:66ch;color:var(--muted);font-size:19px}
+.prose{max-width:70ch}
+section,header.top{display:flex;flex-direction:column;gap:18px}
+.kicker{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+label.check{display:inline-flex;align-items:center;gap:8px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em}
+
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+@keyframes sway2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.anim .sway{transform-origin:0 0;animation:sway 2.4s ease-in-out infinite}
+.anim .sway2{transform-origin:0 0;animation:sway2 2.4s ease-in-out infinite;animation-delay:.3s}
+html.rm .anim .sway,html.rm .anim .sway2{animation:none}
+@media (prefers-reduced-motion: reduce){.anim .sway,.anim .sway2{animation:none}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card.ref{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;max-width:520px}
+/* the tile mocks the site's white surfaces, so its colours are fixed, not themed */
+.tile{background:var(--tile);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px;padding:46px 14px 12px;color:#5d5a72}
+.pair{display:flex;justify-content:center;gap:26px}
+.pair svg{width:132px;height:132px}
+svg.logo{overflow:visible;display:block}
+.tile figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px}
+.navstrip{display:flex;align-items:center;gap:9px;height:46px;padding:0 12px;border:1px solid #e6e3ee;border-radius:8px;background:#fff;color:#2d2a3f}
+.navstrip svg{width:28px;height:28px;flex:none}
+.word{font:800 13px/1 var(--display);letter-spacing:.09em;white-space:nowrap}
+.navstrip .tag{margin-left:auto;font-size:12px;color:#5d5a72;white-space:nowrap}
+.strips{display:grid;grid-template-columns:1fr;gap:6px}
+.cbody{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15.5px}
+.cbody .what{color:var(--muted)}
+.pc{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pc b{font-weight:700}
+.pc .pro b{color:var(--pro)} .pc .con b{color:var(--con)}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+footer{color:var(--muted);font-size:15px;max-width:80ch}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ps-s1" d="M443.21,670.94H140.75c4.41,127.01,55.2,242.18,136,329.16l213.93-213.92c-26.51-31.79-43.72-71.57-47.47-115.23Z"/><path id="ps-s2" d="M304.72,1027.93c86.84,80.14,201.49,130.49,327.9,134.88v-302.46c-43.06-3.69-82.32-20.53-113.89-46.42l-214.01,214Z"/><path id="ps-s3" d="M784.57,812.34c-31.9,26.83-71.96,44.24-115.93,48.01v302.46c127.33-4.43,242.76-55.43,329.81-136.59l-213.88-213.88Z"/><path id="ps-body" d="M882.37,783.41c4.8,23.05,24.55,37.18,39.06,37.18h104.98c22.47,0,40.85-18.38,40.85-40.85v-5.84c0-22.47-34.48-40.85-56.95-40.85h-11.49l60.17-251.51c1.21-14.81-4.05-29.42-14.41-40.06-10.37-10.64-24.86-16.26-39.67-15.45l-179.23,9.98,98.64-112.34c14.05-16,18.07-37.33,12.63-56.4-2.87-13.06-10.78-24.95-22.93-32.54-.37-.27-235.78-137.02-235.78-137.02-19.22-11.17-43.44-8.71-60.03,6.09l-114.99,102.57c-21.19,18.9-23.04,51.39-4.14,72.58,18.9,21.18,51.39,23.05,72.58,4.14l87.18-77.76,72.07,41.85-118.72,135.21c-.42.03-.79.11-1.25.12"/><path id="ps-head" d="M949.36,221.28c47.52,0,86.04-38.52,86.04-86.05s-38.52-86.05-86.04-86.05-86.05,38.53-86.05,86.05,38.52,86.05,86.05,86.05Z"/><path id="ps-w1" d="M702.94,729.85c-15.71,10.57-34.63,16.75-55,16.75-54.47,0-98.63-44.16-98.63-98.63,0-20.36,6.17-39.28,16.75-55l-121.66-121.66c-41.1,47.32-66.04,109.05-66.04,176.65,0,148.89,120.7,269.58,269.58,269.58,67.6,0,129.34-24.94,176.65-66.04l-121.66-121.66Z"/><path id="ps-w2" d="M592.28,566.54c15.84-10.85,35.01-17.21,55.66-17.21,54.47,0,98.63,44.16,98.63,98.63,0,20.66-6.36,39.82-17.21,55.66l121.59,121.59c41.42-47.4,66.57-109.37,66.57-177.26,0-148.89-120.7-269.58-269.58-269.58-67.89,0-129.86,25.15-177.26,66.57l121.59,121.59Z"/></defs></svg>
+<main>
+<header class="top">
+  <p class="kicker">Seasonal logos, round 5 · Lunar New Year</p>
+  <h1>The raised front arm carries the lantern</h1>
+  <p class="lede">Six riffs on the stance of the flag badge. The everyday arm still reaches back to the wheel. A second, front arm rises to the right of the head, on the side the rider faces, and its fist holds the lantern.</p>
+  <label class="check" for="rm"><input type="checkbox" id="rm"> Preview with reduced motion</label>
+</header>
+
+<section aria-labelledby="h-ref">
+  <h2 id="h-ref">What ships today</h2>
+  <div data-cards="ref"></div>
+</section>
+
+<section aria-labelledby="h-riffs">
+  <h2 id="h-riffs">The riffs</h2>
+  <p class="prose">In each card the left logo is the regular art and the right one is its small-size version, with a bigger lantern, a heavier pole and no fine detail. The strips show both at the real 28 px navbar size.</p>
+  <div class="grid" data-cards="riffs"></div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <h2 id="h-notes">Notes</h2>
+  <ul class="tight">
+    <li>Nothing rises more than about 200 logo units above the logo’s box, which is 4.3 px at navbar size, inside the 4.5 px of headroom the navbar has.</li>
+    <li>Lighting the way reaches 50 to 65 units past the right edge of the box, about 1.4 px at navbar size, toward the wordmark 9 px away. The other riffs pass it by 25 units at most.</li>
+    <li>The raised arm is drawn slimmer than the back arm, as in the flag badge. It is a stroke with round joints, so a designer’s pass could match the logo’s exact corner radii.</li>
+    <li>Lanterns and the pennant sway on the large logo and stop under <code>prefers-reduced-motion</code>. Held aloft does not move: a lantern on a rigid handle has nothing to swing from.</li>
+  </ul>
+</section>
+
+<footer>Built by <code>SidewalkDesign/Seasonal/src/gen5.py</code>. Each riff is saved in <code>Seasonal/round5/</code> as a full logo, a small-size logo and an overlay. Rounds 1 to 4 are untouched. Concept quality, not final art.</footer>
+</main>
+
+<script>
+const DATA = {"r4": {"name": "Lantern on a pole (round 4, ships today)", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><g><path stroke=\"#2d2a3f\" stroke-width=\"13\" stroke-linecap=\"round\" fill=\"none\" d=\"M548,276 Q440,60 270,-60\"/><g transform=\"translate(270 -60)\"><g class=\"sway\"><g transform=\"translate(-270 60)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M270,-60 V10\"/><g transform=\"translate(270 118)\"><ellipse rx=\"104.4\" ry=\"97.2\" fill=\"#d7352b\"/><ellipse rx=\"54.0\" ry=\"97.2\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"9.0\"/><path stroke=\"#a81f22\" stroke-width=\"9.0\" d=\"M0,-97.2 V97.2\"/><rect x=\"-46.8\" y=\"-115.2\" width=\"93.6\" height=\"25.2\" rx=\"7.2\" fill=\"#f2b632\"/><rect x=\"-46.8\" y=\"90.0\" width=\"93.6\" height=\"25.2\" rx=\"7.2\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"14.4\" stroke-linecap=\"round\" d=\"M0,118.8 V187.2 M-21.6,126.0 V172.8 M21.6,126.0 V172.8\"/></g></g></g></g></g></g>", "small": null}, "flag": {"name": "Flag pose", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1146,130 L800,-190\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1128,232 L1118,104\"/><circle cx=\"1118\" cy=\"104\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(800 -190)\"><g class=\"sway\"><g transform=\"translate(-800 190)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M800,-190 V-170\"/><g transform=\"translate(800 -68)\"><ellipse rx=\"92.8\" ry=\"86.4\" fill=\"#d7352b\"/><ellipse rx=\"48.0\" ry=\"86.4\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"8.0\"/><path stroke=\"#a81f22\" stroke-width=\"8.0\" d=\"M0,-86.4 V86.4\"/><rect x=\"-41.6\" y=\"-102.4\" width=\"83.2\" height=\"22.4\" rx=\"6.4\" fill=\"#f2b632\"/><rect x=\"-41.6\" y=\"80.0\" width=\"83.2\" height=\"22.4\" rx=\"6.4\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"12.8\" stroke-linecap=\"round\" d=\"M0,105.6 V166.4 M-19.2,112.0 V153.6 M19.2,112.0 V153.6\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1146,130 L800,-190\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1128,232 L1118,104\"/><circle cx=\"1118\" cy=\"104\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(800 -190)\"><g class=\"sway\"><g transform=\"translate(-800 190)\"><path stroke=\"#2d2a3f\" stroke-width=\"12\" d=\"M800,-190 V-178\"/><g transform=\"translate(800 -66)\"><ellipse rx=\"101.5\" ry=\"94.5\" fill=\"#d7352b\"/><rect x=\"-45.5\" y=\"-112.0\" width=\"91.0\" height=\"24.5\" rx=\"7.0\" fill=\"#f2b632\"/><rect x=\"-45.5\" y=\"87.5\" width=\"91.0\" height=\"24.5\" rx=\"7.0\" fill=\"#f2b632\"/></g></g></g></g></g>"}, "lead": {"name": "Lighting the way", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1132,166 L1284,-130\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1096,262 L1160,118\"/><circle cx=\"1160\" cy=\"118\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(1284 -130)\"><g class=\"sway\"><g transform=\"translate(-1284 130)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M1284,-130 V-104\"/><g transform=\"translate(1284 -34)\"><ellipse rx=\"63.8\" ry=\"59.4\" fill=\"#d7352b\"/><ellipse rx=\"33.0\" ry=\"59.4\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"5.5\"/><path stroke=\"#a81f22\" stroke-width=\"5.5\" d=\"M0,-59.4 V59.4\"/><rect x=\"-28.6\" y=\"-70.4\" width=\"57.2\" height=\"15.4\" rx=\"4.4\" fill=\"#f2b632\"/><rect x=\"-28.6\" y=\"55.0\" width=\"57.2\" height=\"15.4\" rx=\"4.4\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"8.8\" stroke-linecap=\"round\" d=\"M0,72.6 V114.4 M-13.2,77.0 V105.6 M13.2,77.0 V105.6\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1132,166 L1284,-130\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1096,262 L1160,118\"/><circle cx=\"1160\" cy=\"118\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(1284 -130)\"><g class=\"sway\"><g transform=\"translate(-1284 130)\"><path stroke=\"#2d2a3f\" stroke-width=\"12\" d=\"M1284,-130 V-118\"/><g transform=\"translate(1284 -32)\"><ellipse rx=\"78.3\" ry=\"72.9\" fill=\"#d7352b\"/><rect x=\"-35.1\" y=\"-86.4\" width=\"70.2\" height=\"18.9\" rx=\"5.4\" fill=\"#f2b632\"/><rect x=\"-35.1\" y=\"67.5\" width=\"70.2\" height=\"18.9\" rx=\"5.4\" fill=\"#f2b632\"/></g></g></g></g></g>"}, "aloft": {"name": "Held aloft", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1128,46 V-14\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1112,250 L1128,46\"/><circle cx=\"1128\" cy=\"46\" r=\"48\" fill=\"#2d2a3f\"/><path stroke=\"#f2b632\" stroke-width=\"13\" stroke-linecap=\"round\" d=\"M1128,-95 m-106,0 l-46,0\"/><path stroke=\"#f2b632\" stroke-width=\"13\" stroke-linecap=\"round\" d=\"M1128,-95 m-87,-60 l-38,-26\"/><path stroke=\"#f2b632\" stroke-width=\"13\" stroke-linecap=\"round\" d=\"M1128,-95 m87,-60 l38,-26\"/><path stroke=\"#f2b632\" stroke-width=\"13\" stroke-linecap=\"round\" d=\"M1128,-95 m106,0 l46,0\"/><path stroke=\"#f2b632\" stroke-width=\"13\" stroke-linecap=\"round\" d=\"M1128,-95 m-92,53 l-40,23\"/><path stroke=\"#f2b632\" stroke-width=\"13\" stroke-linecap=\"round\" d=\"M1128,-95 m92,53 l40,23\"/><g transform=\"translate(1128 -95)\"><ellipse rx=\"75.4\" ry=\"70.2\" fill=\"#d7352b\"/><ellipse rx=\"39.0\" ry=\"70.2\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"6.5\"/><path stroke=\"#a81f22\" stroke-width=\"6.5\" d=\"M0,-70.2 V70.2\"/><rect x=\"-33.8\" y=\"-83.2\" width=\"67.6\" height=\"18.2\" rx=\"5.2\" fill=\"#f2b632\"/><rect x=\"-33.8\" y=\"65.0\" width=\"67.6\" height=\"18.2\" rx=\"5.2\" fill=\"#f2b632\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"30\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1128,46 V-14\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1112,250 L1128,46\"/><circle cx=\"1128\" cy=\"46\" r=\"48\" fill=\"#2d2a3f\"/><path stroke=\"#f2b632\" stroke-width=\"22\" stroke-linecap=\"round\" d=\"M1128,-107 m-122,0 l-44,0\"/><path stroke=\"#f2b632\" stroke-width=\"22\" stroke-linecap=\"round\" d=\"M1128,-107 m-100,-70 l-36,-25\"/><path stroke=\"#f2b632\" stroke-width=\"22\" stroke-linecap=\"round\" d=\"M1128,-107 m100,-70 l36,-25\"/><path stroke=\"#f2b632\" stroke-width=\"22\" stroke-linecap=\"round\" d=\"M1128,-107 m122,0 l44,0\"/><path stroke=\"#f2b632\" stroke-width=\"22\" stroke-linecap=\"round\" d=\"M1128,-107 m-106,61 l-38,22\"/><path stroke=\"#f2b632\" stroke-width=\"22\" stroke-linecap=\"round\" d=\"M1128,-107 m106,61 l38,22\"/><g transform=\"translate(1128 -107)\"><ellipse rx=\"87.0\" ry=\"81.0\" fill=\"#d7352b\"/><rect x=\"-39.0\" y=\"-96.0\" width=\"78.0\" height=\"21.0\" rx=\"6.0\" fill=\"#f2b632\"/><rect x=\"-39.0\" y=\"75.0\" width=\"78.0\" height=\"21.0\" rx=\"6.0\" fill=\"#f2b632\"/></g></g>"}, "standard": {"name": "Standard with pennant", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1112,176 V-176 M1112,-162 H1242\"/><g transform=\"translate(1112 -114)\"><g class=\"sway2\"><g transform=\"translate(-1112 114)\"><path fill=\"#c8312b\" d=\"M1112,-168 L862,-114 L1112,-58 Z\"/><path fill=\"none\" stroke=\"#f2b632\" stroke-width=\"12\" stroke-linejoin=\"round\" d=\"M1104,-150 L936,-114 L1104,-76\"/></g></g></g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1126,236 L1112,108\"/><circle cx=\"1112\" cy=\"108\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(1242 -162)\"><g class=\"sway\"><g transform=\"translate(-1242 162)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M1242,-162 V-140\"/><g transform=\"translate(1242 -70)\"><ellipse rx=\"63.8\" ry=\"59.4\" fill=\"#d7352b\"/><ellipse rx=\"33.0\" ry=\"59.4\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"5.5\"/><path stroke=\"#a81f22\" stroke-width=\"5.5\" d=\"M0,-59.4 V59.4\"/><rect x=\"-28.6\" y=\"-70.4\" width=\"57.2\" height=\"15.4\" rx=\"4.4\" fill=\"#f2b632\"/><rect x=\"-28.6\" y=\"55.0\" width=\"57.2\" height=\"15.4\" rx=\"4.4\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"8.8\" stroke-linecap=\"round\" d=\"M0,72.6 V114.4 M-13.2,77.0 V105.6 M13.2,77.0 V105.6\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1112,176 V-176 M1112,-162 H1242\"/><g transform=\"translate(1112 -114)\"><g class=\"sway2\"><g transform=\"translate(-1112 114)\"><path fill=\"#c8312b\" d=\"M1112,-168 L862,-114 L1112,-58 Z\"/></g></g></g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1126,236 L1112,108\"/><circle cx=\"1112\" cy=\"108\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(1242 -162)\"><g class=\"sway\"><g transform=\"translate(-1242 162)\"><path stroke=\"#2d2a3f\" stroke-width=\"12\" d=\"M1242,-162 V-152\"/><g transform=\"translate(1242 -69)\"><ellipse rx=\"75.4\" ry=\"70.2\" fill=\"#d7352b\"/><rect x=\"-33.8\" y=\"-83.2\" width=\"67.6\" height=\"18.2\" rx=\"5.2\" fill=\"#f2b632\"/><rect x=\"-33.8\" y=\"65.0\" width=\"67.6\" height=\"18.2\" rx=\"5.2\" fill=\"#f2b632\"/></g></g></g></g></g>"}, "crossbar": {"name": "Crossbar pair", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1112,176 V-170 M962,-170 H1262\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1126,236 L1112,108\"/><circle cx=\"1112\" cy=\"108\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(962 -170)\"><g class=\"sway\"><g transform=\"translate(-962 170)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M962,-170 V-146\"/><g transform=\"translate(962 -94)\"><ellipse rx=\"47.6\" ry=\"44.3\" fill=\"#d7352b\"/><ellipse rx=\"24.6\" ry=\"44.3\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"4.1\"/><path stroke=\"#a81f22\" stroke-width=\"4.1\" d=\"M0,-44.3 V44.3\"/><rect x=\"-21.3\" y=\"-52.5\" width=\"42.6\" height=\"11.5\" rx=\"3.3\" fill=\"#f2b632\"/><rect x=\"-21.3\" y=\"41.0\" width=\"42.6\" height=\"11.5\" rx=\"3.3\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"6.6\" stroke-linecap=\"round\" d=\"M0,54.1 V85.3 M-9.8,57.4 V78.7 M9.8,57.4 V78.7\"/></g></g></g></g><g transform=\"translate(1262 -170)\"><g class=\"sway2\"><g transform=\"translate(-1262 170)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M1262,-170 V-146\"/><g transform=\"translate(1262 -94)\"><ellipse rx=\"47.6\" ry=\"44.3\" fill=\"#d7352b\"/><ellipse rx=\"24.6\" ry=\"44.3\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"4.1\"/><path stroke=\"#a81f22\" stroke-width=\"4.1\" d=\"M0,-44.3 V44.3\"/><rect x=\"-21.3\" y=\"-52.5\" width=\"42.6\" height=\"11.5\" rx=\"3.3\" fill=\"#f2b632\"/><rect x=\"-21.3\" y=\"41.0\" width=\"42.6\" height=\"11.5\" rx=\"3.3\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"6.6\" stroke-linecap=\"round\" d=\"M0,54.1 V85.3 M-9.8,57.4 V78.7 M9.8,57.4 V78.7\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1112,176 V-170 M962,-170 H1262\"/><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1126,236 L1112,108\"/><circle cx=\"1112\" cy=\"108\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(962 -170)\"><g class=\"sway\"><g transform=\"translate(-962 170)\"><path stroke=\"#2d2a3f\" stroke-width=\"11\" d=\"M962,-170 V-160\"/><g transform=\"translate(962 -96)\"><ellipse rx=\"58.0\" ry=\"54.0\" fill=\"#d7352b\"/><rect x=\"-26.0\" y=\"-64.0\" width=\"52.0\" height=\"14.0\" rx=\"4.0\" fill=\"#f2b632\"/><rect x=\"-26.0\" y=\"50.0\" width=\"52.0\" height=\"14.0\" rx=\"4.0\" fill=\"#f2b632\"/></g></g></g></g><g transform=\"translate(1262 -170)\"><g class=\"sway2\"><g transform=\"translate(-1262 170)\"><path stroke=\"#2d2a3f\" stroke-width=\"11\" d=\"M1262,-170 V-160\"/><g transform=\"translate(1262 -96)\"><ellipse rx=\"58.0\" ry=\"54.0\" fill=\"#d7352b\"/><rect x=\"-26.0\" y=\"-64.0\" width=\"52.0\" height=\"14.0\" rx=\"4.0\" fill=\"#f2b632\"/><rect x=\"-26.0\" y=\"50.0\" width=\"52.0\" height=\"14.0\" rx=\"4.0\" fill=\"#f2b632\"/></g></g></g></g></g>"}, "hand": {"name": "Lantern in hand", "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1095,245 L1220,70\"/><circle cx=\"1220\" cy=\"70\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(1220 95)\"><g class=\"sway\"><g transform=\"translate(-1220 -95)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M1220,95 V135\"/><g transform=\"translate(1220 215)\"><ellipse rx=\"72.5\" ry=\"67.5\" fill=\"#d7352b\"/><ellipse rx=\"37.5\" ry=\"67.5\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"6.2\"/><path stroke=\"#a81f22\" stroke-width=\"6.2\" d=\"M0,-67.5 V67.5\"/><rect x=\"-32.5\" y=\"-80.0\" width=\"65.0\" height=\"17.5\" rx=\"5.0\" fill=\"#f2b632\"/><rect x=\"-32.5\" y=\"62.5\" width=\"65.0\" height=\"17.5\" rx=\"5.0\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"10.0\" stroke-linecap=\"round\" d=\"M0,82.5 V130.0 M-15.0,87.5 V120.0 M15.0,87.5 V120.0\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#c8312b\"/><use href=\"#ps-s2\" fill=\"#f2b632\"/><use href=\"#ps-s3\" fill=\"#9e1f23\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g><g><path fill=\"none\" stroke=\"#2d2a3f\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M965,315 L1095,245 L1220,70\"/><circle cx=\"1220\" cy=\"70\" r=\"48\" fill=\"#2d2a3f\"/><g transform=\"translate(1220 95)\"><g class=\"sway\"><g transform=\"translate(-1220 -95)\"><path stroke=\"#2d2a3f\" stroke-width=\"12\" d=\"M1220,95 V125\"/><g transform=\"translate(1220 221)\"><ellipse rx=\"87.0\" ry=\"81.0\" fill=\"#d7352b\"/><rect x=\"-39.0\" y=\"-96.0\" width=\"78.0\" height=\"21.0\" rx=\"6.0\" fill=\"#f2b632\"/><rect x=\"-39.0\" y=\"75.0\" width=\"78.0\" height=\"21.0\" rx=\"6.0\" fill=\"#f2b632\"/></g></g></g></g></g>"}};
+const VB = '0 0 1296 1296';
+/** What each card says: one line on the idea, then a pro and a con. */
+const NOTES = {
+  r4: ['The lantern hangs from a pole that rises behind the rider. Nobody is holding it.', '', ''],
+  flag: ['The flag badge’s stance. The pole leans back over the head and the lantern hangs where the flag flew.',
+    'Closest to the badge, and the big lantern stays clear of the head and arm.', 'The tallest riff, and at 28 px the lantern sits close above the head.'],
+  lead: ['A short stick held out ahead, with the lantern dangling in front of the rider.',
+    'Reads as lighting the path forward, and it adds little height.', 'The lantern is small and pokes past the right edge toward the wordmark.'],
+  aloft: ['The arm is thrust up and the lantern is held high on a short handle, with gold rays.',
+    'The strongest gesture, and the rays still show at 28 px.', 'Upright on a handle it looks more like a torch than a hanging lantern, and it has no tassel or sway.'],
+  standard: ['An upright pole. A red and gold pennant streams back over the head and the lantern hangs out in front.',
+    'Festive, and the pennant shows which way the rider is moving.', 'Two things on one pole. At 28 px the lantern shrinks to a dot beside the pennant.'],
+  crossbar: ['A raised pole with a crossbar and a lantern at each end.',
+    'Symmetrical, and paired lanterns are a familiar New Year sight.', 'The lanterns are the smallest of the set and at 28 px the T shape reads before they do.'],
+  hand: ['No pole. The fist is raised forward and the lantern swings from it on a cord.',
+    'The simplest silhouette and the lowest, with nothing above the fist.', 'The lantern overlaps the forearm, and the arm is less raised than in the flag badge.'],
+};
+/**
+ * Logo SVG markup for one rendering.
+ * @param {string} inner the variant's inner SVG
+ * @param {string} label accessible name, or '' to hide it from the accessibility tree
+ * @param {boolean} [anim] whether lanterns sway
+ * @returns {string}
+ */
+const logo = (inner, label, anim) =>
+  `<svg class="logo${anim ? ' anim' : ''}" viewBox="${VB}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${inner}</svg>`;
+const strip = (inner, tag) => `<div class="navstrip">${logo(inner, '')}<span class="word">PROJECT SIDEWALK</span><span class="tag">${tag}</span></div>`;
+/** @param {string} id key in DATA @returns {string} one card */
+function card(id) {
+  const d = DATA[id], [what, pro, con] = NOTES[id];
+  const pair = d.small
+    ? `<figure>${logo(d.svg, d.name + ', regular art', true)}<figcaption>Regular</figcaption></figure><figure>${logo(d.small, d.name + ', small-size art', true)}<figcaption>Small-size</figcaption></figure>`
+    : `<figure>${logo(d.svg, d.name, true)}<figcaption>One size, no small version</figcaption></figure>`;
+  const strips = d.small ? strip(d.svg, 'regular at 28 px') + strip(d.small, 'small-size at 28 px') : strip(d.svg, 'at 28 px');
+  const pc = pro ? `<ul class="pc"><li class="pro"><b>For:</b> ${pro}</li><li class="con"><b>Against:</b> ${con}</li></ul>` : '';
+  return `<article class="card${id === 'r4' ? ' ref' : ''}"><div class="tile"><div class="pair">${pair}</div><div class="strips">${strips}</div></div>
+    <div class="cbody"><h3>${d.name}</h3><p class="what">${what}</p>${pc}</div></article>`;
+}
+document.querySelector('[data-cards="ref"]').innerHTML = card('r4');
+document.querySelector('[data-cards="riffs"]').innerHTML = Object.keys(DATA).filter((k) => k !== 'r4').map(card).join('');
+const rm = document.getElementById('rm');
+rm.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const apply = () => document.documentElement.classList.toggle('rm', rm.checked);
+rm.addEventListener('change', apply); apply();
+</script>
+</body>
+</html>

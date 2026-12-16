@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar New Year raised-arm lantern riffs</title>
+<meta name="claude:search" content="Round 5 of the Project Sidewalk seasonal logo concept board. Six riffs on the Lunar New Year logo where the wheelchair rider's raised front arm carries a red lantern, compared with the shipped lantern on a pole. Each card shows the full-size logo, a small-size version and the 28 px navbar rendering, with pros and cons. Light page of logo cards, also called a design riff sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the shipped design as a wide reference card, then one card per riff: big logo beside its small-size version, the real 28 px navbar strip under them, then pros and cons. Same tokens as the round 4 board. */
+:root{
+  --bg:#f5f4f8; --surface:#ffffff; --ink:#2d2a3f; --muted:#5d5a72; --line:#dcd9e6;
+  --accent:#a83f22; --tile:#ffffff;
+  --pro:#14523a; --con:#7a2a12;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+    --accent:#f3a085; --tile:#f4f2f8; --pro:#9fe0c4; --con:#ffb9a3;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+  --accent:#f3a085; --tile:#f4f2f8; --pro:#9fe0c4; --con:#ffb9a3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 72px;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:800}
+h3{font-size:21px;font-weight:600}
+p{margin:0;text-wrap:pretty}
+.lede{max-width:66ch;color:var(--muted);font-size:19px}
+.prose{max-width:70ch}
+section,header.top{display:flex;flex-direction:column;gap:18px}
+.kicker{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+label.check{display:inline-flex;align-items:center;gap:8px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em}
+
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+@keyframes sway2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.anim .sway{transform-origin:0 0;animation:sway 2.4s ease-in-out infinite}
+.anim .sway2{transform-origin:0 0;animation:sway2 2.4s ease-in-out infinite;animation-delay:.3s}
+html.rm .anim .sway,html.rm .anim .sway2{animation:none}
+@media (prefers-reduced-motion: reduce){.anim .sway,.anim .sway2{animation:none}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card.ref{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;max-width:520px}
+/* the tile mocks the site's white surfaces, so its colours are fixed, not themed */
+.tile{background:var(--tile);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px;padding:46px 14px 12px;color:#5d5a72}
+.pair{display:flex;justify-content:center;gap:26px}
+.pair svg{width:132px;height:132px}
+svg.logo{overflow:visible;display:block}
+.tile figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px}
+.navstrip{display:flex;align-items:center;gap:9px;height:46px;padding:0 12px;border:1px solid #e6e3ee;border-radius:8px;background:#fff;color:#2d2a3f}
+.navstrip svg{width:28px;height:28px;flex:none}
+.word{font:800 13px/1 var(--display);letter-spacing:.09em;white-space:nowrap}
+.navstrip .tag{margin-left:auto;font-size:12px;color:#5d5a72;white-space:nowrap}
+.strips{display:grid;grid-template-columns:1fr;gap:6px}
+.cbody{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15.5px}
+.cbody .what{color:var(--muted)}
+.pc{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pc b{font-weight:700}
+.pc .pro b{color:var(--pro)} .pc .con b{color:var(--con)}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+footer{color:var(--muted);font-size:15px;max-width:80ch}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>__DEFS__</defs></svg>
+<main>
+<header class="top">
+  <p class="kicker">Seasonal logos, round 5 · Lunar New Year</p>
+  <h1>The raised front arm carries the lantern</h1>
+  <p class="lede">Six riffs on the stance of the flag badge. The everyday arm still reaches back to the wheel. A second, front arm rises to the right of the head, on the side the rider faces, and its fist holds the lantern.</p>
+  <label class="check" for="rm"><input type="checkbox" id="rm"> Preview with reduced motion</label>
+</header>
+
+<section aria-labelledby="h-ref">
+  <h2 id="h-ref">What ships today</h2>
+  <div data-cards="ref"></div>
+</section>
+
+<section aria-labelledby="h-riffs">
+  <h2 id="h-riffs">The riffs</h2>
+  <p class="prose">In each card the left logo is the regular art and the right one is its small-size version, with a bigger lantern, a heavier pole and no fine detail. The strips show both at the real 28 px navbar size.</p>
+  <div class="grid" data-cards="riffs"></div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <h2 id="h-notes">Notes</h2>
+  <ul class="tight">
+    <li>Nothing rises more than about 200 logo units above the logo’s box, which is 4.3 px at navbar size, inside the 4.5 px of headroom the navbar has.</li>
+    <li>Lighting the way reaches 50 to 65 units past the right edge of the box, about 1.4 px at navbar size, toward the wordmark 9 px away. The other riffs pass it by 25 units at most.</li>
+    <li>The raised arm is drawn slimmer than the back arm, as in the flag badge. It is a stroke with round joints, so a designer’s pass could match the logo’s exact corner radii.</li>
+    <li>Lanterns and the pennant sway on the large logo and stop under <code>prefers-reduced-motion</code>. Held aloft does not move: a lantern on a rigid handle has nothing to swing from.</li>
+  </ul>
+</section>
+
+<footer>Built by <code>SidewalkDesign/Seasonal/src/gen5.py</code>. Each riff is saved in <code>Seasonal/round5/</code> as a full logo, a small-size logo and an overlay. Rounds 1 to 4 are untouched. Concept quality, not final art.</footer>
+</main>
+
+<script>
+const DATA = __DATA__;
+const VB = '__VB__';
+/** What each card says: one line on the idea, then a pro and a con. */
+const NOTES = {
+  r4: ['The lantern hangs from a pole that rises behind the rider. Nobody is holding it.', '', ''],
+  flag: ['The flag badge’s stance. The pole leans back over the head and the lantern hangs where the flag flew.',
+    'Closest to the badge, and the big lantern stays clear of the head and arm.', 'The tallest riff, and at 28 px the lantern sits close above the head.'],
+  lead: ['A short stick held out ahead, with the lantern dangling in front of the rider.',
+    'Reads as lighting the path forward, and it adds little height.', 'The lantern is small and pokes past the right edge toward the wordmark.'],
+  aloft: ['The arm is thrust up and the lantern is held high on a short handle, with gold rays.',
+    'The strongest gesture, and the rays still show at 28 px.', 'Upright on a handle it looks more like a torch than a hanging lantern, and it has no tassel or sway.'],
+  standard: ['An upright pole. A red and gold pennant streams back over the head and the lantern hangs out in front.',
+    'Festive, and the pennant shows which way the rider is moving.', 'Two things on one pole. At 28 px the lantern shrinks to a dot beside the pennant.'],
+  crossbar: ['A raised pole with a crossbar and a lantern at each end.',
+    'Symmetrical, and paired lanterns are a familiar New Year sight.', 'The lanterns are the smallest of the set and at 28 px the T shape reads before they do.'],
+  hand: ['No pole. The fist is raised forward and the lantern swings from it on a cord.',
+    'The simplest silhouette and the lowest, with nothing above the fist.', 'The lantern overlaps the forearm, and the arm is less raised than in the flag badge.'],
+};
+/**
+ * Logo SVG markup for one rendering.
+ * @param {string} inner the variant's inner SVG
+ * @param {string} label accessible name, or '' to hide it from the accessibility tree
+ * @param {boolean} [anim] whether lanterns sway
+ * @returns {string}
+ */
+const logo = (inner, label, anim) =>
+  `<svg class="logo${anim ? ' anim' : ''}" viewBox="${VB}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${inner}</svg>`;
+const strip = (inner, tag) => `<div class="navstrip">${logo(inner, '')}<span class="word">PROJECT SIDEWALK</span><span class="tag">${tag}</span></div>`;
+/** @param {string} id key in DATA @returns {string} one card */
+function card(id) {
+  const d = DATA[id], [what, pro, con] = NOTES[id];
+  const pair = d.small
+    ? `<figure>${logo(d.svg, d.name + ', regular art', true)}<figcaption>Regular</figcaption></figure><figure>${logo(d.small, d.name + ', small-size art', true)}<figcaption>Small-size</figcaption></figure>`
+    : `<figure>${logo(d.svg, d.name, true)}<figcaption>One size, no small version</figcaption></figure>`;
+  const strips = d.small ? strip(d.svg, 'regular at 28 px') + strip(d.small, 'small-size at 28 px') : strip(d.svg, 'at 28 px');
+  const pc = pro ? `<ul class="pc"><li class="pro"><b>For:</b> ${pro}</li><li class="con"><b>Against:</b> ${con}</li></ul>` : '';
+  return `<article class="card${id === 'r4' ? ' ref' : ''}"><div class="tile"><div class="pair">${pair}</div><div class="strips">${strips}</div></div>
+    <div class="cbody"><h3>${d.name}</h3><p class="what">${what}</p>${pc}</div></article>`;
+}
+document.querySelector('[data-cards="ref"]').innerHTML = card('r4');
+document.querySelector('[data-cards="riffs"]').innerHTML = Object.keys(DATA).filter((k) => k !== 'r4').map(card).join('');
+const rm = document.getElementById('rm');
+rm.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const apply = () => document.documentElement.classList.toggle('rm', rm.checked);
+rm.addEventListener('change', apply); apply();
+</script>
+</body>
+</html>
