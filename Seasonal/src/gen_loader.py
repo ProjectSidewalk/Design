@@ -15,17 +15,18 @@ loader reads on any background while the spokes keep their white.
 
 Seasonal loaders take their art from the same files as the season's navbar logo: the three panel colours (and the
 Pride fan) from the round-4/round-6 logo, extras that sit on the sidewalk (the sleigh's runner and bells, the sprout)
-from the same file, and the hat or Lunar New Year's arm and lantern from the shipped loader overlay. Every loader
-uses the overlays' padded viewBox (-80 -250 1456 1456), so the page places all of them with one CSS rule.
+from the same file, and the hat or Lunar New Year's arm and lantern from the overlay build_web_assets.py builds from
+round 4/6. Every loader uses the overlays' padded viewBox (-80 -250 1456 1456), so the page places all of them with
+one CSS rule.
 
-Usage:
-    python3 Seasonal/src/gen_loader.py <path to SidewalkWebpage checkout>
-        # writes Seasonal/loader/loader.svg, loader-<season>[-<year>].svg and preview.html
+build_web_assets.py writes these loaders into the webpage; run this directly to look at them first:
+    python3 Seasonal/src/gen_loader.py   # writes Seasonal/loader/loader.svg, loader-<season>[-<year>].svg, preview.html
 """
 import json
 import re
-import sys
 from pathlib import Path
+
+import build_web_assets
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "Animation/RotatingWheel/v4/loader.json"
@@ -34,18 +35,9 @@ OUT = ROOT / "Seasonal/loader"
 SEASONAL = ROOT / "Seasonal"
 VIEWBOX = "-80 -250 1456 1456"  # the shipped loader overlays' box; it leaves room above the head for hats
 
-# season id -> (navbar logo art, loader overlay in the webpage's public/images/seasonal/, or None)
-SEASONS = {
-    "christmas": ("round4/logo-christmas-santa-classic-small.svg", "loader-hat-santa.svg"),
-    "christmas-eve": ("round4/logo-christmas-sleigh-fan-small.svg", "loader-hat-santa.svg"),
-    "idpd": ("round4/logo-idpd-purple-santa-small.svg", "loader-hat-santa.svg"),
-    "new-year": ("round4/logo-newyear-party-gold-27-small.svg", "loader-hat-party-{year}.svg"),
-    "lunar-new-year": ("round6/logo-lunar-flagarm-bent.svg", "loader-hat-lantern.svg"),
-    "earth-day": ("round4/logo-earthday-sprout-bloom.svg", None),
-    "disability-pride": ("round4/logo-disability-pride.svg", None),
-    "halloween": ("round4/logo-halloween-witch-patched-buckle-orange-small.svg", "loader-hat-witch.svg"),
-}
-NEW_YEARS = range(2027, 2032)  # the party hat carries the year, as the navbar's does
+# Each season's navbar art and loader overlay (or None), as build_web_assets.py ships them; paths under round4/.
+SEASONS = build_web_assets.SEASONS
+NEW_YEARS = build_web_assets.NEW_YEARS  # the party hat carries the year, as the navbar's does
 ALWAYS_SHOWN_EXTRAS = {"christmas-eve"}  # seasons whose sidewalk extras don't fade with the panels
 
 CYCLE_FRAMES = 30
@@ -128,7 +120,7 @@ def season_art(logo_file):
     Returns the three panel fills in loader order (right, middle, left: the order they fade in), the Pride fan's
     base and segments if the logo has one, and the extras drawn after the wheel and before any hat.
     """
-    s = (SEASONAL / logo_file).read_text()
+    s = (build_web_assets.ROUND4 / logo_file).read_text()
     fan = re.findall(r'<path class="seg"[^>]*/>', s)
     base = re.search(r'<path fill="#595959"[^>]*/>', s) if fan else None
     fills = re.findall(r'<path fill="(#[0-9a-fA-F]{6})"', s)[:3]
@@ -140,10 +132,11 @@ def season_art(logo_file):
     return fills[::-1], (base.group(0) if base else None), fan, extras
 
 
-def overlay_inner(webpage, name):
-    """The body of a shipped loader overlay (its sway <style> included), unwrapped from its <svg>."""
-    s = (Path(webpage) / "public/images/seasonal" / name).read_text()
-    assert f'viewBox="{VIEWBOX}"' in s, f"{name} is not in the loader box"
+def overlay_inner(hat_file, year):
+    """A season's overlay (hat, or arm and lantern) with its sway <style>, unwrapped from its <svg>."""
+    src = (build_web_assets.ROUND4 / hat_file).read_text()
+    s = build_web_assets.loader_hat(build_web_assets.with_year(src, year) if year else src)
+    assert f'viewBox="{VIEWBOX}"' in s, f"{hat_file} is not in the loader box"
     return s[s.index(">", s.index("<svg")) + 1:s.rindex("</svg>")]
 
 
@@ -169,7 +162,7 @@ def fade_rule(cls, start, end):
             f"{{opacity:0}}{pct(end)},{pct(27)}{{opacity:1}}{pct(28)},100%{{opacity:0}}}}")
 
 
-def build(season=None, webpage=None, year=None):
+def build(season=None, year=None):
     """Build a loader SVG from the Lottie export and return its text: plain, or dressed for a season.
 
     Layers stack as in the comp (Lottie lists them top first): the sidewalk under the rider, then legs, body, arm,
@@ -265,7 +258,7 @@ def build(season=None, webpage=None, year=None):
 
     overlay = ""
     if season and SEASONS[season][1]:
-        overlay = overlay_inner(webpage, SEASONS[season][1].format(year=year))
+        overlay = overlay_inner(SEASONS[season][1], year)
 
     # Under reduced motion the loader is the static logo: everything shown, wheel and arm at rest.
     faders = ",".join([".p1", ".p2", ".p3", ".x"] + [f".f{k}" for k in range(len(fan) + 1)])
@@ -276,15 +269,15 @@ def build(season=None, webpage=None, year=None):
             f'<style>{"".join(css)}</style>{"".join(under)}{"".join(rider)}{overlay}</svg>\n')
 
 
-def outputs(webpage):
+def outputs():
     """Every loader file name with its SVG text: the plain one, then one per season (per year for New Year)."""
     yield "loader.svg", build()
     for season in SEASONS:
         if season == "new-year":
             for year in NEW_YEARS:
-                yield f"loader-{season}-{year}.svg", build(season, webpage, year)
+                yield f"loader-{season}-{year}.svg", build(season, year)
         else:
-            yield f"loader-{season}.svg", build(season, webpage)
+            yield f"loader-{season}.svg", build(season)
 
 
 # Preview cards: (file, title, when it shows). New Year differs only in the year, so one stands for all five.
@@ -333,10 +326,9 @@ figcaption{{display:flex;flex-direction:column;margin-top:8px}}figcaption span{{
 
 
 if __name__ == "__main__":
-    webpage = sys.argv[1]
     OUT.mkdir(parents=True, exist_ok=True)
     names = []
-    for name, svg in outputs(webpage):
+    for name, svg in outputs():
         (OUT / name).write_text(svg)
         names.append(name)
         print(f"wrote {name} ({len(svg)} bytes)")

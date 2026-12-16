@@ -2,7 +2,8 @@
 
 Reads the locked round-4 art in ../round4/ (round 6 for Lunar New Year) and writes to <webpage>/public/images/seasonal/:
   navbar-<season>.svg     the horizontal logo (icon + wordmark) with the seasonal icon, navbar-size hats
-  loader-hat-<season>.svg the hat (or Lunar New Year's raised arm and lantern) alone, laid over the animated loading WebP, with its own sway animation
+  loader-<season>.svg     the animated loading icon dressed for the season (gen_loader.py, issue #6195)
+and the plain loading icon to <webpage>/public/images/loader.svg.
 
 Every navbar file shares one viewBox (the horizontal logo's, padded by PAD), so one CSS rule sizes them all and the
 wordmark lands exactly where the plain PNG's does.
@@ -37,7 +38,7 @@ HAT_TOP = {'logo-christmas-santa-classic-small.svg': -57.5, 'logo-christmas-slei
 HAT_LIMIT = -36.0  # getBBox hat top after fitting; the painted top lands near -32, inside the 4.5px the bar has
 
 # season id -> navbar source art (small-size where it exists), loader hat overlay or None.
-# Loader hats are written once per hat (loader-hat-<hat>.svg); the server maps seasons onto them.
+# The loader overlay is drawn into the season's loader by gen_loader.py.
 SEASONS = {
   'christmas': ('logo-christmas-santa-classic-small.svg', 'overlay-hat-santa-classic.svg'),
   'christmas-eve': ('logo-christmas-sleigh-fan-small.svg', 'overlay-hat-santa-classic.svg'),
@@ -49,8 +50,6 @@ SEASONS = {
   'disability-pride': ('logo-disability-pride.svg', None),
   'halloween': ('logo-halloween-witch-patched-buckle-orange-small.svg', 'overlay-hat-witch-pb-orange.svg'),
 }
-HAT_NAMES = {'overlay-hat-santa-classic.svg': 'santa', 'overlay-hat-party-year.svg': 'party',
-             'overlay-hat-witch-pb-orange.svg': 'witch', '../round6/overlay-lunar-flagarm-bent.svg': 'lantern'}
 NEW_YEARS = range(2027, 2032)  # the party hat carries the year; one file per year
 
 # Same motion as the concept board; in its own <style> because the file is shown as an <img>.
@@ -95,7 +94,7 @@ def navbar(art, wordmark, animated=False):
 
 
 def loader_hat(overlay):
-  # Keeps the source's padded viewBox; the CSS places it with the same padding over the 1296-unit WebP frame.
+  # Keeps the source's padded viewBox, which gen_loader.py gives every loader.
   vb = re.search(r'viewBox="([^"]+)"', overlay).group(1)
   return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{SWAY_CSS}{inner(overlay)}</svg>\n'
 
@@ -108,19 +107,20 @@ def main(webpage):
   assert len(paths) == 21, len(paths)
   wordmark = ''.join(p for i, p in enumerate(paths) if i not in ICON_PATHS)
   written = []
-  for season, (art_file, hat_file) in SEASONS.items():
-    art = (ROUND4 / art_file).read_text()
-    hat = (ROUND4 / hat_file).read_text() if hat_file else None
-    hat_name = HAT_NAMES.get(hat_file)
-    art = fit_hat(art, art_file)
-    variants = [(f'-{y}', with_year(art, y), hat and with_year(hat, y)) for y in NEW_YEARS] \
-      if season == 'new-year' else [('', art, hat)]
-    for suffix, a, h in variants:
+  for season, (art_file, _) in SEASONS.items():
+    art = fit_hat((ROUND4 / art_file).read_text(), art_file)
+    variants = [(f'-{y}', with_year(art, y)) for y in NEW_YEARS] if season == 'new-year' else [('', art)]
+    for suffix, a in variants:
       written.append(f'navbar-{season}{suffix}.svg')
       (out / written[-1]).write_text(navbar(a, wordmark, season in ANIMATED_NAVBAR))
-      if h and f'loader-hat-{hat_name}{suffix}.svg' not in written:
-        written.append(f'loader-hat-{hat_name}{suffix}.svg')
-        (out / written[-1]).write_text(loader_hat(h))
+  import gen_loader  # imports this module, so not at the top
+  for name, svg in gen_loader.outputs():
+    if name == 'loader.svg':
+      (out.parent / name).write_text(svg)
+      written.append(f'../{name}')
+    else:
+      (out / name).write_text(svg)
+      written.append(name)
   print('\n'.join(written))
 
 
