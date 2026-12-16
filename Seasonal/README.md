@@ -21,7 +21,7 @@ about 48px.
 | Christmas | Dec 1–25 | `logo-christmas-santa-classic(-small).svg` |
 | Christmas Eve + Day | Dec 24–25 | `logo-christmas-sleigh-fan(-small).svg` |
 | Intl Day of Persons with Disabilities | Dec 3 | `logo-idpd-purple-santa(-small).svg` |
-| New Year | Dec 26–Jan 2 | `logo-newyear-party-gold-27(-small).svg` (year substituted per year) |
+| New Year | Dec 26–Jan 2 | `logo-newyear-party-gold-27(-small).svg` (year substituted per year in the loaders only) |
 | Lunar New Year | Eve to day 3 | `logo-lunar-lantern-pole.svg` |
 | Earth Day | Apr 20–22 | `logo-earthday-sprout-bloom.svg` |
 | Disability Pride | Jul 20–26 | `logo-disability-pride.svg` (colours from the Wikimedia Commons flag file) |
@@ -31,5 +31,7 @@ about 48px.
 
 `python3 src/build_web_assets.py <path to a SidewalkWebpage checkout>` writes `public/images/seasonal/` there: a
 navbar logo per season (the horizontal logo with the seasonal icon, hats scaled to fit the navbar) and the hats laid
-over the loading animation. Re-run it after changing any shipped design, and extend its `NEW_YEARS` (plus
-`SeasonalTheme` in the webpage) before 2032.
+over the loading animation. The New Year loaders are one per year, with the year on the hat; the navbar has one New
+Year file, since its small hat has no digits. Re-run it after changing any shipped design, and extend its `NEW_YEARS`
+(plus `SeasonalTheme` in the webpage) before 2032. The script never deletes: when it stops writing a file, remove that
+file from the webpage by hand.

@@ -37,7 +37,7 @@ VIEWBOX = "-80 -250 1456 1456"  # the shipped loader overlays' box; it leaves ro
 
 # Each season's navbar art and loader overlay (or None), as build_web_assets.py ships them; paths under round4/.
 SEASONS = build_web_assets.SEASONS
-NEW_YEARS = build_web_assets.NEW_YEARS  # the party hat carries the year, as the navbar's does
+NEW_YEARS = build_web_assets.NEW_YEARS  # the party hat carries the year; the navbar's small hat does not
 ALWAYS_SHOWN_EXTRAS = {"christmas-eve"}  # seasons whose sidewalk extras don't fade with the panels
 
 CYCLE_FRAMES = 30
