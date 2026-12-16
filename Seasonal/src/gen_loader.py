@@ -46,6 +46,7 @@ SEASONS = {
     "halloween": ("round4/logo-halloween-witch-patched-buckle-orange-small.svg", "loader-hat-witch.svg"),
 }
 NEW_YEARS = range(2027, 2032)  # the party hat carries the year, as the navbar's does
+ALWAYS_SHOWN_EXTRAS = {"christmas-eve"}  # seasons whose sidewalk extras don't fade with the panels
 
 CYCLE_FRAMES = 30
 CYCLE_S = 1.0
@@ -254,9 +255,11 @@ def build(season=None, webpage=None, year=None):
 
     static("Head")
 
-    # Extras (the sleigh's runner and bells, the sprout) sit over the rider as in the navbar logo, and arrive with the
-    # last panel.
-    if extras.strip():
+    # Extras sit over the rider as in the navbar logo. The sleigh's runner and bells stay put (Jon, 2026-12-16: the
+    # sleigh is always visible, so the rider rides it while its panels fill); the sprout arrives with the last panel.
+    if extras.strip() and season in ALWAYS_SHOWN_EXTRAS:
+        rider.append(f"<g>{extras}</g>")
+    elif extras.strip():
         rider.append(f'<g class="x">{extras}</g>')
         css.append(fade_rule("x", 14, 22))
 
