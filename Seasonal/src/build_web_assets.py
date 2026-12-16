@@ -2,7 +2,7 @@
 
 Reads the locked round-4 art in ../round4/ (round 6 for Lunar New Year) and writes to <webpage>/public/images/seasonal/:
   navbar-<season>.svg     the horizontal logo (icon + wordmark) with the seasonal icon, navbar-size hats
-  loader-hat-<season>.svg the hat alone, laid over the animated loading WebP, with its own sway animation
+  loader-hat-<season>.svg the hat (or Lunar New Year's raised arm and lantern) alone, laid over the animated loading WebP, with its own sway animation
 
 Every navbar file shares one viewBox (the horizontal logo's, padded by PAD), so one CSS rule sizes them all and the
 wordmark lands exactly where the plain PNG's does.
@@ -44,13 +44,13 @@ SEASONS = {
   'idpd': ('logo-idpd-purple-santa-small.svg', 'overlay-hat-santa-classic.svg'),
   'new-year': ('logo-newyear-party-gold-27-small.svg', 'overlay-hat-party-year.svg'),
   # Jon's pick (2026-12-16): the flag mark's raised arm holding a 45-degree bent pole, the shipped lantern on it.
-  'lunar-new-year': ('../round6/logo-lunar-flagarm-bent.svg', None),
+  'lunar-new-year': ('../round6/logo-lunar-flagarm-bent.svg', '../round6/overlay-lunar-flagarm-bent.svg'),
   'earth-day': ('logo-earthday-sprout-bloom.svg', None),
   'disability-pride': ('logo-disability-pride.svg', None),
   'halloween': ('logo-halloween-witch-patched-buckle-orange-small.svg', 'overlay-hat-witch-pb-orange.svg'),
 }
 HAT_NAMES = {'overlay-hat-santa-classic.svg': 'santa', 'overlay-hat-party-year.svg': 'party',
-             'overlay-hat-witch-pb-orange.svg': 'witch'}
+             'overlay-hat-witch-pb-orange.svg': 'witch', '../round6/overlay-lunar-flagarm-bent.svg': 'lantern'}
 NEW_YEARS = range(2027, 2032)  # the party hat carries the year; one file per year
 
 # Same motion as the concept board; in its own <style> because the file is shown as an <img>.

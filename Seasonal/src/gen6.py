@@ -106,6 +106,13 @@ def bent_variant(angle=45, reach=300, tip=(360, -60)):
     return rider(pole_g + shipped_lantern(tx, ty) + arm), (tx, ty)
 
 
+def bent_overlay(angle=45, reach=300, tip=(360, -60)):
+    """Just the raised arm, bent pole and lantern of bent_variant, for laying over the animated loading icon, whose
+    torso and head hold still while the back arm pushes the wheel."""
+    full, _ = bent_variant(angle, reach, tip)
+    return full[len(rider()):]
+
+
 VARIANTS = {
     'lunar-flagarm-full': ('Flag arm, full-length pole', 0.0),
 }
@@ -130,6 +137,10 @@ if __name__ == '__main__':
         print(f'{vid}: cord hangs from ({tip[0]:.0f}, {tip[1]:.0f})')
     if '--write' in sys.argv:
         OUT.mkdir(exist_ok=True)
+        p = OUT / 'overlay-lunar-flagarm-bent.svg'
+        if not p.exists() or '--force' in sys.argv:
+            p.write_text(standalone(bent_overlay(*BENT['lunar-flagarm-bent'][1]),
+                                    'Overlay only: raised arm, bent pole and lantern').replace('-80 -420 1456 1620', VB_PAD))
         for vid, (label, inner, _) in built.items():
             p = OUT / f'logo-{vid}.svg'
             assert not p.exists() or '--force' in sys.argv, p
