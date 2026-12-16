@@ -1,6 +1,6 @@
 """Builds the seasonal logo assets that SidewalkWebpage serves (issue ProjectSidewalk/SidewalkWebpage#6185).
 
-Reads the locked round-4 art in ../round4/ and writes to <webpage>/public/images/seasonal/:
+Reads the locked round-4 art in ../round4/ (round 6 for Lunar New Year) and writes to <webpage>/public/images/seasonal/:
   navbar-<season>.svg     the horizontal logo (icon + wordmark) with the seasonal icon, navbar-size hats
   loader-hat-<season>.svg the hat alone, laid over the animated loading WebP, with its own sway animation
 
@@ -43,7 +43,8 @@ SEASONS = {
   'christmas-eve': ('logo-christmas-sleigh-fan-small.svg', 'overlay-hat-santa-classic.svg'),
   'idpd': ('logo-idpd-purple-santa-small.svg', 'overlay-hat-santa-classic.svg'),
   'new-year': ('logo-newyear-party-gold-27-small.svg', 'overlay-hat-party-year.svg'),
-  'lunar-new-year': ('logo-lunar-lantern-pole.svg', None),
+  # Jon's pick (2026-12-16): the flag mark's raised arm holding a 45-degree bent pole, the shipped lantern on it.
+  'lunar-new-year': ('../round6/logo-lunar-flagarm-bent.svg', None),
   'earth-day': ('logo-earthday-sprout-bloom.svg', None),
   'disability-pride': ('logo-disability-pride.svg', None),
   'halloween': ('logo-halloween-witch-patched-buckle-orange-small.svg', 'overlay-hat-witch-pb-orange.svg'),
