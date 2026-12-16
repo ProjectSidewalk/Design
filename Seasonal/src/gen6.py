@@ -80,8 +80,40 @@ def variant(top_t):
     return rider(pole_g + shipped_lantern(*tip) + arm), tip
 
 
+# The fist's centre in flag units (centre of the arm's rounded end), where a re-angled pole pivots.
+GRIP_F = (137.9, 113.6)
+FOOT_LEN = 36 * K      # how far the pole's butt shows below the fist, as in the flag mark
+POLE_W = POLE_W_F * K
+
+
+def bent_variant(angle=45, reach=300, tip=(360, -60)):
+    """The flag arm with a re-angled, bent pole: it leaves the fist `angle` degrees above horizontal, leaning back
+    over the rider, then curves (a quadratic, like the shipped pole) to `tip`, where the shipped lantern hangs.
+
+    `reach` is how far along the starting direction the curve's control point sits; a longer reach makes the bend
+    sharper and higher.
+    """
+    import math
+    gx, gy = to_logo(*GRIP_F)
+    ux, uy = -math.cos(math.radians(angle)), -math.sin(math.radians(angle))   # up and back
+    cx, cy = gx + ux * reach, gy + uy * reach
+    fx, fy = gx - ux * FOOT_LEN, gy - uy * FOOT_LEN
+    tx, ty = tip
+    pole_g = (f'<path stroke="{NAVY}" stroke-width="{POLE_W:.1f}" stroke-linecap="round" fill="none" '
+              f'd="M{fx:.1f},{fy:.1f} L{gx:.1f},{gy:.1f} Q{cx:.1f},{cy:.1f} {tx},{ty}"/>'
+              f'<circle cx="{tx}" cy="{ty}" r="{FINIAL_R_F * K:.1f}" fill="{NAVY}"/>')
+    arm = f'<g transform="{FLAG_XF}" fill="{NAVY}"><path d="{ARM}"/></g>'
+    return rider(pole_g + shipped_lantern(tx, ty) + arm), (tx, ty)
+
+
 VARIANTS = {
     'lunar-flagarm-full': ('Flag arm, full-length pole', 0.0),
+}
+
+# Jon (2026-12-16): lean the pole back to about 45 degrees over the rider and bring back the shipped pole's bend.
+BENT = {
+    'lunar-flagarm-bent': ('Flag arm, 45° bent pole', (45, 300, (360, -60))),
+    'lunar-flagarm-bent-high': ('Flag arm, 45° pole, higher arch', (45, 360, (330, -100))),
 }
 
 
@@ -93,6 +125,7 @@ def standalone(inner, title):
 
 if __name__ == '__main__':
     built = {vid: (label, *variant(t)) for vid, (label, t) in VARIANTS.items()}
+    built |= {vid: (label, *bent_variant(*args)) for vid, (label, args) in BENT.items()}
     for vid, (label, inner, tip) in built.items():
         print(f'{vid}: cord hangs from ({tip[0]:.0f}, {tip[1]:.0f})')
     if '--write' in sys.argv:
