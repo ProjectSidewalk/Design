@@ -23,8 +23,9 @@ SCALE = 16.0 / 86.05
 TX, TY = 150.9 - 949.36 * SCALE, 16.0 - 135.23 * SCALE
 ICON_PATHS = range(15, 21)  # paths 15-20 of the horizontal file are the icon; 0-14 are the wordmark
 W, H = 797.318, 207.581
-# The navbar is 38px tall around a 28px logo (40px in the landing page's 50px bar), so a hat has 5px above the logo
-# before it leaves the header, which on prod sits at the very top of the window. 37 units is 5px at 28px; the left pad
+# The navbar is 38px tall, border included, around a 28px logo (40px in the landing page's 50px bar, which the page CSS
+# nudges down 2px), so a hat has 4.5px above the logo before it leaves the header, which on prod sits at the very top
+# of the window. 37 units is 5px at 28px, but HAT_LIMIT keeps the painted hats to about 32 units (4.3px); the left pad
 # is for the sleigh runners.
 PAD = dict(top=37, left=16, right=0, bottom=0)
 HEAD_CX, HEAD_CY = 949.36, 135.23  # head centre in the 1296-unit icon
@@ -33,7 +34,7 @@ HEAD_TOP_H = 0.0  # head top in horizontal-logo units
 HAT_TOP = {'logo-christmas-santa-classic-small.svg': -57.5, 'logo-christmas-sleigh-fan-small.svg': -57.5,
            'logo-idpd-purple-santa-small.svg': -57.5, 'logo-newyear-party-gold-27-small.svg': -74.9,
            'logo-halloween-witch-patched-buckle-orange-small.svg': -103.9}
-HAT_LIMIT = -36.0  # hat top after fitting, a unit inside PAD
+HAT_LIMIT = -36.0  # getBBox hat top after fitting; the painted top lands near -32, inside the 4.5px the bar has
 
 # season id -> navbar source art (small-size where it exists), loader hat overlay or None.
 # Loader hats are written once per hat (loader-hat-<hat>.svg); the server maps seasons onto them.
