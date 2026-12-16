@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sidewalk seasonal easter eggs, round 3</title>
+<meta name="claude:search" content="Round 3 of a concept board of seasonal logo decorations for Project Sidewalk, the crowdsourced sidewalk accessibility mapping project. Compare five Santa hats, four witch hats, four party hats, lantern ideas and awareness-day sidewalk colors on a mock site header, at 28 px navbar size and on a spinning loading icon with hats that sway. Light page of animated SVG logo mockups with a variant switcher; also called holiday easter eggs or seasonal doodles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one live "site" stage up top that every card can push itself into; below it one section per occasion, each a grid of variant cards showing large logo, loading icon and the 28 px navbar rendering. */
+:root{
+  --bg:#f5f4f8; --surface:#ffffff; --ink:#2d2a3f; --muted:#5d5a72; --line:#dcd9e6;
+  --accent:#a83f22; --tile:#ffffff;
+  --rec-bg:#d6efe4; --rec-ink:#14523a; --maybe-bg:#fdeec7; --maybe-ink:#664600; --fixed-bg:#fbdcd2; --fixed-ink:#7a2a12;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+    --accent:#f3a085; --tile:#f4f2f8;
+    --rec-bg:#1d4a39; --rec-ink:#c9f0df; --maybe-bg:#514010; --maybe-ink:#fbe6ad; --fixed-bg:#5a2616; --fixed-ink:#ffd8cb;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+  --accent:#f3a085; --tile:#f4f2f8;
+  --rec-bg:#1d4a39; --rec-ink:#c9f0df; --maybe-bg:#514010; --maybe-ink:#fbe6ad; --fixed-bg:#5a2616; --fixed-ink:#ffd8cb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 72px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:800}
+h3{font-size:21px;font-weight:600}
+h4{font-size:18px;font-weight:600}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);font-size:19px}
+.prose{max-width:70ch;display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:20px}
+.kicker{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header.top{display:flex;flex-direction:column;gap:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.picks li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+.chip{display:inline-block;white-space:nowrap;border-radius:6px;padding:2px 8px;font:700 13px/1.5 var(--body);vertical-align:middle}
+.chip.rec{background:var(--rec-bg);color:var(--rec-ink)}
+.chip.maybe{background:var(--maybe-bg);color:var(--maybe-ink)}
+.chip.fixed{background:var(--fixed-bg);color:var(--fixed-ink)}
+
+/* ---- stage: a mock of the real site, so its colors are fixed, not themed ---- */
+.stagewrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.stage{position:relative;border-radius:10px;overflow:hidden;border:1px solid #cfcbdc;background:#fff}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nav{display:flex;align-items:center;gap:9px;height:64px;padding:0 18px;background:#fff;color:#2d2a3f;border-bottom:1px solid #e6e3ee}
+.navlogo{display:block;width:28px;height:28px;flex:none}
+svg.logo{overflow:visible;display:block}
+.navlogo svg{width:28px;height:28px}
+.word{font:800 15px/1 var(--display);letter-spacing:.09em;white-space:nowrap}
+.links{margin-left:auto;display:flex;gap:18px;font-size:15px;color:#4d4a63;white-space:nowrap;overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:34px 28px;background:linear-gradient(160deg,#2d2a3f 0%,#3a3556 100%);color:#fff;min-height:250px}
+.hero .h{font:800 clamp(24px,4vw,36px)/1.1 var(--display);max-width:14ch;text-wrap:balance}
+.hero .s{margin-top:10px;color:#d9d6e8;max-width:34ch;font-size:16px}
+.cta{display:inline-block;margin-top:16px;background:#78c8aa;color:#1d2b25;font-weight:700;border-radius:8px;padding:9px 16px;font-size:15px}
+.herotiles{display:flex;gap:14px;flex-wrap:wrap}
+.loadtile{background:#fff;color:#2d2a3f;border-radius:14px;padding:38px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;flex:none}
+.loadtile svg{width:132px;height:132px}
+.stagenote{font-size:15px;color:var(--muted)}
+.controls{display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:8px}
+.pillgroups{display:flex;flex-wrap:wrap;gap:10px 18px}
+.pg{display:flex;flex-direction:column;gap:5px}
+.pg span{font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.pg div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;cursor:pointer}
+.pill,.btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:15px}
+.pill:hover,.btn:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+input[type=date]{font:inherit;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+label.check{display:inline-flex;align-items:center;gap:8px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+output{font-weight:700}
+
+/* ---- motion: wheel spin and segment fade on the loader, hat sway wherever .anim is set ---- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes segfade{0%,100%{opacity:.12}28%,82%{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(8deg)}}
+@keyframes sway2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+.loader .wheel{transform-origin:648px 648px;animation:spin 2.4s linear infinite}
+.loader .seg{animation:segfade 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * .16s)}
+.anim .sway{transform-origin:0 0;animation:sway 2.4s ease-in-out infinite}
+.anim .sway2{transform-origin:0 0;animation:sway2 2.4s ease-in-out infinite;animation-delay:.3s}
+html.rm .loader .wheel,html.rm .loader .seg,html.rm .anim .sway,html.rm .anim .sway2{animation:none}
+@media (prefers-reduced-motion: reduce){.loader .wheel,.loader .seg,.anim .sway,.anim .sway2{animation:none}}
+
+/* ---- cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card.rec{border-color:#3fa37d;box-shadow:0 0 0 2px #3fa37d inset}
+.tile{background:var(--tile);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:44px 14px 12px;color:#5d5a72}
+.tile .pair{display:flex;justify-content:center;gap:14px}
+.tile .pair svg{width:138px;height:138px}
+.tile figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px}
+.navstrip{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border:1px solid #e6e3ee;border-radius:8px;background:#fff;color:#2d2a3f}
+.navstrip svg{width:28px;height:28px;flex:none}
+.navstrip .word{font-size:13px}
+.navstrip .alt{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:#5d5a72;white-space:nowrap}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1;font-size:15.5px}
+.cbody .row{justify-content:space-between}
+.cbody .build{color:var(--muted);font-size:14.5px}
+.cbody .btn{margin-top:auto;align-self:flex-start}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+code{font-family:var(--mono);font-size:.9em}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #8884;vertical-align:-3px;margin-right:8px}
+
+/* ---- navbar size comparison ---- */
+.sizes{background:var(--tile);color:#2d2a3f;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
+.sizes table{min-width:620px;font-size:14px}
+.sizes th,.sizes td{border-bottom:1px solid #e6e3ee;padding:22px 14px 10px 0;vertical-align:bottom}
+.sizes thead th{color:#5d5a72;padding-top:0}
+.sizes svg{display:inline-block;vertical-align:bottom}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.two>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+footer{color:var(--muted);font-size:14.5px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>__DEFS__</defs></svg>
+<main>
+
+<header class="top">
+  <p class="kicker">Round 3 · riffs on your round-1 picks · drawn 15 Dec 2026</p>
+  <h1>Seasonal easter eggs, round 3</h1>
+  <p class="lede">Five Santa hats, four witch hats, four party hats, four lantern ideas and the awareness-day sidewalks, each shown large, as the loading icon, and at the real 28 px navbar size. The rider faces right, so every hat tip and tassel trails back to the left.</p>
+  <ul class="picks" aria-label="My pick per occasion">
+    <li><b>Christmas</b> classic floppy</li>
+    <li><b>Halloween</b> crooked tip</li>
+    <li><b>New Year</b> striped, with pompom</li>
+    <li><b>3 Dec</b> purple sidewalk under the hat</li>
+    <li><b>Disability Pride</b> five colors on charcoal</li>
+    <li><b>Earth Day</b> sprout through a crack</li>
+    <li><b>Lunar New Year</b> lantern on a pole</li>
+  </ul>
+</header>
+
+<section aria-labelledby="h-prev">
+  <h2 id="h-prev">Live preview</h2>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div id="site" role="img" aria-label="Mock of the Project Sidewalk header and landing page">
+        <div class="nav"><span class="navlogo" id="navlogo"></span><span class="word">PROJECT SIDEWALK</span><span class="links"><span>Explore</span><span>Validate</span><span>Gallery</span><span>Data</span></span></div>
+        <div class="hero">
+          <div><p class="h">Let’s create a path for everyone</p><p class="s">Explore streets virtually and label what helps or blocks people on the sidewalk.</p><span class="cta">Start exploring</span></div>
+          <div class="herotiles">
+            <div class="loadtile"><span id="biglogo"></span><span>Logo</span></div>
+            <div class="loadtile"><span id="loader"></span><span>Loading…</span></div>
+          </div>
+        </div>
+      </div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+    </div>
+    <p class="stagenote" id="stagenote" aria-live="polite"></p>
+    <div class="controls">
+      <fieldset>
+        <legend>Preview a decoration (★ marks my pick)</legend>
+        <div class="pillgroups" id="pills"></div>
+      </fieldset>
+      <div class="row">
+        <label for="pretend">Pretend today is</label>
+        <input type="date" id="pretend">
+        <button class="btn" id="follow" type="button">Follow this date</button>
+        <span>The date rule picks: <output id="picked" for="pretend"></output></span>
+      </div>
+      <div class="row">
+        <label class="check" for="rm"><input type="checkbox" id="rm"> Preview with reduced motion</label>
+        <label class="check" for="hint"><input type="checkbox" id="hint" checked> Navbar uses the small-size hat</label>
+      </div>
+    </div>
+  </div>
+  <p class="prose">The navbar logo in this mock is drawn at its real size, 28 px. Snow, bats and confetti are unchanged from round 1.</p>
+</section>
+
+<section aria-labelledby="h-size">
+  <h2 id="h-size">The 28 px navbar: draw a second, bigger hat</h2>
+  <div class="prose">
+    <p>At 28 px the rider’s head is under 4 px across, so a hat drawn in proportion is a two-pixel smudge. I propose what icon designers call hinting: each hat ships in two sizes. The regular hat is used at 48 px and up. Below that, the small-size hat is the same drawing scaled 1.6× about the forehead, with stripes, dots, buckles and patches removed.</p>
+    <p>The table also answers a worry raised in a second brainstorm. Padding the SVG’s viewBox to make room for the hat shrinks the whole logo by 11% (28 px becomes about 25 px), so the logo would visibly jump on the first and last day of a season. The fix is to keep the logo’s own box and let the hat overflow it, which is how every logo on this page is drawn.</p>
+  </div>
+  <div class="sizes"><table>
+    <thead><tr><th scope="col">Rendering at 28 px</th><th scope="col">Everyday</th><th scope="col">Santa</th><th scope="col">Witch</th><th scope="col">Party</th><th scope="col">Crown</th></tr></thead>
+    <tbody id="sizerows"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-xmas">
+  <h2 id="h-xmas">Christmas <span class="chip fixed">1 to 25 Dec</span></h2>
+  <p class="prose">All five sit higher than the round-1 hat: the fur band now rests on the crown of the head and most of the head shows beneath it. On the large logo and the loading icon the tail and pompom sway as if in the wind of the ride, with the pompom a beat behind.</p>
+  <div class="grid" data-cards="xmas"></div>
+</section>
+
+<section aria-labelledby="h-hal">
+  <h2 id="h-hal">Halloween <span class="chip fixed">15 to 31 Oct</span></h2>
+  <div class="grid" data-cards="hal"></div>
+</section>
+
+<section aria-labelledby="h-ny">
+  <h2 id="h-ny">New Year <span class="chip rec">26 Dec to 2 Jan</span></h2>
+  <p class="prose">The round-1 hat was a tall narrow cone worn straight up, which is what a dunce cap is. These are about as wide as they are tall, have a rounded tip under a pompom or tassel, and sit tipped back on the head.</p>
+  <div class="grid" data-cards="ny"></div>
+</section>
+
+<section aria-labelledby="h-idpd">
+  <h2 id="h-idpd">International Day of Persons with Disabilities <span class="chip rec">3 Dec</span></h2>
+  <div class="grid" data-cards="idpd"></div>
+</section>
+
+<section aria-labelledby="h-pride">
+  <h2 id="h-pride">Disability Pride <span class="chip maybe">July</span></h2>
+  <div class="two">
+    <div class="grid" data-cards="pride" style="grid-template-columns:1fr"></div>
+    <div>
+      <h3>Are those the colors? Yes, within rounding</h3>
+      <p>Round 1 used values one step off the reference file on three stripes and left out the field. This version takes all six from the Wikimedia Commons SVG of Ann Magill’s 2021 flag and adds the faded-black field as a backing behind the fan.</p>
+      <div class="tablewrap"><table style="min-width:0">
+        <thead><tr><th scope="col">Part</th><th scope="col">Hex</th><th scope="col">Round 1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="sw" style="background:#595959"></span>Field, faded black</th><td class="d"><code>#595959</code></td><td class="d">not drawn</td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#cf7280"></span>Red</th><td class="d"><code>#cf7280</code></td><td class="d">same</td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#eede77"></span>Gold</th><td class="d"><code>#eede77</code></td><td class="d"><code>#eedf77</code></td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#e8e8e8"></span>White</th><td class="d"><code>#e8e8e8</code></td><td class="d"><code>#e9e9e9</code></td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#7bc2e0"></span>Blue</th><td class="d"><code>#7bc2e0</code></td><td class="d"><code>#7ac1e0</code></td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#3bb07d"></span>Green</th><td class="d"><code>#3bb07d</code></td><td class="d"><code>#3aaf7d</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>The stripe order, red to green, matches the flag. In 2021 Magill replaced her earlier design, bright zig-zag stripes on black, after people with visually triggered disabilities reported that it caused symptoms on screens. She straightened the stripes, muted the colors and reordered them to help with red-green color blindness.</p>
+      <p class="build" style="color:var(--muted);font-size:14.5px">Sources: <a href="https://commons.wikimedia.org/wiki/File:Visually_Safe_Disability_Pride_Flag.svg">Wikimedia Commons, Visually Safe Disability Pride Flag.svg</a> (hex values read from the file) · <a href="https://en.wikipedia.org/wiki/Disability_flag">Wikipedia, Disability flag</a> · <a href="https://www.weinberg.cuimc.columbia.edu/news/history-disability-pride-flag">Columbia University, History of the Disability Pride Flag</a>. Not verified: I found no hex values published by Magill herself, so the Commons file is the reference. The sources disagree on the year of the first design (2016 or 2019).</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-earth">
+  <h2 id="h-earth">Earth Day <span class="chip maybe">20 to 22 Apr</span></h2>
+  <div class="grid" data-cards="earth"></div>
+</section>
+
+<section aria-labelledby="h-lunar">
+  <h2 id="h-lunar">Lunar New Year <span class="chip maybe">Eve to day 3</span></h2>
+  <p class="prose">The round-1 lantern was too small to read and hung from nothing in particular. The rider’s only free hand is the one behind, on the wheel, so anything carried has to start there.</p>
+  <div class="grid" data-cards="lunar"></div>
+  <div class="two">
+    <div>
+      <h3>Dates for the lookup table</h3>
+      <div class="tablewrap"><table style="min-width:0">
+        <thead><tr><th scope="col">Year</th><th scope="col">Lunar New Year</th><th scope="col">Window shown</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2027</th><td class="d">Sat 6 Feb</td><td class="d">5 to 8 Feb</td></tr>
+          <tr><th scope="row">2028</th><td class="d">Wed 26 Jan</td><td class="d">25 to 28 Jan</td></tr>
+          <tr><th scope="row">2029</th><td class="d">Tue 13 Feb</td><td class="d">12 to 15 Feb</td></tr>
+          <tr><th scope="row">2030</th><td class="d">Sun 3 Feb</td><td class="d">2 to 5 Feb</td></tr>
+          <tr><th scope="row">2031</th><td class="d">Thu 23 Jan</td><td class="d">22 to 25 Jan</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>Checked, not remembered</h3>
+      <p>Round 1 used these dates from memory. They match <a href="https://www.timeanddate.com/holidays/us/lunar-new-year">timeanddate.com</a>, and the 2027 to 2030 dates also match <a href="https://www.chinahighlights.com/travelguide/festivals/when-chinese-new-year.htm">China Highlights</a>. These are the Chinese calendar dates, which Taiwan follows. Korean Seollal and Vietnamese Tết can fall a day either side in some years, which the eve-to-day-3 window absorbs.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-build">
+  <h2 id="h-build">Build notes for these riffs</h2>
+  <div class="two">
+    <div>
+      <h3>Sizes and placement</h3>
+      <ul class="tight">
+        <li><b>Two hats per occasion.</b> Regular at 48 px and up, small-size below. In CSS that is two overlay elements and one media or container query, or one <code>&lt;picture&gt;</code>-style swap keyed on the logo’s rendered height.</li>
+        <li><b>Keep the logo’s box.</b> Position the overlay over the existing mark with <code>overflow: visible</code>. Never pad the viewBox for a season. The navbar needs about 12 px of clear space above the 28 px logo for the tallest small-size hat.</li>
+        <li><b>Inline fills, no shared class names.</b> The Illustrator export styles its paths with <code>.st0</code> to <code>.st5</code> in a <code>&lt;style&gt;</code> block. Two inline copies of such SVGs on one page share those class names, and the last block wins for both. Everything here uses <code>fill</code> attributes, and the saved SVGs do too.</li>
+        <li><b>Anchor.</b> Hats are drawn in the head’s frame: center 73.3% across and 10.4% down the square mark, radius 6.6%. The fur band or brim sits on the top of the head, about 14 units higher than round 1.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The sway</h3>
+      <ul class="tight">
+        <li><b>Two nested rotations.</b> The tail turns about the point where it leaves the hat, between −2° and 8°, in step with the 2.4 s wheel. The pompom turns a little more about the tail’s end, 0.3 s late. Lanterns and the flower use the same two classes.</li>
+        <li><b>CSS only,</b> on an inline SVG overlay, so the existing loading WebP needs no re-render: the head never moves between its frames.</li>
+        <li><b>Reduced motion.</b> Under <code>prefers-reduced-motion: reduce</code> the sway, the wheel and the particles all stop and the hat stays. The checkbox above previews that.</li>
+        <li><b>Navbar stays still.</b> The 28 px logo never sways. Motion that small reads as flicker.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-q">
+  <h2 id="h-q">Decisions for you</h2>
+  <ul class="tight">
+    <li>One Santa hat for the whole season, or rotate through two or three so a regular visitor gets a small surprise?</li>
+    <li>Is the small-size hat exaggerated enough at 28 px, or should it go to 2×?</li>
+    <li>Party hat or paper crown for New Year? The crown is the least like a dunce cap but says “birthday” less.</li>
+    <li>Earth Day and Lunar New Year: overlay only (works on today’s PNG logo), or recolor the sidewalk too (needs the SVG logo)?</li>
+  </ul>
+</section>
+
+<footer>Source logo: <code>SidewalkDesign/Animation/RotatingWheel/v4/ProjectSidewalkLogo_NoText_WheelchairCircleCentered.svg</code>. Every variant and hat overlay here is saved as a standalone SVG, regular and small-size, in <code>SidewalkDesign/Seasonal/round3/</code>, built by <code>Seasonal/src/gen3.py</code>. Round 1 is untouched. These are sketches to react to, not final art.</footer>
+</main>
+
+<script>
+const DATA = __DATA__;
+const VB = '__VB__', VB_PAD = '__VBPAD__';
+const LABEL_COLORS = ['#90C31F','#E679B6','#78B0EA','#F68D3E','#BE87D8','#FABF1C','#63C0AB'];
+const $ = (id) => document.getElementById(id);
+
+/**
+ * Returns the logo SVG markup for a variant.
+ * @param {string} id variant id in DATA
+ * @param {{loader?: boolean, anim?: boolean, small?: boolean, pad?: boolean, hidden?: boolean}} [o] loader spins the wheel,
+ *   anim sways the hat, small uses the small-size hat, pad uses the padded viewBox, hidden drops it from the a11y tree.
+ */
+function logo(id, o = {}) {
+  const v = DATA[id], cls = `logo${o.loader ? ' loader' : ''}${o.anim ? ' anim' : ''}`;
+  const a11y = o.hidden ? 'aria-hidden="true"' : `role="img" aria-label="${v.alt}${o.loader ? ', as the loading icon' : ''}${o.small ? ', at navbar size' : ''}"`;
+  return `<svg class="${cls}" viewBox="${o.pad ? VB_PAD : VB}" ${a11y}>${(o.small && v.small) || v.svg}</svg>`;
+}
+
+/* ---------- cards ---------- */
+const CARDS = {
+  xmas: [
+    ['santa-classic', 'The round-1 hat, raised and with a longer tail. The most recognisable at 28 px because the pompom sits clear of the head, behind it.', 'Sway: tail lifts, pompom lags.'],
+    ['santa-tall', 'A long stocking cap. The tip rises, folds over and hangs down behind the head, so the pompom swings at shoulder height.', 'Sway: the whole drop swings like a pendulum. The liveliest on the loader.'],
+    ['santa-cap', 'A short knitted cap with a wide cuff and the pompom on top. Calm, compact, and the least likely to collide with anything above the navbar.', 'Sway: only the pompom bobs.'],
+    ['santa-jaunty', 'Leans back, then kinks up to a pompom held high. More elf than Santa, with the most character of the five.', 'Sway: the upright tip waves, pompom lags.'],
+    ['santa-fluffy', 'Scalloped fur trim and an oversized pompom. Softest and most cartoonish. The scallops merge into a plain band at 28 px.', 'Sway: as the classic, with a heavier pompom.'],
+  ],
+  hal: [
+    ['witch-crooked', 'The tip bends back and hooks down. The crook gives it a clear silhouette at any size, and it trails the right way for a rider heading right.', 'Sway: the crooked tip nods.'],
+    ['witch-floppy', 'A slouchy cone on a wide wavy brim that droops at the back, with gold stars and a teal band. Friendlier, more storybook.', 'Sway: the short tip only. The brim is wide for the navbar, so its small size drops the stars.'],
+    ['witch-buckle', 'Tall and straight with a deep orange band and a big gold buckle. The classic costume hat. Tallest of the four, so it needs the most headroom.', 'Sway: the top third flexes.'],
+    ['witch-patched', 'Darker, with a ragged brim, two stitched patches and a bent tip. The most detail, and the detail is lost under about 100 px.', 'Sway: the bent tip nods.'],
+  ],
+  ny: [
+    ['party-stripes', 'Short pink cone, diagonal gold, white and blue stripes, gold pompom, gold rim. Tipped well back. The safest read as “party”.', 'Sway: the pompom wobbles.'],
+    ['party-dots', 'Blue with dots, three paper streamers flying back from the tip, and a white elastic strap down the cheek.', 'Sway: the streamers flutter. The strap disappears below 48 px.'],
+    ['party-fringe', 'Teal with a zig-zag, a ruff of colored pompoms round the base and a starburst of foil at the tip.', 'Sway: the starburst turns slightly.'],
+    ['party-crown', 'A gold paper crown with pink and blue tips, as pulled from a cracker. No cone at all, so no dunce cap.', 'No sway. Wide and low, so it is the clearest of the four at 28 px.'],
+  ],
+  idpd: [
+    ['idpd', 'The three sidewalk slabs in purple for one day, after #PurpleLightUp. Shown here on its own, as it would look on a date outside December.', 'Needs the SVG logo, since it recolors the slabs.'],
+    ['idpd-santa', '3 Dec falls inside the Christmas window, so the palette changes and the hat stays. Shown with the classic hat; any of the five works.', 'Palette and hat are independent layers. Try 3 Dec in the date box.'],
+  ],
+  pride: [
+    ['pride', 'Five slabs in the flag’s order, red at the back to green at the front, set on a charcoal backing so the flag’s field is part of the mark.', 'Needs the SVG logo. No hat, no particles.'],
+  ],
+  earth: [
+    ['earth-crack', 'Refinement 1: the everyday slab colors stay, and the sprout comes up through a hairline crack in the first slab. A labeler will read it as a surface problem in the making.', 'Overlay only, so it works on today’s PNG logo.'],
+    ['earth-bloom', 'Refinement 2: the round-1 green sidewalk, with the sprout grown taller and in flower. The flower nods on the large logo and the loader.', 'Needs the SVG logo for the green slabs.'],
+    ['earth', 'Round 1, unchanged, for comparison.', ''],
+  ],
+  lunar: [
+    ['lunar-pole', 'One large lantern on a bamboo pole carried in the trailing hand, hanging behind the rider like a parade lantern. Big enough to read, and it swings.', 'Overlay plus optional red and gold slabs.'],
+    ['lunar-pair', 'Two lanterns at different heights on a crossbar. Pairs are the traditional way to hang them. Busier, and the crossbar stands well above the logo’s box.', 'Same pole anchor. Both swing, out of step.'],
+    ['lunar-hub', 'A round lantern fills the wheel hub and the wheel turns around it. Nothing sticks out of the logo’s box, so it is the easiest to place.', 'The hub is a still white circle in every loader frame, so this is an overlay too.'],
+    ['lunar-walk', 'No prop: only the slabs change, to red, gold and deep red. The quietest option, and a base layer for the other three.', 'Needs the SVG logo.'],
+  ],
+};
+document.querySelectorAll('[data-cards]').forEach((grid) => {
+  grid.innerHTML = CARDS[grid.dataset.cards].map(([id, text, build], i) => {
+    const v = DATA[id], letter = String.fromCharCode(65 + i);
+    const alt = v.hat ? `<span class="alt">regular hat ${logo(id, { hidden: true })}</span>` : '';
+    return `<article class="card${v.rec ? ' rec' : ''}"><div class="tile">
+      <div class="pair"><figure>${logo(id, { anim: true })}<figcaption>Logo</figcaption></figure><figure>${logo(id, { loader: true, anim: true, hidden: true })}<figcaption>Loading icon</figcaption></figure></div>
+      <div class="navstrip">${logo(id, { small: true })}<span class="word">PROJECT SIDEWALK</span>${alt}</div></div>
+      <div class="cbody"><div class="row"><h4>${letter}. ${v.label}</h4>${v.rec ? '<span class="chip rec">★ My pick</span>' : ''}</div>
+      <p>${text}</p>${build ? `<p class="build">${build}</p>` : ''}
+      <button class="btn" type="button" data-preview="${id}" aria-label="Preview ${v.label} in the header">Preview in header</button></div></article>`;
+  }).join('');
+});
+
+/* ---------- navbar size comparison ---------- */
+const SIZE_IDS = ['none', 'santa-classic', 'witch-crooked', 'party-stripes', 'party-crown'];
+const sz = (id, o, px) => logo(id, { ...o, hidden: true }).replace('<svg ', `<svg width="${px}" height="${px}" `);
+$('sizerows').innerHTML = [
+  ['Small-size hat, logo’s own box (proposed)', { small: true }],
+  ['Regular hat, logo’s own box', {}],
+  ['Regular hat, padded viewBox: the logo shrinks', { pad: true }],
+].map(([name, o]) => `<tr><th scope="row">${name}</th>${SIZE_IDS.map((id) => `<td>${sz(id, o, 28)}</td>`).join('')}</tr>`).join('')
+  + `<tr><th scope="row">Small-size hat at 2× (56 px), to see the drawing</th>${SIZE_IDS.map((id) => `<td>${sz(id, { small: true }, 56)}</td>`).join('')}</tr>`;
+
+/* ---------- date rule ---------- */
+const LUNAR_NEW_YEAR = { 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3], 2031: [1, 23] };
+/** Returns the ids of every occasion active on the given local date. */
+function activeEggs(now) {
+  const y = now.getFullYear(), t = new Date(y, now.getMonth(), now.getDate());
+  const on = (m, d) => new Date(y, m - 1, d), plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const within = (a, b) => t >= a && t <= b, eggs = [];
+  if (within(on(12, 3), on(12, 3))) eggs.push('idpd');
+  if (within(on(12, 1), on(12, 25))) eggs.push('christmas');
+  if (t >= on(12, 26) || t <= on(1, 2)) eggs.push('newyear');
+  if (within(on(10, 15), on(10, 31))) eggs.push('halloween');
+  if (within(on(7, 20), on(7, 26))) eggs.push('pride');
+  if (within(on(4, 20), on(4, 22))) eggs.push('earth');
+  const l = LUNAR_NEW_YEAR[y]; if (l && within(plus(on(l[0], l[1]), -1), plus(on(l[0], l[1]), 2))) eggs.push('lunar');
+  return eggs;
+}
+const EGG_NAMES = { idpd: 'Day of Persons with Disabilities', christmas: 'Christmas', newyear: 'New Year', halloween: 'Halloween', pride: 'Disability Pride + ADA', earth: 'Earth Day', lunar: 'Lunar New Year' };
+function variantFor(eggs) {
+  if (eggs.includes('christmas')) return eggs.includes('idpd') ? 'idpd-santa' : 'santa-classic';
+  const map = { newyear: 'party-stripes', halloween: 'witch-crooked', pride: 'pride', earth: 'earth-crack', lunar: 'lunar-pole' };
+  return eggs.length ? map[eggs[0]] : 'none';
+}
+
+/* ---------- stage ---------- */
+let current = 'none', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOTES = { snow: 'slow snow', bats: 'five bats', confetti: 'confetti' };
+function show(id) {
+  current = id;
+  const v = DATA[id];
+  $('navlogo').innerHTML = logo(id, { small: $('hint').checked, hidden: true });
+  $('biglogo').innerHTML = logo(id, { anim: true, hidden: true });
+  $('loader').innerHTML = logo(id, { loader: true, anim: true, hidden: true });
+  $('site').setAttribute('aria-label', `Mock of the Project Sidewalk header, landing page and loading icon. ${v.alt}.`);
+  document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preview === id)));
+  $('stagenote').textContent = v.particles ? (reduced ? `Reduced motion: no ${NOTES[v.particles]}, no sway, still loading icon. The decoration stays.` : `Showing ${v.group}: ${v.label}, with ${NOTES[v.particles]} over the page.`)
+    : (id === 'none' ? 'Showing the everyday logo. Nothing is in season on this date.' : `Showing ${v.group}: ${v.label}. No particles for this one.`);
+  setFx(reduced ? null : v.particles);
+}
+const groups = {};
+Object.entries(DATA).forEach(([id, v]) => { (groups[v.group] ||= []).push(id); });
+$('pills').innerHTML = Object.entries(groups).map(([g, ids]) => `<div class="pg"><span>${g}</span><div>${ids.map((id) =>
+  `<button type="button" class="pill" data-preview="${id}" aria-pressed="false">${DATA[id].rec ? '★ ' : ''}${DATA[id].label}</button>`).join('')}</div></div>`).join('');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-preview]');
+  if (!b) return;
+  show(b.dataset.preview);
+  if (!b.classList.contains('pill')) $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+});
+
+function pretendDate() { const [y, m, d] = $('pretend').value.split('-').map(Number); return y ? new Date(y, m - 1, d) : new Date(); }
+function runDate(apply) {
+  const eggs = activeEggs(pretendDate());
+  $('picked').textContent = eggs.length ? eggs.map((e) => EGG_NAMES[e]).join(' + ') : 'nothing, the everyday logo';
+  if (apply) show(variantFor(eggs));
+}
+const today = new Date();
+$('pretend').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+$('pretend').addEventListener('change', () => runDate(true));
+$('follow').addEventListener('click', () => runDate(true));
+$('rm').checked = reduced;
+$('rm').addEventListener('change', (e) => { reduced = e.target.checked; document.documentElement.classList.toggle('rm', reduced); show(current); });
+$('hint').addEventListener('change', () => show(current));
+document.documentElement.classList.toggle('rm', reduced);
+
+/* ---------- particles: one canvas, never interactive ---------- */
+const cv = $('fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0, navH = 64, mode = null, parts = [], raf = 0, last = 0;
+const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
+function size() {
+  const r = $('stage').getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; navH = document.querySelector('.nav').offsetHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function seed() {
+  parts = [];
+  if (mode === 'snow') for (let i = 0; i < Math.round(W / 13); i++) parts.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(1, 2.7), vy: rnd(10, 26), ph: rnd(0, 6) });
+  if (mode === 'bats') for (let i = 0; i < 5; i++) parts.push({ x: rnd(0, W), y: rnd(20, H - 30), v: rnd(22, 44) * (i % 2 ? 1 : -1), ph: rnd(0, 6), s: rnd(.8, 1.3) });
+  if (mode === 'confetti') for (let i = 0; i < Math.round(W / 11); i++) parts.push({ x: rnd(0, W), y: rnd(-H, H), vy: rnd(28, 62), rot: rnd(0, 6), vr: rnd(-3, 3), c: pick(LABEL_COLORS), w: rnd(4, 7), h: rnd(7, 11), ph: rnd(0, 6) });
+}
+function setFx(m) {
+  mode = m; cancelAnimationFrame(raf); size(); ctx.clearRect(0, 0, W, H); seed();
+  if (mode) { last = 0; raf = requestAnimationFrame(tick); }
+}
+function tick(ts) {
+  const dt = last ? Math.min((ts - last) / 1000, .05) : 0; last = ts;
+  ctx.clearRect(0, 0, W, H);
+  if (mode === 'snow') for (const p of parts) {
+    p.ph += dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 7 * dt;
+    if (p.y > H + 4) { p.y = -4; p.x = rnd(0, W); }
+    ctx.fillStyle = p.y < navH ? '#9db1cc' : 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  if (mode === 'bats') for (const p of parts) {
+    p.ph += dt; p.x += p.v * dt;
+    if (p.x > W + 20) p.x = -20; if (p.x < -20) p.x = W + 20;
+    const y = p.y + Math.sin(p.ph * 1.3) * 10, f = .35 + .65 * Math.abs(Math.sin(p.ph * 7));
+    ctx.save(); ctx.translate(p.x, y); ctx.scale(p.s, p.s); ctx.fillStyle = y < navH ? '#5b3a8c' : '#cbb6ee';
+    ctx.beginPath(); ctx.moveTo(-12, 0); ctx.quadraticCurveTo(-7, -9 * f, -2, -2); ctx.lineTo(-1.5, -5); ctx.lineTo(0, -3); ctx.lineTo(1.5, -5); ctx.lineTo(2, -2);
+    ctx.quadraticCurveTo(7, -9 * f, 12, 0); ctx.quadraticCurveTo(8, -1, 6, 3); ctx.quadraticCurveTo(3, 1, 0, 4); ctx.quadraticCurveTo(-3, 1, -6, 3); ctx.quadraticCurveTo(-8, -1, -12, 0);
+    ctx.fill(); ctx.restore();
+  }
+  if (mode === 'confetti') for (const p of parts) {
+    p.ph += dt * 2; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 14 * dt; p.rot += p.vr * dt;
+    if (p.y > H + 10) { p.y = -10; p.x = rnd(0, W); }
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.ph)); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  }
+  raf = requestAnimationFrame(tick);
+}
+addEventListener('resize', () => { if (mode) { size(); seed(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (mode) { last = 0; raf = requestAnimationFrame(tick); } });
+
+runDate(true);
+</script>
+</body>
+</html>

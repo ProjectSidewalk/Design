@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sidewalk seasonal easter eggs (ideas)</title>
+<meta name="claude:search" content="A concept board of seasonal logo decorations for Project Sidewalk, the crowdsourced sidewalk accessibility mapping project. Preview a Santa hat with snowfall, Halloween and New Year variants, and accessibility awareness days on a mock site header and a spinning loading icon, then read the proposed calendar of date windows, recommendations and build notes. Light page with animated SVG logo mockups; also called holiday easter eggs or seasonal doodles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one live "site" stage up top that every idea card can push itself into; below it a calendar, then idea cards in a steady grid. */
+:root{
+  --bg:#f5f4f8; --surface:#ffffff; --ink:#2d2a3f; --muted:#5d5a72; --line:#dcd9e6;
+  --accent:#a83f22; --mint:#78c8aa; --sand:#fad68a; --coral:#ea734d; --tile:#ffffff;
+  --rec-bg:#d6efe4; --rec-ink:#14523a; --maybe-bg:#fdeec7; --maybe-ink:#664600; --skip-bg:#e8e7ee; --skip-ink:#474560; --fixed-bg:#fbdcd2; --fixed-ink:#7a2a12;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+    --accent:#f3a085; --tile:#f4f2f8;
+    --rec-bg:#1d4a39; --rec-ink:#c9f0df; --maybe-bg:#514010; --maybe-ink:#fbe6ad; --skip-bg:#37344a; --skip-ink:#d5d2e4; --fixed-bg:#5a2616; --fixed-ink:#ffd8cb;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+  --accent:#f3a085; --tile:#f4f2f8;
+  --rec-bg:#1d4a39; --rec-ink:#c9f0df; --maybe-bg:#514010; --maybe-ink:#fbe6ad; --skip-bg:#37344a; --skip-ink:#d5d2e4; --fixed-bg:#5a2616; --fixed-ink:#ffd8cb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 72px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:800}
+h3{font-size:21px;font-weight:600}
+h4{font-size:18px;font-weight:600}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);font-size:19px}
+.prose{max-width:68ch;display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:20px}
+.kicker{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header.top{display:flex;flex-direction:column;gap:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.picks li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+.picks b{font-weight:700}
+
+/* ---- chips ---- */
+.chip{display:inline-block;white-space:nowrap;border-radius:6px;padding:2px 8px;font:700 13px/1.5 var(--body)}
+.chip.rec{background:var(--rec-bg);color:var(--rec-ink)}
+.chip.maybe{background:var(--maybe-bg);color:var(--maybe-ink)}
+.chip.skip{background:var(--skip-bg);color:var(--skip-ink)}
+.chip.fixed{background:var(--fixed-bg);color:var(--fixed-ink)}
+
+/* ---- stage: a mock of the real site, so its colors are fixed, not themed ---- */
+.stagewrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.stage{position:relative;border-radius:10px;overflow:hidden;border:1px solid #cfcbdc;background:#fff}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nav{display:flex;align-items:center;gap:10px;height:64px;padding:0 18px;background:#fff;color:#2d2a3f;border-bottom:1px solid #e6e3ee}
+.navlogo{display:block;width:44px;height:44px;flex:none}
+.navlogo svg{width:100%;height:100%;overflow:visible;display:block}
+.navlogo .hat{transform-origin:949px 135px;transform:scale(1.25)}
+.word{font:800 16px/1 var(--display);letter-spacing:.09em;white-space:nowrap}
+.links{margin-left:auto;display:flex;gap:18px;font-size:15px;color:#4d4a63;white-space:nowrap;overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:34px 28px;background:linear-gradient(160deg,#2d2a3f 0%,#3a3556 100%);color:#fff;min-height:250px}
+.hero .h{font:800 clamp(24px,4vw,36px)/1.1 var(--display);max-width:14ch;text-wrap:balance}
+.hero .s{margin-top:10px;color:#d9d6e8;max-width:34ch;font-size:16px}
+.cta{display:inline-block;margin-top:16px;background:#78c8aa;color:#1d2b25;font-weight:700;border-radius:8px;padding:9px 16px;font-size:15px}
+.loadtile{background:#fff;color:#2d2a3f;border-radius:14px;padding:14px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;flex:none}
+.loadtile svg{width:132px;height:132px;display:block}
+.stagenote{font-size:15px;color:var(--muted)}
+
+.controls{display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:8px}
+.pillgroups{display:flex;flex-wrap:wrap;gap:10px 18px}
+.pg{display:flex;flex-direction:column;gap:5px}
+.pg span{font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.pg div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;cursor:pointer}
+.pill,.btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:15px}
+.pill:hover,.btn:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+input[type=date]{font:inherit;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+label.check{display:inline-flex;align-items:center;gap:8px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+output{font-weight:700}
+
+/* ---- loader animation (CSS stand-in for the After Effects WebP) ---- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes segfade{0%,100%{opacity:.12}28%,82%{opacity:1}}
+.loader .wheel{transform-origin:648px 648px;animation:spin 2.4s linear infinite}
+.loader .seg{animation:segfade 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * .16s)}
+html.rm .loader .wheel,html.rm .loader .seg{animation:none}
+@media (prefers-reduced-motion: reduce){.loader .wheel,.loader .seg{animation:none}}
+
+/* ---- calendar ---- */
+.calwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cal{min-width:720px;display:grid;grid-template-columns:190px 1fr;row-gap:6px;align-items:center;font-size:14px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);color:var(--muted);font-weight:700;font-size:13px}
+.months span{border-left:1px solid var(--line);padding-left:4px}
+.track{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12));border-radius:4px}
+.bar{position:absolute;top:2px;height:14px;min-width:6px;border-radius:4px}
+.bar.fixed{background:#ea734d}.bar.rec{background:#3fa37d}.bar.maybe{background:#d9a520}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- idea cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.tile{background:var(--tile);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:14px}
+.tile svg{width:150px;height:150px;display:block}
+.tile [data-logo]{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:#5d5a72}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1;font-size:15.5px}
+.cbody .row{justify-content:space-between}
+.cbody .win{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cbody .build{color:var(--muted);font-size:14.5px}
+.cbody .btn{margin-top:auto;align-self:flex-start}
+.rank{font-family:var(--display);font-weight:800;color:var(--accent)}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+pre{margin:0;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13.5px/1.5 var(--mono)}
+code{font-family:var(--mono);font-size:.9em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.two>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+footer{color:var(--muted);font-size:14.5px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>__DEFS__</defs></svg>
+<main>
+
+<header class="top">
+  <p class="kicker">Ideas for review · drawn 15 Dec 2026</p>
+  <h1>Seasonal easter eggs for Project Sidewalk</h1>
+  <p class="lede">Small decorations on the logo and the loading icon that appear for a few days and then leave. Every mock below is the real logo SVG with a layer on top, so you can judge each one as it would ship.</p>
+  <ul class="picks" aria-label="Short list">
+    <li><b>Christmas</b> Santa hat + snow</li>
+    <li><b>New Year</b> party hat + confetti</li>
+    <li><b>Halloween</b> witch hat + bats</li>
+    <li><b>GAAD</b> sidewalk comes full circle</li>
+    <li><b>3 Dec</b> purple sidewalk</li>
+  </ul>
+</header>
+
+<section aria-labelledby="h-prev">
+  <h2 id="h-prev">Live preview</h2>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div id="site" role="img" aria-label="Mock of the Project Sidewalk header and landing page">
+        <div class="nav"><span class="navlogo" id="navlogo"></span><span class="word">PROJECT SIDEWALK</span><span class="links"><span>Explore</span><span>Validate</span><span>Gallery</span><span>Data</span></span></div>
+        <div class="hero">
+          <div><p class="h">Let’s create a path for everyone</p><p class="s">Explore streets virtually and label what helps or blocks people on the sidewalk.</p><span class="cta">Start exploring</span></div>
+          <div class="loadtile"><span id="loader"></span><span>Loading…</span></div>
+        </div>
+      </div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+    </div>
+    <p class="stagenote" id="stagenote" aria-live="polite"></p>
+    <div class="controls">
+      <fieldset>
+        <legend>Preview a decoration</legend>
+        <div class="pillgroups" id="pills"></div>
+      </fieldset>
+      <div class="row">
+        <label for="pretend">Pretend today is</label>
+        <input type="date" id="pretend">
+        <button class="btn" id="follow" type="button">Follow this date</button>
+        <span>The date rule picks: <output id="picked" for="pretend"></output></span>
+      </div>
+      <label class="check" for="rm"><input type="checkbox" id="rm"> Preview with reduced motion</label>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The header logo is drawn close to navbar size, which is the honest test. The real navbar logo is 28 px tall, so the rider’s head is about 4 px across. Every hat is drawn 30% larger than the head would suggest, and a further 25% larger in the header.</p>
+    <p>Snow on a white navbar has to be blue-grey to show at all. Zenodo gets away with white dots because its header is blue. The mock switches flake color where the white bar meets the dark hero.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-cal">
+  <h2 id="h-cal">Proposed calendar</h2>
+  <div class="calwrap">
+    <div class="cal" id="cal" role="img" aria-label="Year strip for 2027 showing each proposed window. The table below lists the same dates."></div>
+    <div class="legend"><span class="chip fixed">Dates you set</span><span class="chip rec">★ Recommended</span><span class="chip maybe">Maybe</span></div>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Occasion</th><th scope="col">Window</th><th scope="col">In 2027</th><th scope="col">What changes</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">New Year</th><td class="d">26 Dec to 2 Jan</td><td class="d">26 Dec 2026 to 2 Jan</td><td>Party hat, confetti on landing</td><td><span class="chip rec">★ Recommended</span></td></tr>
+      <tr><th scope="row">Lunar New Year</th><td class="d">Eve to day 3</td><td class="d">5 to 8 Feb</td><td>Red and gold sidewalk, lantern</td><td><span class="chip maybe">Maybe</span></td></tr>
+      <tr><th scope="row">Earth Day</th><td class="d">20 to 22 Apr</td><td class="d">20 to 22 Apr</td><td>Green sidewalk, sprout</td><td><span class="chip maybe">Maybe</span></td></tr>
+      <tr><th scope="row">Global Accessibility Awareness Day</th><td class="d">Mon to Thu, 3rd Thursday of May</td><td class="d">17 to 20 May</td><td>Sidewalk fan becomes a full ring in the seven label colors</td><td><span class="chip rec">★ Recommended</span></td></tr>
+      <tr><th scope="row">Disability Pride + ADA anniversary</th><td class="d">20 to 26 Jul</td><td class="d">20 to 26 Jul</td><td>Five-color sidewalk fan</td><td><span class="chip maybe">Maybe</span></td></tr>
+      <tr><th scope="row">Halloween</th><td class="d">15 to 31 Oct</td><td class="d">15 to 31 Oct</td><td>Witch hat, a few bats</td><td><span class="chip fixed">Dates you set</span></td></tr>
+      <tr><th scope="row">Christmas</th><td class="d">1 to 25 Dec</td><td class="d">1 to 25 Dec</td><td>Santa hat, snow</td><td><span class="chip fixed">Dates you set</span></td></tr>
+      <tr><th scope="row">International Day of Persons with Disabilities</th><td class="d">3 Dec</td><td class="d">3 Dec</td><td>Purple sidewalk for one day, under the Santa hat</td><td><span class="chip rec">★ Recommended</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="prose">The fixed and recommended rows decorate the site 54 days a year. All eight make 68. Short windows keep each one a surprise.</p>
+</section>
+
+<section aria-labelledby="h-xmas">
+  <h2 id="h-xmas">Christmas <span class="chip fixed">1 to 25 Dec</span></h2>
+  <div class="grid">
+    <article class="card"><div class="tile"><span data-logo="santa"></span><span data-logo="santa" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>A. Santa hat + snow</h4><span class="chip rec">★ Recommended</span></div>
+      <p>Your brief, as asked. The hat tips backward because the rider faces right and is moving, and the fur has a thin grey edge so it survives a white navbar.</p>
+      <p class="build">Build: one inline SVG positioned over the existing logo image. On the loading WebP the head never moves between frames, so the same hat sits on top with no After Effects re-render.</p>
+      <button class="btn" type="button" data-preview="santa">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="beanie"></span><span data-logo="beanie" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>B. Knit beanie + snow</h4><span class="chip maybe">Maybe</span></div>
+      <p>A winter hat with no holiday attached. Keep it in the drawer for a partner city that asks for something neutral.</p>
+      <p class="build">Build: same anchor and layer as the Santa hat, so it is a one-line swap per city.</p>
+      <button class="btn" type="button" data-preview="beanie">Preview in header</button></div></article>
+  </div>
+  <p class="prose">One thing to decide: December is summer in Brazil, Chile and New Zealand. Santa hats are common there anyway, so I would keep the hat everywhere and consider snow only for northern-hemisphere cities.</p>
+</section>
+
+<section aria-labelledby="h-hal">
+  <h2 id="h-hal">Halloween <span class="chip fixed">15 to 31 Oct</span></h2>
+  <div class="grid">
+    <article class="card"><div class="tile"><span data-logo="witch"></span><span data-logo="witch" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>A. Witch hat + bats</h4><span class="chip rec">★ Recommended</span></div>
+      <p>Reads at a glance and mirrors the Santa hat, so the two big seasons share one mechanism. Purple with a Surface Problem orange band. Five small bats cross the landing page, slowly.</p>
+      <p class="build">Build: hat overlay as above. Bats are the same particle layer as snow with a different sprite.</p>
+      <button class="btn" type="button" data-preview="witch">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="pumpkin"></span><span data-logo="pumpkin" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>B. Pumpkin hub</h4><span class="chip maybe">Maybe</span></div>
+      <p>A jack-o’-lantern sits in the wheel hub and the wheel spins around it. Charming on the loading icon, too small to read in the navbar.</p>
+      <p class="build">Build: the hub is a still white circle in every loader frame, so this also works as an overlay. Could ship on the loader only, alongside A.</p>
+      <button class="btn" type="button" data-preview="pumpkin">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="hpalette"></span><span data-logo="hpalette" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>C. Palette swap + bats</h4><span class="chip skip">Skip</span></div>
+      <p>Sidewalk segments in purple, green and orange. Too quiet to notice on its own, and it is the expensive one.</p>
+      <p class="build">Build: recoloring needs the logo as SVG instead of PNG, and the loader re-rendered or rebuilt in SVG.</p>
+      <button class="btn" type="button" data-preview="hpalette">Preview in header</button></div></article>
+  </div>
+  <p class="prose">15 October is also White Cane Safety Day. If you would rather not open Halloween on it, start on the 16th.</p>
+</section>
+
+<section aria-labelledby="h-ny">
+  <h2 id="h-ny">New Year <span class="chip rec">26 Dec to 2 Jan, suggested</span></h2>
+  <div class="grid">
+    <article class="card"><div class="tile"><span data-logo="party"></span><span data-logo="party" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>A. Party hat + confetti</h4><span class="chip rec">★ Recommended</span></div>
+      <p>The Santa hat comes off on the 26th and a party hat goes on. Confetti uses the seven label colors, so it is recognisably ours.</p>
+      <p class="build">Build: third hat on the same anchor. Confetti only on the landing page, for the first few seconds, then it stops.</p>
+      <button class="btn" type="button" data-preview="party">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="year"></span><span data-logo="year" data-loader></span></div><div class="cbody">
+      <div class="row"><h4>B. Year in the hub</h4><span class="chip maybe">Maybe</span></div>
+      <p>The new year’s two digits sit in the wheel hub with a few sparkles. Nice on the loading icon while the wheel turns around the number.</p>
+      <p class="build">Build: the digits come from the date, so there is no asset to redraw each year. Unreadable at navbar size, so loader and landing page only.</p>
+      <button class="btn" type="button" data-preview="year">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="fireworks"></span></div><div class="cbody">
+      <div class="row"><h4>C. Fireworks</h4><span class="chip maybe">Maybe</span></div>
+      <p>Bursts in label colors over the dark landing hero. The most motion of anything here, and it only works on a dark background, so the logo itself stays plain.</p>
+      <p class="build">Build: particle layer only. Would limit it to 31 Dec and 1 Jan.</p>
+      <button class="btn" type="button" data-preview="fireworks">Preview in header</button></div></article>
+  </div>
+  <p class="prose">A fourth idea that needs backend work: a “your 2026 in labels” recap link during this window. Worth its own ticket if you like it.</p>
+</section>
+
+<section aria-labelledby="h-more">
+  <h2 id="h-more">Other occasions, ranked</h2>
+  <p class="prose">Picked for fit with the mission and for travelling well across cities in ten or so countries. The first two are the days the accessibility community already marks.</p>
+  <div class="grid">
+    <article class="card"><div class="tile"><span data-logo="gaad"></span></div><div class="cbody">
+      <div class="row"><h4><span class="rank">1</span> Global Accessibility Awareness Day</h4><span class="chip rec">★ Recommended</span></div>
+      <p class="win">Mon to Thu of the 3rd Thursday of May · 17 to 20 May 2027</p>
+      <p>The sidewalk fan grows into a full ring with one segment per label type. International, secular, and exactly what the project is for.</p>
+      <p class="build">Build: needs the SVG logo. Pair it with a one-line landing banner linking to a mission.</p>
+      <button class="btn" type="button" data-preview="gaad">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="idpd"></span></div><div class="cbody">
+      <div class="row"><h4><span class="rank">2</span> International Day of Persons with Disabilities</h4><span class="chip rec">★ Recommended</span></div>
+      <p class="win">3 Dec, one day</p>
+      <p>Purple sidewalk, after the #PurpleLightUp campaign that marks this UN day. It falls inside the Christmas window, so it changes color only and the Santa hat stays on.</p>
+      <p class="build">Build: palette layer, independent of the hat layer. Try 3 Dec in the date box above.</p>
+      <button class="btn" type="button" data-preview="santaidpd">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="pride"></span></div><div class="cbody">
+      <div class="row"><h4><span class="rank">3</span> Disability Pride + ADA anniversary</h4><span class="chip maybe">Maybe</span></div>
+      <p class="win">20 to 26 Jul</p>
+      <p>The fan takes the five colors of the Disability Pride flag, ending on the ADA’s birthday. On mission, but both are mostly US and UK observances.</p>
+      <p class="build">Build: could be limited to US cities, since the server already knows the city. Check with partners first.</p>
+      <button class="btn" type="button" data-preview="pride">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="earth"></span></div><div class="cbody">
+      <div class="row"><h4><span class="rank">4</span> Earth Day</h4><span class="chip maybe">Maybe</span></div>
+      <p class="win">20 to 22 Apr</p>
+      <p>A sprout pushes up through the sidewalk, which any labeler will recognise as a surface problem in the making. Walkable streets are a climate story too.</p>
+      <p class="build">Build: sprout is an overlay; the green segments need the SVG logo. The sprout alone would be enough.</p>
+      <button class="btn" type="button" data-preview="earth">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="lunar"></span></div><div class="cbody">
+      <div class="row"><h4><span class="rank">5</span> Lunar New Year</h4><span class="chip maybe">Maybe · borderline</span></div>
+      <p class="win">Eve to day 3 · 5 to 8 Feb 2027</p>
+      <p>A red lantern hangs from the rider’s hand. A big day for the Taiwan cities. It is cultural more than religious, but it is one culture’s holiday, so it invites “why not ours?”</p>
+      <p class="build">Build: the date moves, so it needs a small lookup table. Could start in Taipei, New Taipei and Keelung only.</p>
+      <button class="btn" type="button" data-preview="lunar">Preview in header</button></div></article>
+    <article class="card"><div class="tile"><span data-logo="milestone"></span></div><div class="cbody">
+      <div class="row"><h4><span class="rank">6</span> City milestones</h4><span class="chip maybe">Maybe</span></div>
+      <p class="win">No fixed date</p>
+      <p>Label-color confetti on a city’s landing page the day it reaches 100% of streets explored or a round number of labels. Not seasonal, but the same machinery and the most earned.</p>
+      <p class="build">Build: needs a server-side trigger, so it is a follow-up once the particle layer exists.</p>
+      <button class="btn" type="button" data-preview="milestone">Preview in header</button></div></article>
+  </div>
+  <div class="prose">
+    <h3>Left out on purpose</h3>
+    <ul class="tight">
+      <li><b>Spring blossoms and autumn leaves.</b> The seasons flip for the cities in Brazil, Chile and New Zealand, so it needs per-city hemisphere logic for a small payoff.</li>
+      <li><b>Valentine’s Day and St Patrick’s Day.</b> The Makeability Lab site does both. They suit a lab site; they have no tie to sidewalks.</li>
+      <li><b>Religious holidays other than the Santa hat</b> (Easter, Hanukkah, Diwali, Eid, and so on). Doing one means doing all. The Santa hat is the secular edge of this, and the knit beanie is the fallback.</li>
+      <li><b>National days and June Pride.</b> Read as political in some partner jurisdictions. Disability Pride in July is the on-mission equivalent.</li>
+      <li><b>Día de Muertos, 1 to 2 Nov.</b> Borderline. It could be lovely for the Mexico cities only, with marigold-colored segments, but ask the local partners before drawing it.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-build">
+  <h2 id="h-build">How it would be built</h2>
+  <div class="two">
+    <div>
+      <h3>Rules for every decoration</h3>
+      <ul class="tight">
+        <li><b>Three independent layers:</b> hat, palette, particles. Each occasion fills one or more, which is how 3 Dec can change the sidewalk color without removing the Santa hat.</li>
+        <li><b>Overlays, not forked assets.</b> Hats and hub items are inline SVG placed over the existing logo image and loading WebP. The anchor is the head: center 73.3% across and 10.4% down the square mark, radius 6.6%.</li>
+        <li><b>Only on the navbar logo, the landing page and the loading icon.</b> Particles never run on Explore or Validate, where they would sit over the pano and the labeling tools.</li>
+        <li><b>Reduced motion:</b> with <code>prefers-reduced-motion: reduce</code> there are no particles at all and the hat stays. The loading WebP itself always animates today, so it would also need a still fallback via <code>&lt;picture&gt;</code>.</li>
+        <li><b>Particles stay out of the way:</b> one canvas, <code>pointer-events: none</code>, <code>aria-hidden="true"</code>, a few dozen sprites, paused when the tab is hidden.</li>
+        <li><b>Nothing new for screen readers.</b> Overlays are <code>aria-hidden</code> and the logo keeps its current alt text, so there are no new strings to translate.</li>
+        <li><b>Date check in the browser, local time,</b> so Halloween ends at the visitor’s midnight, not the server’s.</li>
+        <li><b>QA override:</b> <code>?season=halloween</code> forces one, <code>?season=off</code> forces none.</li>
+        <li><b>Off switches:</b> a “seasonal decorations” toggle in the footer saved in <code>localStorage</code>, and a config flag to disable everything, or one occasion, per city.</li>
+      </ul>
+      <h3>Two costs to know about</h3>
+      <ul class="tight">
+        <li>The navbar logo is a per-city PNG (<code>sidewalk-logo.png</code>, <code>sidewalk-logo2.png</code> for CDMX and SPGG, and others). Each layout needs its own head anchor, or the decorated cities are limited to those on the standard logo.</li>
+        <li>Anything that recolors the sidewalk needs the mark as inline SVG and a loader that is SVG too. The spinning icon on this page is that loader, built from the source SVG with two CSS animations, so it is a small job.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The date rule this page runs</h3>
+<pre><code>// One table, local time, first match per layer.
+const EGGS = [
+  { id: 'idpd',      from: [12, 3],  to: [12, 3]  }, // palette only
+  { id: 'christmas', from: [12, 1],  to: [12, 25] },
+  { id: 'newyear',   from: [12, 26], to: [1, 2]   }, // wraps the year
+  { id: 'halloween', from: [10, 15], to: [10, 31] },
+  { id: 'gaad',      rule: thirdThursdayOfMay, before: 3 },
+  { id: 'pride',     from: [7, 20],  to: [7, 26]  },
+  { id: 'earth',     from: [4, 20],  to: [4, 22]  },
+  { id: 'lunar',     table: LUNAR_NEW_YEAR, before: 1, after: 2 },
+];</code></pre>
+      <h3>Prior art: makeabilitylab.cs.washington.edu</h3>
+      <div class="prose">
+        <p><code>makelab-logo.js</code> keeps a <code>HOLIDAYS</code> array of <code>{ month, day, daysBefore, daysAfter, file }</code>. On load, <code>getActiveHolidayArtURL()</code> compares today’s local date to each holiday in the current year and takes the first match.</p>
+        <p>The match names a JSON file in <code>art_data/</code> (<code>santa.json</code>, <code>jack-o-lantern.json</code>, <code>heart.json</code>, <code>shamrock.json</code>): a grid of colored triangles. The canvas logo then assembles itself out of that artwork as you scroll, instead of out of scattered triangles. With reduced motion it skips the morph and shows the finished logo.</p>
+        <p>Its windows are Christmas 4 to 27 Dec, Halloween 21 to 31 Oct, Valentine’s 7 to 15 Feb and St Patrick’s 12 to 17 Mar.</p>
+        <p>Worth copying: the declarative table, the local-time check and first match wins. Project Sidewalk needs two additions, explicit start and end dates and a window that wraps the year for New Year. Its rendering does not transfer, because that logo is a canvas of triangles and ours is an image.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-q">
+  <h2 id="h-q">Decisions for you</h2>
+  <ul class="tight">
+    <li>Hat only, or hat plus snow on the landing page? And snow in southern-hemisphere cities?</li>
+    <li>Halloween: witch hat alone, or witch hat on the logo with the pumpkin hub on the loading icon?</li>
+    <li>New Year window: 26 Dec to 2 Jan as drawn, or a shorter 30 Dec to 2 Jan with a plain logo in between?</li>
+    <li>Is it worth moving the navbar logo and loader to SVG? That unlocks GAAD, 3 Dec, Earth Day and every palette idea.</li>
+    <li>Global or per-city for Disability Pride, Lunar New Year and Día de Muertos?</li>
+  </ul>
+</section>
+
+<footer>The source logo is <code>SidewalkDesign/Animation/RotatingWheel/v4/ProjectSidewalkLogo_NoText_WheelchairCircleCentered.svg</code>. Each mock here is also saved as a standalone SVG in <code>SidewalkDesign/Seasonal/</code>. These are sketches to react to, not final art.</footer>
+</main>
+
+<script>
+const DATA = __DATA__;
+const VB = '__VB__';
+const LABEL_COLORS = ['#90C31F','#E679B6','#78B0EA','#F68D3E','#BE87D8','#FABF1C','#63C0AB'];
+const $ = (id) => document.getElementById(id);
+
+/** Returns the logo SVG markup for a variant id; `loader` adds the spinning-wheel classes. */
+function logo(id, loader) {
+  const v = DATA[id];
+  return `<svg class="logo${loader ? ' loader' : ''}" viewBox="${VB}" role="img" aria-label="${v.alt}${loader ? ', as the loading icon' : ''}">${v.svg}</svg>`;
+}
+document.querySelectorAll('[data-logo]').forEach((el) => { el.innerHTML = logo(el.dataset.logo, 'loader' in el.dataset) + `<small>${'loader' in el.dataset ? 'Loading icon' : 'Logo'}</small>`; });
+
+/* ---------- date rule ---------- */
+const LUNAR_NEW_YEAR = { 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3] };
+function thirdThursdayOfMay(y) { const first = new Date(y, 4, 1); return new Date(y, 4, 1 + ((4 - first.getDay() + 7) % 7) + 14); }
+/** Returns the ids of every occasion active on the given local date. */
+function activeEggs(now) {
+  const y = now.getFullYear(), t = new Date(y, now.getMonth(), now.getDate());
+  const on = (m, d) => new Date(y, m - 1, d), plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const within = (a, b) => t >= a && t <= b, eggs = [];
+  if (within(on(12, 3), on(12, 3))) eggs.push('idpd');
+  if (within(on(12, 1), on(12, 25))) eggs.push('christmas');
+  if (t >= on(12, 26) || t <= on(1, 2)) eggs.push('newyear');
+  if (within(on(10, 15), on(10, 31))) eggs.push('halloween');
+  const g = thirdThursdayOfMay(y); if (within(plus(g, -3), g)) eggs.push('gaad');
+  if (within(on(7, 20), on(7, 26))) eggs.push('pride');
+  if (within(on(4, 20), on(4, 22))) eggs.push('earth');
+  const l = LUNAR_NEW_YEAR[y]; if (l && within(plus(on(l[0], l[1]), -1), plus(on(l[0], l[1]), 2))) eggs.push('lunar');
+  return eggs;
+}
+const EGG_NAMES = { idpd: 'Day of Persons with Disabilities', christmas: 'Christmas', newyear: 'New Year', halloween: 'Halloween', gaad: 'GAAD', pride: 'Disability Pride + ADA', earth: 'Earth Day', lunar: 'Lunar New Year' };
+function variantFor(eggs) {
+  if (eggs.includes('christmas')) return eggs.includes('idpd') ? 'santaidpd' : 'santa';
+  const map = { newyear: 'party', halloween: 'witch', gaad: 'gaad', pride: 'pride', earth: 'earth', lunar: 'lunar' };
+  return eggs.length ? map[eggs[0]] : 'none';
+}
+
+/* ---------- stage ---------- */
+let current = 'none', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOTES = { snow: 'slow snow', bats: 'five bats', confetti: 'confetti', fireworks: 'fireworks' };
+function show(id) {
+  current = id;
+  const v = DATA[id];
+  $('navlogo').innerHTML = logo(id, false).replace('role="img" aria-label', 'aria-hidden="true" data-l');
+  $('loader').innerHTML = logo(id, true).replace('role="img" aria-label', 'aria-hidden="true" data-l');
+  $('site').setAttribute('aria-label', `Mock of the Project Sidewalk header, landing page and loading icon. ${v.alt}.`);
+  document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preview === id)));
+  const motion = v.particles ? (reduced ? `Reduced motion: no ${NOTES[v.particles]}, still loading icon, decoration stays.` : `Showing ${v.group}: ${v.label}, with ${NOTES[v.particles]} over the page.`)
+    : (id === 'none' ? 'Showing the everyday logo. Nothing is in season on this date.' : `Showing ${v.group}: ${v.label}. No particles for this one.`);
+  $('stagenote').textContent = motion;
+  setFx(reduced ? null : v.particles);
+}
+const groups = {};
+Object.entries(DATA).forEach(([id, v]) => { (groups[v.group] ||= []).push(id); });
+$('pills').innerHTML = Object.entries(groups).map(([g, ids]) => `<div class="pg"><span>${g}</span><div>${ids.map((id) =>
+  `<button type="button" class="pill" data-preview="${id}" aria-pressed="false">${DATA[id].label}</button>`).join('')}</div></div>`).join('');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-preview]');
+  if (!b) return;
+  show(b.dataset.preview);
+  if (!b.classList.contains('pill')) $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+});
+
+function pretendDate() { const [y, m, d] = $('pretend').value.split('-').map(Number); return y ? new Date(y, m - 1, d) : new Date(); }
+function runDate(apply) {
+  const eggs = activeEggs(pretendDate());
+  $('picked').textContent = eggs.length ? eggs.map((e) => EGG_NAMES[e]).join(' + ') : 'nothing, the everyday logo';
+  if (apply) show(variantFor(eggs));
+}
+const today = new Date();
+$('pretend').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+$('pretend').addEventListener('change', () => runDate(true));
+$('follow').addEventListener('click', () => runDate(true));
+$('rm').checked = reduced;
+$('rm').addEventListener('change', (e) => { reduced = e.target.checked; document.documentElement.classList.toggle('rm', reduced); show(current); });
+document.documentElement.classList.toggle('rm', reduced);
+
+/* ---------- particles: one canvas, never interactive ---------- */
+const cv = $('fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0, navH = 64, mode = null, parts = [], raf = 0, last = 0, spawn = 0;
+const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
+function size() {
+  const r = $('stage').getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; navH = document.querySelector('.nav').offsetHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function seed() {
+  parts = [];
+  if (mode === 'snow') for (let i = 0; i < Math.round(W / 13); i++) parts.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(1, 2.7), vy: rnd(10, 26), ph: rnd(0, 6) });
+  if (mode === 'bats') for (let i = 0; i < 5; i++) parts.push({ x: rnd(0, W), y: rnd(20, H - 30), v: rnd(22, 44) * (i % 2 ? 1 : -1), ph: rnd(0, 6), s: rnd(.8, 1.3) });
+  if (mode === 'confetti') for (let i = 0; i < Math.round(W / 11); i++) parts.push({ x: rnd(0, W), y: rnd(-H, H), vy: rnd(28, 62), rot: rnd(0, 6), vr: rnd(-3, 3), c: pick(LABEL_COLORS), w: rnd(4, 7), h: rnd(7, 11), ph: rnd(0, 6) });
+}
+function setFx(m) {
+  mode = m; cancelAnimationFrame(raf); size(); ctx.clearRect(0, 0, W, H); seed();
+  if (mode) { last = 0; spawn = 0; raf = requestAnimationFrame(tick); }
+}
+function tick(ts) {
+  const dt = last ? Math.min((ts - last) / 1000, .05) : 0; last = ts;
+  ctx.clearRect(0, 0, W, H);
+  if (mode === 'snow') for (const p of parts) {
+    p.ph += dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 7 * dt;
+    if (p.y > H + 4) { p.y = -4; p.x = rnd(0, W); }
+    ctx.fillStyle = p.y < navH ? '#9db1cc' : 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  if (mode === 'bats') for (const p of parts) {
+    p.ph += dt; p.x += p.v * dt;
+    if (p.x > W + 20) p.x = -20; if (p.x < -20) p.x = W + 20;
+    const y = p.y + Math.sin(p.ph * 1.3) * 10, f = .35 + .65 * Math.abs(Math.sin(p.ph * 7));
+    ctx.save(); ctx.translate(p.x, y); ctx.scale(p.s, p.s); ctx.fillStyle = y < navH ? '#5b3a8c' : '#cbb6ee';
+    ctx.beginPath(); ctx.moveTo(-12, 0); ctx.quadraticCurveTo(-7, -9 * f, -2, -2); ctx.lineTo(-1.5, -5); ctx.lineTo(0, -3); ctx.lineTo(1.5, -5); ctx.lineTo(2, -2);
+    ctx.quadraticCurveTo(7, -9 * f, 12, 0); ctx.quadraticCurveTo(8, -1, 6, 3); ctx.quadraticCurveTo(3, 1, 0, 4); ctx.quadraticCurveTo(-3, 1, -6, 3); ctx.quadraticCurveTo(-8, -1, -12, 0);
+    ctx.fill(); ctx.restore();
+  }
+  if (mode === 'confetti') for (const p of parts) {
+    p.ph += dt * 2; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 14 * dt; p.rot += p.vr * dt;
+    if (p.y > H + 10) { p.y = -10; p.x = rnd(0, W); }
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.ph)); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  }
+  if (mode === 'fireworks') {
+    spawn -= dt;
+    if (spawn <= 0) {
+      spawn = rnd(.7, 1.4);
+      const x = rnd(W * .1, W * .9), y = rnd(navH + 30, Math.max(navH + 40, H * .6)), c = pick(LABEL_COLORS);
+      for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, v = rnd(34, 72); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c }); }
+    }
+    parts = parts.filter((p) => p.life > 0);
+    for (const p of parts) {
+      p.life -= dt * .75; p.vy += 26 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  raf = requestAnimationFrame(tick);
+}
+addEventListener('resize', () => { if (mode) { size(); seed(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (mode) { last = 0; raf = requestAnimationFrame(tick); } });
+
+/* ---------- calendar strip (2027) ---------- */
+const doy = (m, d) => (new Date(2027, m - 1, d) - new Date(2027, 0, 1)) / 864e5;
+const ROWS = [
+  ['New Year', 'rec', [[1, 1, 1, 2], [12, 26, 12, 31]]], ['Lunar New Year', 'maybe', [[2, 5, 2, 8]]], ['Earth Day', 'maybe', [[4, 20, 4, 22]]],
+  ['GAAD', 'rec', [[5, 17, 5, 20]]], ['Disability Pride + ADA', 'maybe', [[7, 20, 7, 26]]], ['Halloween', 'fixed', [[10, 15, 10, 31]]],
+  ['Christmas', 'fixed', [[12, 1, 12, 25]]], ['Persons with Disabilities', 'rec', [[12, 3, 12, 3]]],
+];
+$('cal').innerHTML = `<span></span><div class="months">${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((m) => `<span>${m}</span>`).join('')}</div>` +
+  ROWS.map(([name, cls, spans]) => `<span>${name}</span><div class="track">${spans.map(([m1, d1, m2, d2]) =>
+    `<i class="bar ${cls}" style="left:${(Math.round(doy(m1, d1)) / 365 * 100).toFixed(2)}%;width:${((Math.round(doy(m2, d2) - doy(m1, d1)) + 1) / 365 * 100).toFixed(2)}%"></i>`).join('')}</div>`).join('');
+
+runDate(true);
+</script>
+</body>
+</html>
