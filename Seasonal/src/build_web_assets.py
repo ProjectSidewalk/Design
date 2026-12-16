@@ -1,12 +1,15 @@
 """Builds the seasonal logo assets that SidewalkWebpage serves (issue ProjectSidewalk/SidewalkWebpage#6185).
 
 Reads the locked round-4 art in ../round4/ (round 6 for Lunar New Year) and writes to <webpage>/public/images/seasonal/:
-  navbar-<season>.svg     the horizontal logo (icon + wordmark) with the seasonal icon, navbar-size hats
-  loader-<season>.svg     the animated loading icon dressed for the season (gen_loader.py, issue #6195)
+  navbar-<season>.svg     the horizontal logo (icon + wordmark) with the seasonal icon, navbar-size hats; one file
+                          for New Year, whose small hat is too small to carry the year (issue #6200)
+  loader-<season>.svg     the animated loading icon dressed for the season (gen_loader.py, issue #6195); one file per
+                          year for New Year, loader-new-year-<year>.svg, whose hat carries the year
 and the plain loading icon to <webpage>/public/images/loader.svg.
 
 Every navbar file shares one viewBox (the horizontal logo's, padded by PAD), so one CSS rule sizes them all and the
-wordmark lands exactly where the plain PNG's does.
+wordmark lands exactly where the plain PNG's does. A file this script stops writing is not deleted: remove it from the
+webpage by hand (its SeasonalThemeSpec fails until you do).
 
 Usage: python3 build_web_assets.py <path to SidewalkWebpage checkout>
 """
@@ -26,9 +29,12 @@ ICON_PATHS = range(15, 21)  # paths 15-20 of the horizontal file are the icon; 0
 W, H = 797.318, 207.581
 # The navbar is 38px tall, border included, around a 28px logo (40px in the landing page's 50px bar, which the page CSS
 # nudges down 2px), so a hat has 4.5px above the logo before it leaves the header, which on prod sits at the very top
-# of the window. 37 units is 5px at 28px, but HAT_LIMIT keeps the painted hats to about 32 units (4.3px); the left pad
-# is for the sleigh runners.
-PAD = dict(top=37, left=16, right=0, bottom=0)
+# of the window. 37 units is 5px at 28px, but HAT_LIMIT keeps the painted hats to about 32 units (4.3px).
+# The left and bottom pads are for the Christmas Eve sleigh runner, which reaches 1.9 units left of the logo (its round
+# cap) and 9.4 below it (issue #6200); the Disability Pride fan dips 1.3 below. Bottom 12 rather than 10 keeps the
+# runner clear of the edge's anti-aliasing at navbar size. The webpage's main.css margins mirror these numbers, and its
+# seasonal-logo e2e spec fails if any navbar file paints outside its viewBox.
+PAD = dict(top=37, left=20, right=0, bottom=12)
 HEAD_CX, HEAD_CY = 949.36, 135.23  # head centre in the 1296-unit icon
 HEAD_TOP_H = 0.0  # head top in horizontal-logo units
 # Highest point of each navbar-size hat in horizontal-logo units, measured with getBBox on the unscaled art.
@@ -50,7 +56,7 @@ SEASONS = {
   'disability-pride': ('logo-disability-pride.svg', None),
   'halloween': ('logo-halloween-witch-patched-buckle-orange-small.svg', 'overlay-hat-witch-pb-orange.svg'),
 }
-NEW_YEARS = range(2027, 2032)  # the party hat carries the year; one file per year
+NEW_YEARS = range(2027, 2032)  # the loader's party hat carries the year; one loader per year
 
 # Same motion as the concept board; in its own <style> because the file is shown as an <img>.
 SWAY_CSS = ('<style>@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(8deg)}}'
@@ -67,6 +73,7 @@ def inner(svg_text):
 
 
 def with_year(svg_text, year):
+  """The art with the party hat's '27 replaced by the given year's last two digits; used by gen_loader.py."""
   return svg_text.replace('’27', f'’{year % 100:02d}')
 
 
@@ -108,11 +115,10 @@ def main(webpage):
   wordmark = ''.join(p for i, p in enumerate(paths) if i not in ICON_PATHS)
   written = []
   for season, (art_file, _) in SEASONS.items():
+    # The navbar-size party hat has no digits, so one New Year file serves every year (issue #6200).
     art = fit_hat((ROUND4 / art_file).read_text(), art_file)
-    variants = [(f'-{y}', with_year(art, y)) for y in NEW_YEARS] if season == 'new-year' else [('', art)]
-    for suffix, a in variants:
-      written.append(f'navbar-{season}{suffix}.svg')
-      (out / written[-1]).write_text(navbar(a, wordmark, season in ANIMATED_NAVBAR))
+    written.append(f'navbar-{season}.svg')
+    (out / written[-1]).write_text(navbar(art, wordmark, season in ANIMATED_NAVBAR))
   import gen_loader  # imports this module, so not at the top
   for name, svg in gen_loader.outputs():
     if name == 'loader.svg':
