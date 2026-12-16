@@ -146,6 +146,22 @@ def overlay_inner(webpage, name):
     return s[s.index(">", s.index("<svg")) + 1:s.rindex("</svg>")]
 
 
+LOGO_HEAD = (949.36, 135.23)  # the head circle's centre in the logo art (Logos/.../WheelchairCircleCentered.svg)
+
+
+def comp_offset(head):
+    """The shift that moves the AE comp onto the logo art, measured from the head circle (about -44, -42)."""
+    ks = head["ks"]
+    ax, ay = static_value(ks["a"])[:2]
+    px, py = static_value(ks["p"])[:2]
+    g = head["shapes"][0]
+    gx, gy = next(x for x in g["it"] if x["ty"] == "tr")["p"]["k"][:2]
+    v = next(x for x in g["it"] if x["ty"] == "sh")["ks"]["k"]["v"]
+    cx = px - ax + gx + (min(x for x, _ in v) + max(x for x, _ in v)) / 2
+    cy = py - ay + gy + (min(y for _, y in v) + max(y for _, y in v)) / 2
+    return LOGO_HEAD[0] - cx, LOGO_HEAD[1] - cy
+
+
 def fade_rule(cls, start, end):
     """Opacity keyframes that fade cls in over frames start-end and reset with the panels at frame 28."""
     return (f".{cls}{{opacity:0;animation:{cls} {CYCLE_S}s linear infinite}}@keyframes {cls}{{0%,{pct(start)}"
@@ -153,35 +169,61 @@ def fade_rule(cls, start, end):
 
 
 def build(season=None, webpage=None, year=None):
-    """Build a loader SVG from the Lottie export and return its text: plain, or dressed for a season."""
+    """Build a loader SVG from the Lottie export and return its text: plain, or dressed for a season.
+
+    Layers stack as in the comp (Lottie lists them top first): the sidewalk under the rider, then legs, body, arm,
+    wheel and head. The comp sits OFFSET away from the logo art, so every layer is shifted back onto it; that puts the
+    rider exactly where the navbar logo's hats, Pride fan, sleigh and sprout expect him.
+    """
     data = json.loads(SRC.read_text())
     art = season_art(SEASONS[season][0]) if season else None
     layers = {l["nm"].replace(" Outlines", ""): l for l in data["layers"]}
-    css, body = [], []
+    dx, dy = comp_offset(layers["Head"])
+    css, under, rider = [], [], []
 
     def transform(layer):
         ks = layer["ks"]
         ax, ay = static_value(ks["a"])[:2]
         px, py = static_value(ks["p"])[:2]
-        return ax, ay, px, py
+        return ax, ay, px + dx, py + dy
 
-    # Static body parts.
-    for name in ["Legs", "Body Core", "Head"]:
+    # The sidewalk: opacity keyframes within the first cycle; each panel is hidden from the reset to the loop's end.
+    fills, base, fan, extras = art if art else (None, None, [], "")
+    if fan:
+        # The Pride fan's five bands fade in one after another across the panels' window (frames 0-22), starting at
+        # the right as the panels do; the charcoal base fades in with the first band.
+        lo, hi = 0, 22
+        step = (hi - lo) / len(fan)
+        under.append(base.replace("<path ", '<path class="f0" ', 1))
+        css.append(fade_rule("f0", lo, lo + step))
+        for k, seg in enumerate(reversed(fan)):
+            cls = f"f{k + 1}"
+            under.append(re.sub(r'class="seg" style="--i:\d+"', f'class="{cls}"', seg))
+            css.append(fade_rule(cls, lo + k * step, lo + (k + 1) * step))
+    else:
+        for idx, (name, cls) in enumerate([("Red Sidewalk Panel", "p1"), ("Yellow Sidewalk Panel", "p2"),
+                                           ("Green Sidewalk Panel", "p3")]):
+            l = layers[name]
+            ax, ay, px, py = transform(l)
+            kf = keyframes(l["ks"]["o"])
+            steps = [(0, 0)] if kf[0][0] > 0 else []
+            steps += [(t, v[0] / 100) for t, v in kf]
+            steps.append((CYCLE_FRAMES, 0))
+            rule = "".join(f"{pct(t)}{{opacity:{fmt(v)}}}" for t, v in steps)
+            for d, fill in layer_paths(l):
+                fill = fills[idx] if fills else fill
+                under.append(f'<path class="{cls}" transform="translate({fmt(px - ax)} {fmt(py - ay)})" '
+                             f'fill="{fill}" d="{d}"/>')
+            css.append(f".{cls}{{opacity:0;animation:{cls} {CYCLE_S}s linear infinite}}@keyframes {cls}{{{rule}}}")
+
+    def static(name):
         l = layers[name]
         ax, ay, px, py = transform(l)
         for d, fill in layer_paths(l):
-            body.append(f'<path transform="translate({fmt(px - ax)} {fmt(py - ay)})" fill="{fill}" d="{d}"/>')
+            rider.append(f'<path transform="translate({fmt(px - ax)} {fmt(py - ay)})" fill="{fill}" d="{d}"/>')
 
-    # Wheel: rotates about its anchor; 360 degrees per 60 frames, so 180 per cycle (the wheel is half-turn symmetric).
-    l = layers["Wheel"]
-    ax, ay, px, py = transform(l)
-    full = l["ks"]["r"]["k"][-1]["s"][0] - l["ks"]["r"]["k"][0]["s"][0]
-    per_cycle = full * CYCLE_FRAMES / l["ks"]["r"]["k"][-1]["t"]
-    wheel = "".join(f'<path fill="{f}" d="{d}"/>' for d, f in layer_paths(l, cut_hub=True))
-    body.append(f'<g class="wheel"><g transform="translate({fmt(-ax)} {fmt(-ay)})">{wheel}</g></g>')
-    at = f"translate({fmt(px)}px,{fmt(py)}px) rotate"
-    css.append(f".wheel{{transform:{at}(0deg);animation:wheel {CYCLE_S}s linear infinite}}"
-               f"@keyframes wheel{{to{{transform:{at}({fmt(per_cycle)}deg)}}}}")
+    static("Legs")
+    static("Body Core")
 
     # Arm: position and rotation keyframes about its anchor (AE's default linear handles).
     l = layers["Arm"]
@@ -189,49 +231,33 @@ def build(season=None, webpage=None, year=None):
     ax, ay = static_value(ks["a"])[:2]
     pos, rot = keyframes(ks["p"]), keyframes(ks["r"])
     assert [t for t, _ in pos] == [t for t, _ in rot], "arm keys must share frames"
-    steps = "".join(f"{pct(t)}{{transform:translate({fmt(p[0])}px,{fmt(p[1])}px) rotate({fmt(r[0])}deg)}}"
-                    for (t, p), (_, r) in zip(pos, rot))
+
+    def arm_at(p, r):
+        return f"translate({fmt(p[0] + dx)}px,{fmt(p[1] + dy)}px) rotate({fmt(r[0])}deg)"
+
+    steps = "".join(f"{pct(t)}{{transform:{arm_at(p, r)}}}" for (t, p), (_, r) in zip(pos, rot))
     arm = "".join(f'<path fill="{f}" d="{d}"/>' for d, f in layer_paths(l))
-    body.append(f'<g class="arm"><g transform="translate({fmt(-ax)} {fmt(-ay)})">{arm}</g></g>')
-    p0, r0 = pos[0][1], rot[0][1][0]
-    css.append(f".arm{{transform:translate({fmt(p0[0])}px,{fmt(p0[1])}px) rotate({fmt(r0)}deg);"
-               f"animation:arm {CYCLE_S}s linear infinite}}@keyframes arm{{{steps}}}")
+    rider.append(f'<g class="arm"><g transform="translate({fmt(-ax)} {fmt(-ay)})">{arm}</g></g>')
+    css.append(f".arm{{transform:{arm_at(pos[0][1], rot[0][1])};animation:arm {CYCLE_S}s linear infinite}}"
+               f"@keyframes arm{{{steps}}}")
 
-    # Sidewalk panels: opacity keyframes within the first cycle; each is hidden from the reset to the loop's end.
-    fills, base, fan, extras = art if art else (None, None, [], "")
-    fan_window = (0, 22)  # the first panel starts fading in at frame 0, the last is full at 22
-    if fan:
-        # The Pride fan's five bands fade in one after another across the panels' window, starting at the right as
-        # the panels do; the charcoal base fades in with the first band.
-        lo, hi = fan_window
-        step = (hi - lo) / len(fan)
-        order = list(reversed(fan))
-        body.append(base.replace("<path ", '<path class="f0" ', 1))
-        css.append(fade_rule("f0", lo, lo + step))
-        for k, seg in enumerate(order):
-            cls = f"f{k + 1}"
-            body.append(re.sub(r'class="seg" style="--i:\d+"', f'class="{cls}"', seg))
-            css.append(fade_rule(cls, lo + k * step, lo + (k + 1) * step))
-    for idx, (name, cls) in enumerate([("Red Sidewalk Panel", "p1"), ("Yellow Sidewalk Panel", "p2"),
-                                       ("Green Sidewalk Panel", "p3")]):
-        if fan:
-            break
-        l = layers[name]
-        ax, ay, px, py = transform(l)
-        kf = keyframes(l["ks"]["o"])
-        steps = [(0, 0)] if kf[0][0] > 0 else []
-        steps += [(t, v[0] / 100) for t, v in kf]
-        steps.append((CYCLE_FRAMES, 0))
-        rule = "".join(f"{pct(t)}{{opacity:{fmt(v)}}}" for t, v in steps)
-        for d, fill in layer_paths(l):
-            fill = fills[idx] if fills else fill
-            body.append(f'<path class="{cls}" transform="translate({fmt(px - ax)} {fmt(py - ay)})" '
-                        f'fill="{fill}" d="{d}"/>')
-        css.append(f".{cls}{{opacity:0;animation:{cls} {CYCLE_S}s linear infinite}}@keyframes {cls}{{{rule}}}")
+    # Wheel: rotates about its anchor; 360 degrees per 60 frames, so 180 per cycle (the wheel is half-turn symmetric).
+    l = layers["Wheel"]
+    ax, ay, px, py = transform(l)
+    full = l["ks"]["r"]["k"][-1]["s"][0] - l["ks"]["r"]["k"][0]["s"][0]
+    per_cycle = full * CYCLE_FRAMES / l["ks"]["r"]["k"][-1]["t"]
+    wheel = "".join(f'<path fill="{f}" d="{d}"/>' for d, f in layer_paths(l, cut_hub=True))
+    rider.append(f'<g class="wheel"><g transform="translate({fmt(-ax)} {fmt(-ay)})">{wheel}</g></g>')
+    at = f"translate({fmt(px)}px,{fmt(py)}px) rotate"
+    css.append(f".wheel{{transform:{at}(0deg);animation:wheel {CYCLE_S}s linear infinite}}"
+               f"@keyframes wheel{{to{{transform:{at}({fmt(per_cycle)}deg)}}}}")
 
-    # Extras on the sidewalk (the sleigh's runner and bells, the sprout) arrive with the last panel.
+    static("Head")
+
+    # Extras (the sleigh's runner and bells, the sprout) sit over the rider as in the navbar logo, and arrive with the
+    # last panel.
     if extras.strip():
-        body.append(f'<g class="x">{extras}</g>')
+        rider.append(f'<g class="x">{extras}</g>')
         css.append(fade_rule("x", 14, 22))
 
     overlay = ""
@@ -241,10 +267,10 @@ def build(season=None, webpage=None, year=None):
     # Under reduced motion the loader is the static logo: everything shown, wheel and arm at rest.
     faders = ",".join([".p1", ".p2", ".p3", ".x"] + [f".f{k}" for k in range(len(fan) + 1)])
     css.append(f"@media (prefers-reduced-motion:reduce){{.wheel,.arm,{faders}{{animation:none}}{faders}{{opacity:1}}}}")
-    css.append(".wheel{transform-box:view-box;transform-origin:0 0}.arm{transform-box:view-box;transform-origin:0 0}")
+    css.append(".wheel,.arm{transform-box:view-box;transform-origin:0 0}")
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VIEWBOX}">'
-            f'<style>{"".join(css)}</style>{"".join(body)}{overlay}</svg>\n')
+            f'<style>{"".join(css)}</style>{"".join(under)}{"".join(rider)}{overlay}</svg>\n')
 
 
 def outputs(webpage):
@@ -258,17 +284,49 @@ def outputs(webpage):
             yield f"loader-{season}.svg", build(season, webpage)
 
 
+# Preview cards: (file, title, when it shows). New Year differs only in the year, so one stands for all five.
+PREVIEW = [
+    ("loader.svg", "Plain", "Every other day"),
+    ("loader-christmas.svg", "Christmas", "Dec 1-25"),
+    ("loader-christmas-eve.svg", "Christmas Eve", "Dec 24-25"),
+    ("loader-idpd.svg", "Intl. Day of Persons with Disabilities", "Dec 3"),
+    ("loader-new-year-2027.svg", "New Year", "Dec 26-Jan 2 (one file per year, 2027-2031)"),
+    ("loader-lunar-new-year.svg", "Lunar New Year", "Varies by year"),
+    ("loader-earth-day.svg", "Earth Day", "Apr 22"),
+    ("loader-disability-pride.svg", "Disability Pride Month", "July"),
+    ("loader-halloween.svg", "Halloween", "Oct 15-31"),
+]
+
+
 def preview(names):
-    """A page showing each loader animated on white and on navy, and the plain WebP for comparison."""
+    """A page of cards, one per loader, plus the shipped WebP drawn in the same frame for comparison."""
     webp = "../../Animation/RotatingWheel/v4/ProjectSidewalk_LoadingAnimation_WithArmMovement_Medium.webp"
-    cells = "".join(f'<figure><div class="slot"><img src="{n}" alt=""></div><div class="slot dark"><img src="{n}" '
-                    f'alt=""></div><figcaption>{n}</figcaption></figure>' for n in names)
-    return f"""<!doctype html><meta charset="utf-8"><title>Seasonal loaders (#6195)</title>
-<style>body{{font:13px system-ui;margin:24px;display:flex;flex-wrap:wrap;gap:24px}}figure{{margin:0}}
-.slot{{position:relative;width:200px;height:200px;margin-bottom:6px}}.dark{{background:#2d2a3f}}
-.slot img{{position:absolute;top:-16.75%;left:-5.57%;width:115.6%}}.slot img.webp{{position:static;width:200px}}</style>
-<figure><div class="slot"><img class="webp" src="{webp}" alt=""></div><figcaption>shipped WebP</figcaption></figure>
-{cells}"""
+
+    def card(img, title, when):
+        return (f'<figure class="card"><div class="stage">{img}</div>'
+                f'<figcaption><strong>{title}</strong><span>{when}</span></figcaption></figure>')
+
+    plain = (card(f'<img class="webp" src="{webp}" alt="">', "Shipped WebP", "For comparison")
+             + "".join(card(f'<img src="{f}" alt="">', t, w) for f, t, w in PREVIEW[:1]))
+    seasons = "".join(card(f'<img src="{f}" alt="">', t, w) for f, t, w in PREVIEW[1:])
+    # The SVGs use the hat overlays' padded box (1456 units); the WebP's 200px frame shows 1259.5 of them, from
+    # (-9.8, -39), so at 231px the WebP sits 11px in and 33.5px down to line up with them.
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Seasonal loaders (#6195)</title>
+<style>
+body{{font:14px/1.4 system-ui,sans-serif;color:#2d2a3f;background:#f4f3ef;margin:0;padding:32px}}
+h1{{font-size:22px;margin:0 0 4px}}h2{{font-size:16px;margin:32px 0 12px}}p{{margin:0;color:#5c5a6a}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}}
+.card{{margin:0;background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgb(0 0 0 / 8%)}}
+.stage{{width:231px;height:234px;margin:0 auto}}.stage img{{width:231px;height:231px;display:block}}
+.stage img.webp{{width:200px;height:200px;margin:33.5px 0 0 11px}}
+figcaption{{display:flex;flex-direction:column;margin-top:8px}}figcaption span{{color:#5c5a6a;font-size:13px}}
+</style>
+<h1>Loading animation, by season</h1>
+<p>Issue #6195. Each loader is one SVG built from the After Effects export and its season's navbar art.</p>
+<h2>Plain</h2><div class="grid">{plain}</div>
+<h2>Seasons</h2><div class="grid">{seasons}</div>
+</html>
+"""
 
 
 if __name__ == "__main__":
