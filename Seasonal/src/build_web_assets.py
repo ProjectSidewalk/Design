@@ -83,9 +83,14 @@ def fit_hat(art, art_file):
   return art.replace('<g class="hat">', f'<g class="hat" transform="{pivot}">', 1)
 
 
-def navbar(art, wordmark):
+# Navbar files whose art sways (its `sway` groups pivot where the decoration hangs). Jon (2026-12-16): the lantern
+# swings from its pole. Off under prefers-reduced-motion, via SWAY_CSS.
+ANIMATED_NAVBAR = {'lunar-new-year'}
+
+
+def navbar(art, wordmark, animated=False):
   vb = f'{-PAD["left"]} {-PAD["top"]} {W + PAD["left"] + PAD["right"]:.3f} {H + PAD["top"] + PAD["bottom"]:.3f}'
-  return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{wordmark}'
+  return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{SWAY_CSS if animated else ""}{wordmark}'
           f'<g transform="translate({TX:.3f} {TY:.3f}) scale({SCALE:.6f})">{inner(art)}</g></svg>\n')
 
 
@@ -112,7 +117,7 @@ def main(webpage):
       if season == 'new-year' else [('', art, hat)]
     for suffix, a, h in variants:
       written.append(f'navbar-{season}{suffix}.svg')
-      (out / written[-1]).write_text(navbar(a, wordmark))
+      (out / written[-1]).write_text(navbar(a, wordmark, season in ANIMATED_NAVBAR))
       if h and f'loader-hat-{hat_name}{suffix}.svg' not in written:
         written.append(f'loader-hat-{hat_name}{suffix}.svg')
         (out / written[-1]).write_text(loader_hat(h))
