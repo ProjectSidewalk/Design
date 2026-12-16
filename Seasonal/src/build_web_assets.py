@@ -31,9 +31,9 @@ W, H = 797.318, 207.581
 # nudges down 2px), so a hat has 4.5px above the logo before it leaves the header, which on prod sits at the very top
 # of the window. 37 units is 5px at 28px, but HAT_LIMIT keeps the painted hats to about 32 units (4.3px).
 # The left and bottom pads are for the Christmas Eve sleigh runner, which reaches about 18 units left of the logo (its
-# round cap, 1.9 past the old 16-unit pad) and 9.4 below it (issue #6200); the Disability Pride fan dips 1.3 below. Bottom 12 rather than 10 keeps the
-# runner clear of the edge's anti-aliasing at navbar size. The webpage's main.css margins mirror these numbers, and its
-# seasonal-logo e2e spec fails if any navbar file paints outside its viewBox.
+# round cap, 1.9 past the old 16-unit pad) and 9.4 below it (issue #6200); the Disability Pride fan dips 1.3 below.
+# Bottom 12 rather than 10 keeps the runner clear of the edge's anti-aliasing at navbar size. The webpage's main.css
+# margins mirror these numbers, and its seasonal-logo e2e spec fails if any navbar file paints outside its viewBox.
 PAD = dict(top=37, left=20, right=0, bottom=12)
 HEAD_CX, HEAD_CY = 949.36, 135.23  # head centre in the 1296-unit icon
 HEAD_TOP_H = 0.0  # head top in horizontal-logo units
