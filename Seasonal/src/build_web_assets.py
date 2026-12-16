@@ -30,8 +30,8 @@ W, H = 797.318, 207.581
 # The navbar is 38px tall, border included, around a 28px logo (40px in the landing page's 50px bar, which the page CSS
 # nudges down 2px), so a hat has 4.5px above the logo before it leaves the header, which on prod sits at the very top
 # of the window. 37 units is 5px at 28px, but HAT_LIMIT keeps the painted hats to about 32 units (4.3px).
-# The left and bottom pads are for the Christmas Eve sleigh runner, which reaches 1.9 units left of the logo (its round
-# cap) and 9.4 below it (issue #6200); the Disability Pride fan dips 1.3 below. Bottom 12 rather than 10 keeps the
+# The left and bottom pads are for the Christmas Eve sleigh runner, which reaches about 18 units left of the logo (its
+# round cap, 1.9 past the old 16-unit pad) and 9.4 below it (issue #6200); the Disability Pride fan dips 1.3 below. Bottom 12 rather than 10 keeps the
 # runner clear of the edge's anti-aliasing at navbar size. The webpage's main.css margins mirror these numbers, and its
 # seasonal-logo e2e spec fails if any navbar file paints outside its viewBox.
 PAD = dict(top=37, left=20, right=0, bottom=12)
