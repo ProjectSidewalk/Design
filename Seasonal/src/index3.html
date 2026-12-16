@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sidewalk seasonal easter eggs, round 3</title>
+<meta name="claude:search" content="Round 3 of a concept board of seasonal logo decorations for Project Sidewalk, the crowdsourced sidewalk accessibility mapping project. Compare five Santa hats, four witch hats, four party hats, lantern ideas and awareness-day sidewalk colors on a mock site header, at 28 px navbar size and on a spinning loading icon with hats that sway. Light page of animated SVG logo mockups with a variant switcher; also called holiday easter eggs or seasonal doodles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one live "site" stage up top that every card can push itself into; below it one section per occasion, each a grid of variant cards showing large logo, loading icon and the 28 px navbar rendering. */
+:root{
+  --bg:#f5f4f8; --surface:#ffffff; --ink:#2d2a3f; --muted:#5d5a72; --line:#dcd9e6;
+  --accent:#a83f22; --tile:#ffffff;
+  --rec-bg:#d6efe4; --rec-ink:#14523a; --maybe-bg:#fdeec7; --maybe-ink:#664600; --fixed-bg:#fbdcd2; --fixed-ink:#7a2a12;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+    --accent:#f3a085; --tile:#f4f2f8;
+    --rec-bg:#1d4a39; --rec-ink:#c9f0df; --maybe-bg:#514010; --maybe-ink:#fbe6ad; --fixed-bg:#5a2616; --fixed-ink:#ffd8cb;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#191724; --surface:#242133; --ink:#eceaf4; --muted:#b1adc6; --line:#3b3750;
+  --accent:#f3a085; --tile:#f4f2f8;
+  --rec-bg:#1d4a39; --rec-ink:#c9f0df; --maybe-bg:#514010; --maybe-ink:#fbe6ad; --fixed-bg:#5a2616; --fixed-ink:#ffd8cb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 72px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:800}
+h3{font-size:21px;font-weight:600}
+h4{font-size:18px;font-weight:600}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);font-size:19px}
+.prose{max-width:70ch;display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:20px}
+.kicker{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header.top{display:flex;flex-direction:column;gap:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.picks li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+.chip{display:inline-block;white-space:nowrap;border-radius:6px;padding:2px 8px;font:700 13px/1.5 var(--body);vertical-align:middle}
+.chip.rec{background:var(--rec-bg);color:var(--rec-ink)}
+.chip.maybe{background:var(--maybe-bg);color:var(--maybe-ink)}
+.chip.fixed{background:var(--fixed-bg);color:var(--fixed-ink)}
+
+/* ---- stage: a mock of the real site, so its colors are fixed, not themed ---- */
+.stagewrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.stage{position:relative;border-radius:10px;overflow:hidden;border:1px solid #cfcbdc;background:#fff}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nav{display:flex;align-items:center;gap:9px;height:64px;padding:0 18px;background:#fff;color:#2d2a3f;border-bottom:1px solid #e6e3ee}
+.navlogo{display:block;width:28px;height:28px;flex:none}
+svg.logo{overflow:visible;display:block}
+.navlogo svg{width:28px;height:28px}
+.word{font:800 15px/1 var(--display);letter-spacing:.09em;white-space:nowrap}
+.links{margin-left:auto;display:flex;gap:18px;font-size:15px;color:#4d4a63;white-space:nowrap;overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:34px 28px;background:linear-gradient(160deg,#2d2a3f 0%,#3a3556 100%);color:#fff;min-height:250px}
+.hero .h{font:800 clamp(24px,4vw,36px)/1.1 var(--display);max-width:14ch;text-wrap:balance}
+.hero .s{margin-top:10px;color:#d9d6e8;max-width:34ch;font-size:16px}
+.cta{display:inline-block;margin-top:16px;background:#78c8aa;color:#1d2b25;font-weight:700;border-radius:8px;padding:9px 16px;font-size:15px}
+.herotiles{display:flex;gap:14px;flex-wrap:wrap}
+.loadtile{background:#fff;color:#2d2a3f;border-radius:14px;padding:38px 20px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;flex:none}
+.loadtile svg{width:132px;height:132px}
+.stagenote{font-size:15px;color:var(--muted)}
+.controls{display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:8px}
+.pillgroups{display:flex;flex-wrap:wrap;gap:10px 18px}
+.pg{display:flex;flex-direction:column;gap:5px}
+.pg span{font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.pg div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;cursor:pointer}
+.pill,.btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:15px}
+.pill:hover,.btn:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+input[type=date]{font:inherit;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+label.check{display:inline-flex;align-items:center;gap:8px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+output{font-weight:700}
+
+/* ---- motion: wheel spin and segment fade on the loader, hat sway wherever .anim is set ---- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes segfade{0%,100%{opacity:.12}28%,82%{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(8deg)}}
+@keyframes sway2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+.loader .wheel{transform-origin:648px 648px;animation:spin 2.4s linear infinite}
+.loader .seg{animation:segfade 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * .16s)}
+.anim .sway{transform-origin:0 0;animation:sway 2.4s ease-in-out infinite}
+.anim .sway2{transform-origin:0 0;animation:sway2 2.4s ease-in-out infinite;animation-delay:.3s}
+html.rm .loader .wheel,html.rm .loader .seg,html.rm .anim .sway,html.rm .anim .sway2{animation:none}
+@media (prefers-reduced-motion: reduce){.loader .wheel,.loader .seg,.anim .sway,.anim .sway2{animation:none}}
+
+/* ---- cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card.rec{border-color:#3fa37d;box-shadow:0 0 0 2px #3fa37d inset}
+.tile{background:var(--tile);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:44px 14px 12px;color:#5d5a72}
+.tile .pair{display:flex;justify-content:center;gap:14px}
+.tile .pair svg{width:138px;height:138px}
+.tile figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px}
+.navstrip{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border:1px solid #e6e3ee;border-radius:8px;background:#fff;color:#2d2a3f}
+.navstrip svg{width:28px;height:28px;flex:none}
+.navstrip .word{font-size:13px}
+.navstrip .alt{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:#5d5a72;white-space:nowrap}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1;font-size:15.5px}
+.cbody .row{justify-content:space-between}
+.cbody .build{color:var(--muted);font-size:14.5px}
+.cbody .btn{margin-top:auto;align-self:flex-start}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+code{font-family:var(--mono);font-size:.9em}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #8884;vertical-align:-3px;margin-right:8px}
+
+/* ---- navbar size comparison ---- */
+.sizes{background:var(--tile);color:#2d2a3f;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
+.sizes table{min-width:620px;font-size:14px}
+.sizes th,.sizes td{border-bottom:1px solid #e6e3ee;padding:22px 14px 10px 0;vertical-align:bottom}
+.sizes thead th{color:#5d5a72;padding-top:0}
+.sizes svg{display:inline-block;vertical-align:bottom}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.two>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+footer{color:var(--muted);font-size:14.5px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="ps-s1" d="M443.21,670.94H140.75c4.41,127.01,55.2,242.18,136,329.16l213.93-213.92c-26.51-31.79-43.72-71.57-47.47-115.23Z"/><path id="ps-s2" d="M304.72,1027.93c86.84,80.14,201.49,130.49,327.9,134.88v-302.46c-43.06-3.69-82.32-20.53-113.89-46.42l-214.01,214Z"/><path id="ps-s3" d="M784.57,812.34c-31.9,26.83-71.96,44.24-115.93,48.01v302.46c127.33-4.43,242.76-55.43,329.81-136.59l-213.88-213.88Z"/><path id="ps-body" d="M882.37,783.41c4.8,23.05,24.55,37.18,39.06,37.18h104.98c22.47,0,40.85-18.38,40.85-40.85v-5.84c0-22.47-34.48-40.85-56.95-40.85h-11.49l60.17-251.51c1.21-14.81-4.05-29.42-14.41-40.06-10.37-10.64-24.86-16.26-39.67-15.45l-179.23,9.98,98.64-112.34c14.05-16,18.07-37.33,12.63-56.4-2.87-13.06-10.78-24.95-22.93-32.54-.37-.27-235.78-137.02-235.78-137.02-19.22-11.17-43.44-8.71-60.03,6.09l-114.99,102.57c-21.19,18.9-23.04,51.39-4.14,72.58,18.9,21.18,51.39,23.05,72.58,4.14l87.18-77.76,72.07,41.85-118.72,135.21c-.42.03-.79.11-1.25.12"/><path id="ps-head" d="M949.36,221.28c47.52,0,86.04-38.52,86.04-86.05s-38.52-86.05-86.04-86.05-86.05,38.53-86.05,86.05,38.52,86.05,86.05,86.05Z"/><path id="ps-w1" d="M702.94,729.85c-15.71,10.57-34.63,16.75-55,16.75-54.47,0-98.63-44.16-98.63-98.63,0-20.36,6.17-39.28,16.75-55l-121.66-121.66c-41.1,47.32-66.04,109.05-66.04,176.65,0,148.89,120.7,269.58,269.58,269.58,67.6,0,129.34-24.94,176.65-66.04l-121.66-121.66Z"/><path id="ps-w2" d="M592.28,566.54c15.84-10.85,35.01-17.21,55.66-17.21,54.47,0,98.63,44.16,98.63,98.63,0,20.66-6.36,39.82-17.21,55.66l121.59,121.59c41.42-47.4,66.57-109.37,66.57-177.26,0-148.89-120.7-269.58-269.58-269.58-67.89,0-129.86,25.15-177.26,66.57l121.59,121.59Z"/></defs></svg>
+<main>
+
+<header class="top">
+  <p class="kicker">Round 3 · riffs on your round-1 picks · drawn 15 Dec 2026</p>
+  <h1>Seasonal easter eggs, round 3</h1>
+  <p class="lede">Five Santa hats, four witch hats, four party hats, four lantern ideas and the awareness-day sidewalks, each shown large, as the loading icon, and at the real 28 px navbar size. The rider faces right, so every hat tip and tassel trails back to the left.</p>
+  <ul class="picks" aria-label="My pick per occasion">
+    <li><b>Christmas</b> classic floppy</li>
+    <li><b>Halloween</b> crooked tip</li>
+    <li><b>New Year</b> striped, with pompom</li>
+    <li><b>3 Dec</b> purple sidewalk under the hat</li>
+    <li><b>Disability Pride</b> five colors on charcoal</li>
+    <li><b>Earth Day</b> sprout through a crack</li>
+    <li><b>Lunar New Year</b> lantern on a pole</li>
+  </ul>
+</header>
+
+<section aria-labelledby="h-prev">
+  <h2 id="h-prev">Live preview</h2>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div id="site" role="img" aria-label="Mock of the Project Sidewalk header and landing page">
+        <div class="nav"><span class="navlogo" id="navlogo"></span><span class="word">PROJECT SIDEWALK</span><span class="links"><span>Explore</span><span>Validate</span><span>Gallery</span><span>Data</span></span></div>
+        <div class="hero">
+          <div><p class="h">Let’s create a path for everyone</p><p class="s">Explore streets virtually and label what helps or blocks people on the sidewalk.</p><span class="cta">Start exploring</span></div>
+          <div class="herotiles">
+            <div class="loadtile"><span id="biglogo"></span><span>Logo</span></div>
+            <div class="loadtile"><span id="loader"></span><span>Loading…</span></div>
+          </div>
+        </div>
+      </div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+    </div>
+    <p class="stagenote" id="stagenote" aria-live="polite"></p>
+    <div class="controls">
+      <fieldset>
+        <legend>Preview a decoration (★ marks my pick)</legend>
+        <div class="pillgroups" id="pills"></div>
+      </fieldset>
+      <div class="row">
+        <label for="pretend">Pretend today is</label>
+        <input type="date" id="pretend">
+        <button class="btn" id="follow" type="button">Follow this date</button>
+        <span>The date rule picks: <output id="picked" for="pretend"></output></span>
+      </div>
+      <div class="row">
+        <label class="check" for="rm"><input type="checkbox" id="rm"> Preview with reduced motion</label>
+        <label class="check" for="hint"><input type="checkbox" id="hint" checked> Navbar uses the small-size hat</label>
+      </div>
+    </div>
+  </div>
+  <p class="prose">The navbar logo in this mock is drawn at its real size, 28 px. Snow, bats and confetti are unchanged from round 1.</p>
+</section>
+
+<section aria-labelledby="h-size">
+  <h2 id="h-size">The 28 px navbar: draw a second, bigger hat</h2>
+  <div class="prose">
+    <p>At 28 px the rider’s head is under 4 px across, so a hat drawn in proportion is a two-pixel smudge. I propose what icon designers call hinting: each hat ships in two sizes. The regular hat is used at 48 px and up. Below that, the small-size hat is the same drawing scaled 1.6× about the forehead, with stripes, dots, buckles and patches removed.</p>
+    <p>The table also answers a worry raised in a second brainstorm. Padding the SVG’s viewBox to make room for the hat shrinks the whole logo by 11% (28 px becomes about 25 px), so the logo would visibly jump on the first and last day of a season. The fix is to keep the logo’s own box and let the hat overflow it, which is how every logo on this page is drawn.</p>
+  </div>
+  <div class="sizes"><table>
+    <thead><tr><th scope="col">Rendering at 28 px</th><th scope="col">Everyday</th><th scope="col">Santa</th><th scope="col">Witch</th><th scope="col">Party</th><th scope="col">Crown</th></tr></thead>
+    <tbody id="sizerows"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-xmas">
+  <h2 id="h-xmas">Christmas <span class="chip fixed">1 to 25 Dec</span></h2>
+  <p class="prose">All five sit higher than the round-1 hat: the fur band now rests on the crown of the head and most of the head shows beneath it. On the large logo and the loading icon the tail and pompom sway as if in the wind of the ride, with the pompom a beat behind.</p>
+  <div class="grid" data-cards="xmas"></div>
+</section>
+
+<section aria-labelledby="h-hal">
+  <h2 id="h-hal">Halloween <span class="chip fixed">15 to 31 Oct</span></h2>
+  <div class="grid" data-cards="hal"></div>
+</section>
+
+<section aria-labelledby="h-ny">
+  <h2 id="h-ny">New Year <span class="chip rec">26 Dec to 2 Jan</span></h2>
+  <p class="prose">The round-1 hat was a tall narrow cone worn straight up, which is what a dunce cap is. These are about as wide as they are tall, have a rounded tip under a pompom or tassel, and sit tipped back on the head.</p>
+  <div class="grid" data-cards="ny"></div>
+</section>
+
+<section aria-labelledby="h-idpd">
+  <h2 id="h-idpd">International Day of Persons with Disabilities <span class="chip rec">3 Dec</span></h2>
+  <div class="grid" data-cards="idpd"></div>
+</section>
+
+<section aria-labelledby="h-pride">
+  <h2 id="h-pride">Disability Pride <span class="chip maybe">July</span></h2>
+  <div class="two">
+    <div class="grid" data-cards="pride" style="grid-template-columns:1fr"></div>
+    <div>
+      <h3>Are those the colors? Yes, within rounding</h3>
+      <p>Round 1 used values one step off the reference file on three stripes and left out the field. This version takes all six from the Wikimedia Commons SVG of Ann Magill’s 2021 flag and adds the faded-black field as a backing behind the fan.</p>
+      <div class="tablewrap"><table style="min-width:0">
+        <thead><tr><th scope="col">Part</th><th scope="col">Hex</th><th scope="col">Round 1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="sw" style="background:#595959"></span>Field, faded black</th><td class="d"><code>#595959</code></td><td class="d">not drawn</td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#cf7280"></span>Red</th><td class="d"><code>#cf7280</code></td><td class="d">same</td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#eede77"></span>Gold</th><td class="d"><code>#eede77</code></td><td class="d"><code>#eedf77</code></td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#e8e8e8"></span>White</th><td class="d"><code>#e8e8e8</code></td><td class="d"><code>#e9e9e9</code></td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#7bc2e0"></span>Blue</th><td class="d"><code>#7bc2e0</code></td><td class="d"><code>#7ac1e0</code></td></tr>
+          <tr><th scope="row"><span class="sw" style="background:#3bb07d"></span>Green</th><td class="d"><code>#3bb07d</code></td><td class="d"><code>#3aaf7d</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>The stripe order, red to green, matches the flag. In 2021 Magill replaced her earlier design, bright zig-zag stripes on black, after people with visually triggered disabilities reported that it caused symptoms on screens. She straightened the stripes, muted the colors and reordered them to help with red-green color blindness.</p>
+      <p class="build" style="color:var(--muted);font-size:14.5px">Sources: <a href="https://commons.wikimedia.org/wiki/File:Visually_Safe_Disability_Pride_Flag.svg">Wikimedia Commons, Visually Safe Disability Pride Flag.svg</a> (hex values read from the file) · <a href="https://en.wikipedia.org/wiki/Disability_flag">Wikipedia, Disability flag</a> · <a href="https://www.weinberg.cuimc.columbia.edu/news/history-disability-pride-flag">Columbia University, History of the Disability Pride Flag</a>. Not verified: I found no hex values published by Magill herself, so the Commons file is the reference. The sources disagree on the year of the first design (2016 or 2019).</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-earth">
+  <h2 id="h-earth">Earth Day <span class="chip maybe">20 to 22 Apr</span></h2>
+  <div class="grid" data-cards="earth"></div>
+</section>
+
+<section aria-labelledby="h-lunar">
+  <h2 id="h-lunar">Lunar New Year <span class="chip maybe">Eve to day 3</span></h2>
+  <p class="prose">The round-1 lantern was too small to read and hung from nothing in particular. The rider’s only free hand is the one behind, on the wheel, so anything carried has to start there.</p>
+  <div class="grid" data-cards="lunar"></div>
+  <div class="two">
+    <div>
+      <h3>Dates for the lookup table</h3>
+      <div class="tablewrap"><table style="min-width:0">
+        <thead><tr><th scope="col">Year</th><th scope="col">Lunar New Year</th><th scope="col">Window shown</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2027</th><td class="d">Sat 6 Feb</td><td class="d">5 to 8 Feb</td></tr>
+          <tr><th scope="row">2028</th><td class="d">Wed 26 Jan</td><td class="d">25 to 28 Jan</td></tr>
+          <tr><th scope="row">2029</th><td class="d">Tue 13 Feb</td><td class="d">12 to 15 Feb</td></tr>
+          <tr><th scope="row">2030</th><td class="d">Sun 3 Feb</td><td class="d">2 to 5 Feb</td></tr>
+          <tr><th scope="row">2031</th><td class="d">Thu 23 Jan</td><td class="d">22 to 25 Jan</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>Checked, not remembered</h3>
+      <p>Round 1 used these dates from memory. They match <a href="https://www.timeanddate.com/holidays/us/lunar-new-year">timeanddate.com</a>, and the 2027 to 2030 dates also match <a href="https://www.chinahighlights.com/travelguide/festivals/when-chinese-new-year.htm">China Highlights</a>. These are the Chinese calendar dates, which Taiwan follows. Korean Seollal and Vietnamese Tết can fall a day either side in some years, which the eve-to-day-3 window absorbs.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-build">
+  <h2 id="h-build">Build notes for these riffs</h2>
+  <div class="two">
+    <div>
+      <h3>Sizes and placement</h3>
+      <ul class="tight">
+        <li><b>Two hats per occasion.</b> Regular at 48 px and up, small-size below. In CSS that is two overlay elements and one media or container query, or one <code>&lt;picture&gt;</code>-style swap keyed on the logo’s rendered height.</li>
+        <li><b>Keep the logo’s box.</b> Position the overlay over the existing mark with <code>overflow: visible</code>. Never pad the viewBox for a season. The navbar needs about 12 px of clear space above the 28 px logo for the tallest small-size hat.</li>
+        <li><b>Inline fills, no shared class names.</b> The Illustrator export styles its paths with <code>.st0</code> to <code>.st5</code> in a <code>&lt;style&gt;</code> block. Two inline copies of such SVGs on one page share those class names, and the last block wins for both. Everything here uses <code>fill</code> attributes, and the saved SVGs do too.</li>
+        <li><b>Anchor.</b> Hats are drawn in the head’s frame: center 73.3% across and 10.4% down the square mark, radius 6.6%. The fur band or brim sits on the top of the head, about 14 units higher than round 1.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The sway</h3>
+      <ul class="tight">
+        <li><b>Two nested rotations.</b> The tail turns about the point where it leaves the hat, between −2° and 8°, in step with the 2.4 s wheel. The pompom turns a little more about the tail’s end, 0.3 s late. Lanterns and the flower use the same two classes.</li>
+        <li><b>CSS only,</b> on an inline SVG overlay, so the existing loading WebP needs no re-render: the head never moves between its frames.</li>
+        <li><b>Reduced motion.</b> Under <code>prefers-reduced-motion: reduce</code> the sway, the wheel and the particles all stop and the hat stays. The checkbox above previews that.</li>
+        <li><b>Navbar stays still.</b> The 28 px logo never sways. Motion that small reads as flicker.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-q">
+  <h2 id="h-q">Decisions for you</h2>
+  <ul class="tight">
+    <li>One Santa hat for the whole season, or rotate through two or three so a regular visitor gets a small surprise?</li>
+    <li>Is the small-size hat exaggerated enough at 28 px, or should it go to 2×?</li>
+    <li>Party hat or paper crown for New Year? The crown is the least like a dunce cap but says “birthday” less.</li>
+    <li>Earth Day and Lunar New Year: overlay only (works on today’s PNG logo), or recolor the sidewalk too (needs the SVG logo)?</li>
+  </ul>
+</section>
+
+<footer>Source logo: <code>SidewalkDesign/Animation/RotatingWheel/v4/ProjectSidewalkLogo_NoText_WheelchairCircleCentered.svg</code>. Every variant and hat overlay here is saved as a standalone SVG, regular and small-size, in <code>SidewalkDesign/Seasonal/round3/</code>, built by <code>Seasonal/src/gen3.py</code>. Round 1 is untouched. These are sketches to react to, not final art.</footer>
+</main>
+
+<script>
+const DATA = {"none": {"label": "No decoration", "group": "Default", "particles": null, "alt": "Project Sidewalk logo, undecorated", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g>", "small": null}, "santa-classic": {"label": "Classic floppy", "group": "Christmas", "particles": "snow", "alt": "Project Sidewalk logo with a floppy red Santa hat, pompom trailing behind the rider", "rec": true, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#d62f2f\" d=\"M78,-46 C76,-128 40,-190 -16,-190 C-58,-190 -86,-152 -82,-46 Z\"/><path fill=\"#b32222\" opacity=\".5\" d=\"M-66,-142 C-80,-110 -84,-76 -82,-46 L-56,-50 C-60,-86 -56,-116 -44,-146 Z\"/><g transform=\"translate(-40 -162)\"><g class=\"sway\"><g transform=\"translate(40 162)\"><circle cx=\"-40\" cy=\"-162\" r=\"25\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-12,-190 C-72,-198 -132,-170 -160,-112 L-130,-98 C-114,-128 -94,-142 -60,-140 Z\"/><g transform=\"translate(-146 -104)\"><g class=\"sway2\"><g transform=\"translate(146 104)\"><circle cx=\"-148\" cy=\"-100\" r=\"31\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#d62f2f\" d=\"M78,-46 C76,-128 40,-190 -16,-190 C-58,-190 -86,-152 -82,-46 Z\"/><g transform=\"translate(-40 -162)\"><g class=\"sway\"><g transform=\"translate(40 162)\"><circle cx=\"-40\" cy=\"-162\" r=\"25\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-12,-190 C-72,-198 -132,-170 -160,-112 L-130,-98 C-114,-128 -94,-142 -60,-140 Z\"/><g transform=\"translate(-146 -104)\"><g class=\"sway2\"><g transform=\"translate(146 104)\"><circle cx=\"-148\" cy=\"-100\" r=\"31\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g></g>"}, "santa-tall": {"label": "Tall and droopy", "group": "Christmas", "particles": "snow", "alt": "Project Sidewalk logo with a tall Santa hat whose tip hangs down behind the rider’s head", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#d62f2f\" d=\"M78,-46 C78,-140 64,-205 22,-240 C-30,-262 -78,-215 -82,-46 Z\"/><g transform=\"translate(-20 -222)\"><g class=\"sway\"><g transform=\"translate(20 222)\"><circle cx=\"-18\" cy=\"-222\" r=\"30\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M22,-236 C-40,-300 -150,-262 -160,-150 L-164,-52 L-134,-52 L-130,-150 C-124,-205 -84,-222 -44,-196 Z\"/><g transform=\"translate(-149 -60)\"><g class=\"sway2\"><g transform=\"translate(149 60)\"><circle cx=\"-149\" cy=\"-38\" r=\"31\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#d62f2f\" d=\"M78,-46 C78,-140 64,-205 22,-240 C-30,-262 -78,-215 -82,-46 Z\"/><g transform=\"translate(-20 -222)\"><g class=\"sway\"><g transform=\"translate(20 222)\"><circle cx=\"-18\" cy=\"-222\" r=\"30\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M22,-236 C-40,-300 -150,-262 -160,-150 L-164,-52 L-134,-52 L-130,-150 C-124,-205 -84,-222 -44,-196 Z\"/><g transform=\"translate(-149 -60)\"><g class=\"sway2\"><g transform=\"translate(149 60)\"><circle cx=\"-149\" cy=\"-38\" r=\"31\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g></g>"}, "santa-cap": {"label": "Short cap", "group": "Christmas", "particles": "snow", "alt": "Project Sidewalk logo with a short, rounded Santa cap with a pompom on top", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#d62f2f\" d=\"M80,-46 C80,-118 48,-158 -4,-158 C-56,-158 -84,-118 -84,-46 Z\"/><path fill=\"none\" stroke=\"#b32222\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".55\" d=\"M-40,-142 Q-50,-110 -50,-84 M2,-152 Q0,-120 0,-92 M44,-140 Q52,-110 52,-84\"/><g transform=\"translate(-20 -150)\"><g class=\"sway\"><g transform=\"translate(20 150)\"><circle cx=\"-34\" cy=\"-170\" r=\"30\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"62\" stroke-linecap=\"round\" d=\"M-78,-44 Q0,-92 78,-44\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"50\" stroke-linecap=\"round\" d=\"M-78,-44 Q0,-92 78,-44\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#d62f2f\" d=\"M80,-46 C80,-118 48,-158 -4,-158 C-56,-158 -84,-118 -84,-46 Z\"/><g transform=\"translate(-20 -150)\"><g class=\"sway\"><g transform=\"translate(20 150)\"><circle cx=\"-34\" cy=\"-170\" r=\"30\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"62\" stroke-linecap=\"round\" d=\"M-78,-44 Q0,-92 78,-44\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"50\" stroke-linecap=\"round\" d=\"M-78,-44 Q0,-92 78,-44\"/></g></g></g>"}, "santa-jaunty": {"label": "Jaunty bend", "group": "Christmas", "particles": "snow", "alt": "Project Sidewalk logo with a Santa hat that leans back and kinks upward to a pompom", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#d62f2f\" d=\"M78,-46 C74,-118 30,-160 -52,-190 L-104,-168 C-88,-130 -84,-90 -82,-46 Z\"/><path fill=\"#b32222\" opacity=\".5\" d=\"M-104,-168 L-52,-190 L-40,-172 L-90,-146 Z\"/><g transform=\"translate(-78 -176)\"><g class=\"sway\"><g transform=\"translate(78 176)\"><circle cx=\"-78\" cy=\"-176\" r=\"27\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-104,-168 C-84,-216 -52,-250 -8,-272 L8,-246 C-22,-230 -40,-206 -52,-166 Z\"/><g transform=\"translate(-2 -262)\"><g class=\"sway2\"><g transform=\"translate(2 262)\"><circle cx=\"6\" cy=\"-268\" r=\"29\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#d62f2f\" d=\"M78,-46 C74,-118 30,-160 -52,-190 L-104,-168 C-88,-130 -84,-90 -82,-46 Z\"/><g transform=\"translate(-78 -176)\"><g class=\"sway\"><g transform=\"translate(78 176)\"><circle cx=\"-78\" cy=\"-176\" r=\"27\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-104,-168 C-84,-216 -52,-250 -8,-272 L8,-246 C-22,-230 -40,-206 -52,-166 Z\"/><g transform=\"translate(-2 -262)\"><g class=\"sway2\"><g transform=\"translate(2 262)\"><circle cx=\"6\" cy=\"-268\" r=\"29\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g></g>"}, "santa-fluffy": {"label": "Fluffy trim", "group": "Christmas", "particles": "snow", "alt": "Project Sidewalk logo with a Santa hat with a thick fluffy trim and a large pompom", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#d62f2f\" d=\"M82,-46 C84,-136 44,-200 -14,-200 C-62,-200 -92,-156 -86,-46 Z\"/><g transform=\"translate(-40 -170)\"><g class=\"sway\"><g transform=\"translate(40 170)\"><circle cx=\"-40\" cy=\"-170\" r=\"27\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-10,-200 C-70,-214 -128,-196 -150,-150 C-158,-132 -150,-112 -136,-110 C-128,-140 -98,-150 -60,-146 Z\"/><g transform=\"translate(-146 -122)\"><g class=\"sway2\"><g transform=\"translate(146 122)\"><circle cx=\"-150\" cy=\"-104\" r=\"40\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><circle cx=\"-80\" cy=\"-46\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"-53\" cy=\"-59\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"-27\" cy=\"-67\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"0\" cy=\"-70\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"27\" cy=\"-67\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"53\" cy=\"-59\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"80\" cy=\"-46\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"-80\" cy=\"-46\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"-53\" cy=\"-59\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"-27\" cy=\"-67\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"0\" cy=\"-70\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"27\" cy=\"-67\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"53\" cy=\"-59\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"80\" cy=\"-46\" r=\"25.5\" fill=\"#fff\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#d62f2f\" d=\"M82,-46 C84,-136 44,-200 -14,-200 C-62,-200 -92,-156 -86,-46 Z\"/><g transform=\"translate(-40 -170)\"><g class=\"sway\"><g transform=\"translate(40 170)\"><circle cx=\"-40\" cy=\"-170\" r=\"27\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-10,-200 C-70,-214 -128,-196 -150,-150 C-158,-132 -150,-112 -136,-110 C-128,-140 -98,-150 -60,-146 Z\"/><g transform=\"translate(-146 -122)\"><g class=\"sway2\"><g transform=\"translate(146 122)\"><circle cx=\"-150\" cy=\"-104\" r=\"40\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><circle cx=\"-80\" cy=\"-46\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"-53\" cy=\"-59\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"-27\" cy=\"-67\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"0\" cy=\"-70\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"27\" cy=\"-67\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"53\" cy=\"-59\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"80\" cy=\"-46\" r=\"31\" fill=\"#c5cedd\"/><circle cx=\"-80\" cy=\"-46\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"-53\" cy=\"-59\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"-27\" cy=\"-67\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"0\" cy=\"-70\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"27\" cy=\"-67\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"53\" cy=\"-59\" r=\"25.5\" fill=\"#fff\"/><circle cx=\"80\" cy=\"-46\" r=\"25.5\" fill=\"#fff\"/></g></g></g>"}, "witch-crooked": {"label": "Crooked tip", "group": "Halloween", "particles": "bats", "alt": "Project Sidewalk logo with a purple witch hat whose tip crooks backward", "rec": true, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><ellipse cx=\"0\" cy=\"-62\" rx=\"156\" ry=\"27\" fill=\"#5b3a8c\"/><ellipse cx=\"0\" cy=\"-68\" rx=\"150\" ry=\"18\" fill=\"#6c479f\"/><path fill=\"#5b3a8c\" d=\"M-78,-62 Q-52,-140 -30,-196 L34,-206 Q64,-130 80,-62 Z\"/><g transform=\"translate(2 -204)\"><g class=\"sway\"><g transform=\"translate(-2 204)\"><circle cx=\"2\" cy=\"-204\" r=\"31\" fill=\"#5b3a8c\"/><path fill=\"#5b3a8c\" d=\"M34,-206 C26,-276 -36,-318 -98,-298 L-152,-238 C-112,-262 -74,-258 -52,-230 L-30,-196 Z\"/></g></g></g><path fill=\"#F68D3E\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><rect x=\"-14\" y=\"-106\" width=\"34\" height=\"36\" rx=\"4\" fill=\"none\" stroke=\"#FABF1C\" stroke-width=\"9\" transform=\"rotate(3)\"/><path fill=\"#5b3a8c\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><ellipse cx=\"0\" cy=\"-62\" rx=\"156\" ry=\"27\" fill=\"#5b3a8c\"/><ellipse cx=\"0\" cy=\"-68\" rx=\"150\" ry=\"18\" fill=\"#6c479f\"/><path fill=\"#5b3a8c\" d=\"M-78,-62 Q-52,-140 -30,-196 L34,-206 Q64,-130 80,-62 Z\"/><g transform=\"translate(2 -204)\"><g class=\"sway\"><g transform=\"translate(-2 204)\"><circle cx=\"2\" cy=\"-204\" r=\"31\" fill=\"#5b3a8c\"/><path fill=\"#5b3a8c\" d=\"M34,-206 C26,-276 -36,-318 -98,-298 L-152,-238 C-112,-262 -74,-258 -52,-230 L-30,-196 Z\"/></g></g></g><path fill=\"#F68D3E\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><path fill=\"#5b3a8c\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g></g>"}, "witch-floppy": {"label": "Wide floppy brim", "group": "Halloween", "particles": "bats", "alt": "Project Sidewalk logo with a slouchy purple witch hat with a wide wavy brim and gold stars", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#5b3a8c\" d=\"M-206,-28 C-170,-84 -80,-102 0,-100 C90,-98 160,-82 188,-58 C150,-28 70,-26 0,-32 C-70,-38 -150,-10 -206,-28 Z\"/><path fill=\"#6c479f\" d=\"M-170,-48 C-130,-76 -70,-86 0,-86 C80,-86 140,-76 162,-62 C120,-48 60,-48 0,-52 C-60,-56 -120,-38 -170,-48 Z\"/><path fill=\"#5b3a8c\" d=\"M-76,-62 C-78,-110 -76,-140 -66,-168 L0,-186 C44,-150 70,-110 80,-62 Z\"/><g transform=\"translate(-34 -178)\"><g class=\"sway\"><g transform=\"translate(34 178)\"><circle cx=\"-34\" cy=\"-176\" r=\"30\" fill=\"#5b3a8c\"/><path fill=\"#5b3a8c\" d=\"M-66,-168 C-70,-196 -92,-216 -128,-222 C-86,-246 -30,-232 0,-186 Z\"/></g></g></g><path fill=\"#63C0AB\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><polygon fill=\"#FABF1C\" points=\"20.0,-145.0 24.5,-134.2 36.2,-133.3 27.3,-125.6 30.0,-114.2 20.0,-120.3 10.0,-114.2 12.7,-125.6 3.8,-133.3 15.5,-134.2\"/><polygon fill=\"#FABF1C\" points=\"-30.0,-161.0 -27.1,-154.0 -19.5,-153.4 -25.3,-148.5 -23.5,-141.1 -30.0,-145.1 -36.5,-141.1 -34.7,-148.5 -40.5,-153.4 -32.9,-154.0\"/><polygon fill=\"#fff\" points=\"48.0,-107.0 50.4,-101.3 56.6,-100.8 51.9,-96.7 53.3,-90.7 48.0,-94.0 42.7,-90.7 44.1,-96.7 39.4,-100.8 45.6,-101.3\"/><path fill=\"#5b3a8c\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#5b3a8c\" d=\"M-206,-28 C-170,-84 -80,-102 0,-100 C90,-98 160,-82 188,-58 C150,-28 70,-26 0,-32 C-70,-38 -150,-10 -206,-28 Z\"/><path fill=\"#6c479f\" d=\"M-170,-48 C-130,-76 -70,-86 0,-86 C80,-86 140,-76 162,-62 C120,-48 60,-48 0,-52 C-60,-56 -120,-38 -170,-48 Z\"/><path fill=\"#5b3a8c\" d=\"M-76,-62 C-78,-110 -76,-140 -66,-168 L0,-186 C44,-150 70,-110 80,-62 Z\"/><g transform=\"translate(-34 -178)\"><g class=\"sway\"><g transform=\"translate(34 178)\"><circle cx=\"-34\" cy=\"-176\" r=\"30\" fill=\"#5b3a8c\"/><path fill=\"#5b3a8c\" d=\"M-66,-168 C-70,-196 -92,-216 -128,-222 C-86,-246 -30,-232 0,-186 Z\"/></g></g></g><path fill=\"#63C0AB\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><path fill=\"#5b3a8c\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g></g>"}, "witch-buckle": {"label": "Tall with a buckle", "group": "Halloween", "particles": "bats", "alt": "Project Sidewalk logo with a tall straight witch hat with an orange band and a big gold buckle", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><ellipse cx=\"0\" cy=\"-62\" rx=\"156\" ry=\"27\" fill=\"#5b3a8c\"/><ellipse cx=\"0\" cy=\"-68\" rx=\"150\" ry=\"18\" fill=\"#6c479f\"/><path fill=\"#5b3a8c\" d=\"M-78,-62 Q-56,-130 -44,-190 L30,-196 Q64,-130 80,-62 Z\"/><g transform=\"translate(-7 -190)\"><g class=\"sway\"><g transform=\"translate(7 190)\"><circle cx=\"-7\" cy=\"-186\" r=\"33\" fill=\"#5b3a8c\"/><path fill=\"#5b3a8c\" d=\"M-44,-190 Q-36,-250 -26,-300 Q4,-250 30,-196 Z\"/></g></g></g><path fill=\"#F68D3E\" d=\"M-74,-72 Q0,-52 79,-72 L72,-122 Q0,-102 -66,-120 Z\"/><rect x=\"-22\" y=\"-120\" width=\"46\" height=\"48\" rx=\"4\" fill=\"none\" stroke=\"#FABF1C\" stroke-width=\"9\" transform=\"rotate(3)\"/><path fill=\"#5b3a8c\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><ellipse cx=\"0\" cy=\"-62\" rx=\"156\" ry=\"27\" fill=\"#5b3a8c\"/><ellipse cx=\"0\" cy=\"-68\" rx=\"150\" ry=\"18\" fill=\"#6c479f\"/><path fill=\"#5b3a8c\" d=\"M-78,-62 Q-56,-130 -44,-190 L30,-196 Q64,-130 80,-62 Z\"/><g transform=\"translate(-7 -190)\"><g class=\"sway\"><g transform=\"translate(7 190)\"><circle cx=\"-7\" cy=\"-186\" r=\"33\" fill=\"#5b3a8c\"/><path fill=\"#5b3a8c\" d=\"M-44,-190 Q-36,-250 -26,-300 Q4,-250 30,-196 Z\"/></g></g></g><path fill=\"#F68D3E\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><path fill=\"#5b3a8c\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g></g>"}, "witch-patched": {"label": "Patched and tattered", "group": "Halloween", "particles": "bats", "alt": "Project Sidewalk logo with a dark patched witch hat with a ragged brim", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><polygon fill=\"#432a6b\" points=\"166.0,-62.0 165.4,-59.5 163.5,-57.0 160.3,-54.5 156.0,-52.1 150.4,-49.7 143.8,-47.5 136.0,-45.4 110.6,-45.8 117.4,-41.5 106.7,-39.8 95.2,-38.2 72.2,-40.2 70.2,-35.7 56.8,-34.7 43.0,-34.0 28.8,-33.4 14.5,-33.1 0.0,-33.0 -14.5,-33.1 -28.8,-33.4 -43.0,-34.0 -56.8,-34.7 -70.2,-35.7 -72.2,-40.2 -95.2,-38.2 -106.7,-39.8 -117.4,-41.5 -110.6,-45.8 -136.0,-45.4 -143.8,-47.5 -150.4,-49.7 -135.7,-53.4 -160.3,-54.5 -163.5,-57.0 -165.4,-59.5 -144.4,-62.0 -165.4,-64.5 -163.5,-67.0 -160.3,-69.5 -135.7,-70.6 -150.4,-74.3 -143.8,-76.5 -136.0,-78.6 -110.6,-78.2 -117.4,-82.5 -106.7,-84.2 -95.2,-85.8 -72.2,-83.8 -70.2,-88.3 -56.8,-89.3 -43.0,-90.0 -28.8,-90.6 -14.5,-90.9 -0.0,-91.0 14.5,-90.9 28.8,-90.6 43.0,-90.0 56.8,-89.3 70.2,-88.3 83.0,-87.1 95.2,-85.8 106.7,-84.2 117.4,-82.5 127.2,-80.6 136.0,-78.6 143.8,-76.5 150.4,-74.3 156.0,-71.9 160.3,-69.5 163.5,-67.0 165.4,-64.5\"/><ellipse cx=\"0\" cy=\"-68\" rx=\"146\" ry=\"17\" fill=\"#5b3a8c\"/><path fill=\"#432a6b\" d=\"M-78,-62 Q-56,-126 -40,-178 L36,-190 Q64,-126 80,-62 Z\"/><g transform=\"translate(-2 -186)\"><g class=\"sway\"><g transform=\"translate(2 186)\"><circle cx=\"-2\" cy=\"-186\" r=\"33\" fill=\"#432a6b\"/><path fill=\"#432a6b\" d=\"M-40,-178 C-30,-230 -52,-262 -112,-268 L-96,-292 C-30,-300 26,-262 36,-190 Z\"/></g></g></g><path fill=\"#8a8f9c\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><g transform=\"rotate(-12 28 -118)\"><rect x=\"6\" y=\"-140\" width=\"44\" height=\"42\" fill=\"#F68D3E\"/><path stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M6,-126 h-10 M6,-110 h-10 M50,-126 h10 M50,-110 h10 M20,-140 v-10 M36,-140 v-10\"/></g><g transform=\"rotate(14 -42 -146)\"><rect x=\"-58\" y=\"-160\" width=\"30\" height=\"28\" fill=\"#90C31F\"/><path stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" d=\"M-58,-146 h-9 M-28,-146 h9 M-43,-132 v9\"/></g><path fill=\"#432a6b\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><polygon fill=\"#432a6b\" points=\"166.0,-62.0 165.4,-59.5 163.5,-57.0 160.3,-54.5 156.0,-52.1 150.4,-49.7 143.8,-47.5 136.0,-45.4 110.6,-45.8 117.4,-41.5 106.7,-39.8 95.2,-38.2 72.2,-40.2 70.2,-35.7 56.8,-34.7 43.0,-34.0 28.8,-33.4 14.5,-33.1 0.0,-33.0 -14.5,-33.1 -28.8,-33.4 -43.0,-34.0 -56.8,-34.7 -70.2,-35.7 -72.2,-40.2 -95.2,-38.2 -106.7,-39.8 -117.4,-41.5 -110.6,-45.8 -136.0,-45.4 -143.8,-47.5 -150.4,-49.7 -135.7,-53.4 -160.3,-54.5 -163.5,-57.0 -165.4,-59.5 -144.4,-62.0 -165.4,-64.5 -163.5,-67.0 -160.3,-69.5 -135.7,-70.6 -150.4,-74.3 -143.8,-76.5 -136.0,-78.6 -110.6,-78.2 -117.4,-82.5 -106.7,-84.2 -95.2,-85.8 -72.2,-83.8 -70.2,-88.3 -56.8,-89.3 -43.0,-90.0 -28.8,-90.6 -14.5,-90.9 -0.0,-91.0 14.5,-90.9 28.8,-90.6 43.0,-90.0 56.8,-89.3 70.2,-88.3 83.0,-87.1 95.2,-85.8 106.7,-84.2 117.4,-82.5 127.2,-80.6 136.0,-78.6 143.8,-76.5 150.4,-74.3 156.0,-71.9 160.3,-69.5 163.5,-67.0 165.4,-64.5\"/><ellipse cx=\"0\" cy=\"-68\" rx=\"146\" ry=\"17\" fill=\"#5b3a8c\"/><path fill=\"#432a6b\" d=\"M-78,-62 Q-56,-126 -40,-178 L36,-190 Q64,-126 80,-62 Z\"/><g transform=\"translate(-2 -186)\"><g class=\"sway\"><g transform=\"translate(2 186)\"><circle cx=\"-2\" cy=\"-186\" r=\"33\" fill=\"#432a6b\"/><path fill=\"#432a6b\" d=\"M-40,-178 C-30,-230 -52,-262 -112,-268 L-96,-292 C-30,-300 26,-262 36,-190 Z\"/></g></g></g><path fill=\"#8a8f9c\" d=\"M-74,-72 Q0,-52 79,-72 L75,-108 Q0,-88 -62,-106 Z\"/><path fill=\"#432a6b\" d=\"M-78,-68 Q0,-50 79,-68 L76,-82 Q0,-62 -74,-82 Z\"/></g></g></g>"}, "party-stripes": {"label": "Striped, with pompom", "group": "New Year", "particles": "confetti", "alt": "Project Sidewalk logo with a short striped pink party hat tilted back, gold pompom on top", "rec": true, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-27) scale(1.3)\"><path fill=\"#E679B6\" stroke=\"#E679B6\" stroke-width=\"16\" stroke-linejoin=\"round\" d=\"M-72,-58 L0,-188 L72,-58 Q0,-38 -72,-58 Z\"/><path fill=\"#FABF1C\" d=\"M-19.2,-164.0 L30.4,-143.0 L43.2,-119.0 L-32.0,-140.0 Z\"/><path fill=\"#fff\" d=\"M-44.8,-116.0 L56.0,-95.0 L68.8,-71.0 L-57.6,-92.0 Z\"/><path fill=\"#78B0EA\" d=\"M-68.8,-71.0 L80.0,-50.0 L80.0,-50.0 L-80.0,-50.0 Z\"/><path fill=\"none\" stroke=\"#FABF1C\" stroke-width=\"18\" stroke-linecap=\"round\" d=\"M-80,-54 Q0,-28 80,-54\"/><g transform=\"translate(0 -190)\"><g class=\"sway\"><g transform=\"translate(0 190)\"><circle cx=\"0\" cy=\"-206\" r=\"27\" fill=\"#FABF1C\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-27) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#E679B6\" stroke=\"#E679B6\" stroke-width=\"16\" stroke-linejoin=\"round\" d=\"M-72,-58 L0,-188 L72,-58 Q0,-38 -72,-58 Z\"/><path fill=\"#FABF1C\" d=\"M-33.6,-137.0 L44.8,-116.0 L67.2,-74.0 L-56.0,-95.0 Z\"/><path fill=\"none\" stroke=\"#FABF1C\" stroke-width=\"18\" stroke-linecap=\"round\" d=\"M-80,-54 Q0,-28 80,-54\"/><g transform=\"translate(0 -190)\"><g class=\"sway\"><g transform=\"translate(0 190)\"><circle cx=\"0\" cy=\"-206\" r=\"27\" fill=\"#FABF1C\"/></g></g></g></g></g></g>"}, "party-dots": {"label": "Dots, tassel and strap", "group": "New Year", "particles": "confetti", "alt": "Project Sidewalk logo with a blue dotted party hat with streamers at the tip and an elastic strap", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-24) scale(1.3)\"><path fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".9\" d=\"M60,-40 Q74,30 30,62\"/><path fill=\"#78B0EA\" stroke=\"#78B0EA\" stroke-width=\"16\" stroke-linejoin=\"round\" d=\"M-72,-58 L0,-180 L72,-58 Q0,-38 -72,-58 Z\"/><circle cx=\"0.0\" cy=\"-132.4\" r=\"10\" fill=\"#FABF1C\"/><circle cx=\"-26.6\" cy=\"-98.3\" r=\"11\" fill=\"#fff\"/><circle cx=\"29.4\" cy=\"-95.4\" r=\"11\" fill=\"#E679B6\"/><circle cx=\"0.0\" cy=\"-67.0\" r=\"12\" fill=\"#FABF1C\"/><circle cx=\"-51.8\" cy=\"-64.2\" r=\"9\" fill=\"#E679B6\"/><circle cx=\"51.8\" cy=\"-64.2\" r=\"9\" fill=\"#fff\"/><path fill=\"none\" stroke=\"#E679B6\" stroke-width=\"18\" stroke-linecap=\"round\" d=\"M-80,-54 Q0,-28 80,-54\"/><g transform=\"translate(0 -188)\"><g class=\"sway\"><g transform=\"translate(0 188)\"><path fill=\"none\" stroke=\"#FABF1C\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M0,-188 C-30,-236 -70,-228 -92,-198\"/><path fill=\"none\" stroke=\"#E679B6\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M0,-188 C-20,-252 -52,-262 -84,-246\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M0,-188 C-6,-242 -24,-272 -52,-284\"/></g></g></g><circle cx=\"0\" cy=\"-188\" r=\"15\" fill=\"#FABF1C\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-24) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#78B0EA\" stroke=\"#78B0EA\" stroke-width=\"16\" stroke-linejoin=\"round\" d=\"M-72,-58 L0,-180 L72,-58 Q0,-38 -72,-58 Z\"/><path fill=\"none\" stroke=\"#E679B6\" stroke-width=\"18\" stroke-linecap=\"round\" d=\"M-80,-54 Q0,-28 80,-54\"/><g transform=\"translate(0 -188)\"><g class=\"sway\"><g transform=\"translate(0 188)\"><path fill=\"none\" stroke=\"#FABF1C\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M0,-188 C-30,-236 -70,-228 -92,-198\"/><path fill=\"none\" stroke=\"#E679B6\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M0,-188 C-20,-252 -52,-262 -84,-246\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" d=\"M0,-188 C-6,-242 -24,-272 -52,-284\"/></g></g></g><circle cx=\"0\" cy=\"-188\" r=\"15\" fill=\"#FABF1C\"/></g></g></g>"}, "party-fringe": {"label": "Fringe and burst", "group": "New Year", "particles": "confetti", "alt": "Project Sidewalk logo with a teal party hat with a colorful fringe and a starburst at the tip", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-30) scale(1.3)\"><path fill=\"#63C0AB\" stroke=\"#63C0AB\" stroke-width=\"16\" stroke-linejoin=\"round\" d=\"M-68,-58 L0,-174 L68,-58 Q0,-38 -68,-58 Z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" d=\"M-34,-104 l11,-14 l11,14 l12,-14 l12,14 l11,-14 l11,14\"/><circle cx=\"-76\" cy=\"-54\" r=\"15\" fill=\"#FABF1C\"/><circle cx=\"-51\" cy=\"-43\" r=\"15\" fill=\"#E679B6\"/><circle cx=\"-25\" cy=\"-36\" r=\"15\" fill=\"#78B0EA\"/><circle cx=\"0\" cy=\"-34\" r=\"15\" fill=\"#fff\"/><circle cx=\"25\" cy=\"-36\" r=\"15\" fill=\"#FABF1C\"/><circle cx=\"51\" cy=\"-43\" r=\"15\" fill=\"#E679B6\"/><circle cx=\"76\" cy=\"-54\" r=\"15\" fill=\"#78B0EA\"/><g transform=\"translate(0 -178)\"><g class=\"sway\"><g transform=\"translate(0 178)\"><path stroke=\"#FABF1C\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L0,-224\"/><path stroke=\"#E679B6\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-29,-210\"/><path stroke=\"#E679B6\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L29,-210\"/><path stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-37,-179\"/><path stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L37,-179\"/><path stroke=\"#78B0EA\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-16,-220\"/><path stroke=\"#78B0EA\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L16,-220\"/><path stroke=\"#FABF1C\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-37,-196\"/><path stroke=\"#FABF1C\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L37,-196\"/></g></g></g></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-30) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#63C0AB\" stroke=\"#63C0AB\" stroke-width=\"16\" stroke-linejoin=\"round\" d=\"M-68,-58 L0,-174 L68,-58 Q0,-38 -68,-58 Z\"/><path fill=\"#4aa893\" d=\"M-38.0,-118.0 L48.6,-99.0 L60.8,-77.2 L-50.2,-96.2 Z\"/><circle cx=\"-76\" cy=\"-54\" r=\"17\" fill=\"#FABF1C\"/><circle cx=\"-51\" cy=\"-43\" r=\"17\" fill=\"#E679B6\"/><circle cx=\"-25\" cy=\"-36\" r=\"17\" fill=\"#78B0EA\"/><circle cx=\"0\" cy=\"-34\" r=\"17\" fill=\"#fff\"/><circle cx=\"25\" cy=\"-36\" r=\"17\" fill=\"#FABF1C\"/><circle cx=\"51\" cy=\"-43\" r=\"17\" fill=\"#E679B6\"/><circle cx=\"76\" cy=\"-54\" r=\"17\" fill=\"#78B0EA\"/><g transform=\"translate(0 -178)\"><g class=\"sway\"><g transform=\"translate(0 178)\"><path stroke=\"#FABF1C\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L0,-224\"/><path stroke=\"#E679B6\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-29,-210\"/><path stroke=\"#E679B6\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L29,-210\"/><path stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-37,-179\"/><path stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L37,-179\"/><path stroke=\"#78B0EA\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-16,-220\"/><path stroke=\"#78B0EA\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L16,-220\"/><path stroke=\"#FABF1C\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L-37,-196\"/><path stroke=\"#FABF1C\" stroke-width=\"11\" stroke-linecap=\"round\" d=\"M0,-186 L37,-196\"/></g></g></g></g></g></g>"}, "party-crown": {"label": "Paper crown", "group": "New Year", "particles": "confetti", "alt": "Project Sidewalk logo with a gold paper crown", "rec": false, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-22) scale(1.3)\"><path fill=\"#FABF1C\" stroke=\"#FABF1C\" stroke-width=\"10\" stroke-linejoin=\"round\" d=\"M-78,-46 L-88,-138 L-60,-94 L-40,-148 L-20,-100 L0,-154 L20,-100 L40,-148 L60,-94 L88,-138 L78,-46 Q0,-90 -78,-46 Z\"/><path fill=\"none\" stroke=\"#e39a0b\" stroke-width=\"16\" stroke-linecap=\"round\" d=\"M-74,-52 Q0,-96 74,-52\"/><circle cx=\"-86\" cy=\"-142\" r=\"12\" fill=\"#E679B6\"/><circle cx=\"-43\" cy=\"-148\" r=\"12\" fill=\"#78B0EA\"/><circle cx=\"0\" cy=\"-154\" r=\"12\" fill=\"#E679B6\"/><circle cx=\"43\" cy=\"-148\" r=\"12\" fill=\"#78B0EA\"/><circle cx=\"86\" cy=\"-142\" r=\"12\" fill=\"#E679B6\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-22) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#FABF1C\" stroke=\"#FABF1C\" stroke-width=\"10\" stroke-linejoin=\"round\" d=\"M-78,-46 L-88,-138 L-60,-94 L-40,-148 L-20,-100 L0,-154 L20,-100 L40,-148 L60,-94 L88,-138 L78,-46 Q0,-90 -78,-46 Z\"/><path fill=\"none\" stroke=\"#e39a0b\" stroke-width=\"16\" stroke-linecap=\"round\" d=\"M-74,-52 Q0,-96 74,-52\"/><circle cx=\"-86\" cy=\"-142\" r=\"15\" fill=\"#E679B6\"/><circle cx=\"-43\" cy=\"-148\" r=\"15\" fill=\"#78B0EA\"/><circle cx=\"0\" cy=\"-154\" r=\"15\" fill=\"#E679B6\"/><circle cx=\"43\" cy=\"-148\" r=\"15\" fill=\"#78B0EA\"/><circle cx=\"86\" cy=\"-142\" r=\"15\" fill=\"#E679B6\"/></g></g></g>"}, "idpd": {"label": "Purple sidewalk", "group": "IDPD", "particles": null, "alt": "Project Sidewalk logo with purple sidewalk segments", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#6f3fa0\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#9b5fc0\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#BE87D8\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g>", "small": null}, "idpd-santa": {"label": "Purple sidewalk + Santa hat", "group": "IDPD", "particles": "snow", "alt": "Project Sidewalk logo with purple sidewalk segments and a Santa hat", "rec": true, "hat": true, "svg": "<use href=\"#ps-s1\" fill=\"#6f3fa0\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#9b5fc0\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#BE87D8\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><path fill=\"#d62f2f\" d=\"M78,-46 C76,-128 40,-190 -16,-190 C-58,-190 -86,-152 -82,-46 Z\"/><path fill=\"#b32222\" opacity=\".5\" d=\"M-66,-142 C-80,-110 -84,-76 -82,-46 L-56,-50 C-60,-86 -56,-116 -44,-146 Z\"/><g transform=\"translate(-40 -162)\"><g class=\"sway\"><g transform=\"translate(40 162)\"><circle cx=\"-40\" cy=\"-162\" r=\"25\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-12,-190 C-72,-198 -132,-170 -160,-112 L-130,-98 C-114,-128 -94,-142 -60,-140 Z\"/><g transform=\"translate(-146 -104)\"><g class=\"sway2\"><g transform=\"translate(146 104)\"><circle cx=\"-148\" cy=\"-100\" r=\"31\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g>", "small": "<use href=\"#ps-s1\" fill=\"#6f3fa0\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#9b5fc0\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#BE87D8\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g class=\"hat\"><g transform=\"translate(949.36 135.23) rotate(-14) scale(1.3)\"><g transform=\"translate(0 -40) scale(1.6) translate(0 40)\"><path fill=\"#d62f2f\" d=\"M78,-46 C76,-128 40,-190 -16,-190 C-58,-190 -86,-152 -82,-46 Z\"/><g transform=\"translate(-40 -162)\"><g class=\"sway\"><g transform=\"translate(40 162)\"><circle cx=\"-40\" cy=\"-162\" r=\"25\" fill=\"#d62f2f\"/><path fill=\"#d62f2f\" d=\"M-12,-190 C-72,-198 -132,-170 -160,-112 L-130,-98 C-114,-128 -94,-142 -60,-140 Z\"/><g transform=\"translate(-146 -104)\"><g class=\"sway2\"><g transform=\"translate(146 104)\"><circle cx=\"-148\" cy=\"-100\" r=\"31\" fill=\"#fff\" stroke=\"#c5cedd\" stroke-width=\"6\"/></g></g></g></g></g></g><path fill=\"none\" stroke=\"#c5cedd\" stroke-width=\"52\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"40\" stroke-linecap=\"round\" d=\"M-78,-46 Q0,-94 78,-46\"/></g></g></g>"}, "pride": {"label": "Disability Pride fan", "group": "Disability Pride", "particles": null, "alt": "Project Sidewalk logo with five sidewalk segments in the Disability Pride flag colors on a charcoal field", "rec": true, "hat": false, "svg": "<path fill=\"#595959\" d=\"M398.0,648.0 L124.0,648.0 A524,524 0 0 0 1030.0,1006.7 L830.2,819.1 A250,250 0 0 1 398.0,648.0 Z\"/><path class=\"seg\" style=\"--i:0\" fill=\"#cf7280\" d=\"M386.3,661.3 L138.7,673.8 A510,510 0 0 0 192.4,877.2 L413.9,765.7 A262,262 0 0 1 386.3,661.3 Z\"/><path class=\"seg\" style=\"--i:1\" fill=\"#eede77\" d=\"M419.5,776.2 L203.2,897.6 A510,510 0 0 0 341.8,1055.8 L490.7,857.5 A262,262 0 0 1 419.5,776.2 Z\"/><path class=\"seg\" style=\"--i:2\" fill=\"#e8e8e8\" d=\"M500.4,864.4 L360.6,1069.3 A510,510 0 0 0 555.1,1149.5 L600.3,905.6 A262,262 0 0 1 500.4,864.4 Z\"/><path class=\"seg\" style=\"--i:3\" fill=\"#7bc2e0\" d=\"M612.0,907.5 L577.9,1153.2 A510,510 0 0 0 787.7,1138.5 L719.8,900.0 A262,262 0 0 1 612.0,907.5 Z\"/><path class=\"seg\" style=\"--i:4\" fill=\"#3bb07d\" d=\"M731.1,896.5 L809.8,1131.6 A510,510 0 0 0 991.2,1025.2 L824.3,841.8 A262,262 0 0 1 731.1,896.5 Z\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g>", "small": null}, "earth-crack": {"label": "Sprout through a crack", "group": "Earth Day", "particles": null, "alt": "Project Sidewalk logo with a sprout growing through a crack in the sidewalk", "rec": true, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#78c8aa\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#fad68a\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#ea734d\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g><path fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M250,650 L238,700 L262,738 L246,790 L266,830\"/><path fill=\"none\" stroke=\"#3f9b5f\" stroke-width=\"16\" stroke-linecap=\"round\" d=\"M250,664 C248,620 252,590 262,540\"/><path fill=\"#90C31F\" d=\"M259,584 C208,582 172,540 176,490 C226,496 262,532 259,584 Z\"/><path fill=\"#5fae3a\" d=\"M262,552 C308,540 348,498 340,444 C294,456 258,500 262,552 Z\"/></g>", "small": null}, "earth-bloom": {"label": "Sprout in bloom", "group": "Earth Day", "particles": null, "alt": "Project Sidewalk logo with green sidewalk segments and a flowering sprout", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#3f9b5f\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#90C31F\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#63C0AB\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g><path fill=\"none\" stroke=\"#3f9b5f\" stroke-width=\"15\" stroke-linecap=\"round\" d=\"M250,668 C246,600 256,520 286,440\"/><path fill=\"#90C31F\" d=\"M252,610 C206,606 174,568 178,522 C222,528 254,562 252,610 Z\"/><path fill=\"#63C0AB\" d=\"M258,560 C300,556 334,524 334,480 C292,484 260,516 258,560 Z\"/><g transform=\"translate(286 440)\"><g class=\"sway\"><g transform=\"translate(-286 -440)\"><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(0 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(45 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(90 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(135 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(180 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(225 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(270 286 430)\"/><ellipse cx=\"286\" cy=\"398\" rx=\"17\" ry=\"30\" fill=\"#FABF1C\" transform=\"rotate(315 286 430)\"/><circle cx=\"286\" cy=\"430\" r=\"20\" fill=\"#F68D3E\"/></g></g></g></g>", "small": null}, "earth": {"label": "Round-1 sprout", "group": "Earth Day", "particles": null, "alt": "Project Sidewalk logo with green sidewalk segments and a sprout growing from the sidewalk", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#3f9b5f\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#90C31F\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#63C0AB\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g><path fill=\"none\" stroke=\"#3f9b5f\" stroke-width=\"15\" stroke-linecap=\"round\" d=\"M250,668 C250,630 254,600 262,556\"/><path fill=\"#90C31F\" d=\"M260,590 C216,586 186,550 190,506 C232,512 262,544 260,590 Z\"/><path fill=\"#63C0AB\" d=\"M262,562 C302,552 338,516 332,468 C290,478 260,516 262,562 Z\"/></g>", "small": null}, "lunar-pole": {"label": "Lantern on a pole", "group": "Lunar New Year", "particles": null, "alt": "Project Sidewalk logo with red and gold sidewalk segments and a red lantern carried on a pole behind the rider", "rec": true, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#f2b632\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#9e1f23\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g><path stroke=\"#2d2a3f\" stroke-width=\"13\" stroke-linecap=\"round\" fill=\"none\" d=\"M548,276 Q440,60 270,-60\"/><g transform=\"translate(270 -60)\"><g class=\"sway\"><g transform=\"translate(-270 60)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M270,-60 V10\"/><g transform=\"translate(270 118)\"><ellipse rx=\"104.4\" ry=\"97.2\" fill=\"#d7352b\"/><ellipse rx=\"54.0\" ry=\"97.2\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"9.0\"/><path stroke=\"#a81f22\" stroke-width=\"9.0\" d=\"M0,-97.2 V97.2\"/><rect x=\"-46.8\" y=\"-115.2\" width=\"93.6\" height=\"25.2\" rx=\"7.2\" fill=\"#f2b632\"/><rect x=\"-46.8\" y=\"90.0\" width=\"93.6\" height=\"25.2\" rx=\"7.2\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"14.4\" stroke-linecap=\"round\" d=\"M0,118.8 V187.2 M-21.6,126.0 V172.8 M21.6,126.0 V172.8\"/></g></g></g></g></g>", "small": null}, "lunar-pair": {"label": "Paired lanterns", "group": "Lunar New Year", "particles": null, "alt": "Project Sidewalk logo with red and gold sidewalk segments and two red lanterns hanging from a crossbar", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#f2b632\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#9e1f23\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g><path stroke=\"#2d2a3f\" stroke-width=\"13\" stroke-linecap=\"round\" fill=\"none\" d=\"M548,276 L474,-74 M150,-74 H486\"/><g transform=\"translate(206 -74)\"><g class=\"sway\"><g transform=\"translate(-206 74)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M206,-74 V30\"/><g transform=\"translate(206 112)\"><ellipse rx=\"75.4\" ry=\"70.2\" fill=\"#d7352b\"/><ellipse rx=\"39.0\" ry=\"70.2\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"6.5\"/><path stroke=\"#a81f22\" stroke-width=\"6.5\" d=\"M0,-70.2 V70.2\"/><rect x=\"-33.8\" y=\"-83.2\" width=\"67.6\" height=\"18.2\" rx=\"5.2\" fill=\"#f2b632\"/><rect x=\"-33.8\" y=\"65.0\" width=\"67.6\" height=\"18.2\" rx=\"5.2\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"10.4\" stroke-linecap=\"round\" d=\"M0,85.8 V135.2 M-15.6,91.0 V124.8 M15.6,91.0 V124.8\"/></g></g></g></g><g transform=\"translate(396 -74)\"><g class=\"sway2\"><g transform=\"translate(-396 74)\"><path stroke=\"#2d2a3f\" stroke-width=\"7\" d=\"M396,-74 V-30\"/><g transform=\"translate(396 34)\"><ellipse rx=\"58.0\" ry=\"54.0\" fill=\"#d7352b\"/><ellipse rx=\"30.0\" ry=\"54.0\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"5.0\"/><path stroke=\"#a81f22\" stroke-width=\"5.0\" d=\"M0,-54.0 V54.0\"/><rect x=\"-26.0\" y=\"-64.0\" width=\"52.0\" height=\"14.0\" rx=\"4.0\" fill=\"#f2b632\"/><rect x=\"-26.0\" y=\"50.0\" width=\"52.0\" height=\"14.0\" rx=\"4.0\" fill=\"#f2b632\"/><path stroke=\"#f2b632\" stroke-width=\"8.0\" stroke-linecap=\"round\" d=\"M0,66.0 V104.0 M-12.0,70.0 V96.0 M12.0,70.0 V96.0\"/></g></g></g></g></g>", "small": null}, "lunar-hub": {"label": "Lantern in the hub", "group": "Lunar New Year", "particles": null, "alt": "Project Sidewalk logo with red and gold sidewalk segments and a red lantern in the wheel hub", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#f2b632\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#9e1f23\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g><g><g transform=\"translate(648 648)\"><ellipse rx=\"78.9\" ry=\"73.4\" fill=\"#d7352b\"/><ellipse rx=\"40.8\" ry=\"73.4\" fill=\"none\" stroke=\"#a81f22\" stroke-width=\"6.8\"/><path stroke=\"#a81f22\" stroke-width=\"6.8\" d=\"M0,-73.4 V73.4\"/><rect x=\"-35.4\" y=\"-87.0\" width=\"70.7\" height=\"19.0\" rx=\"5.4\" fill=\"#f2b632\"/><rect x=\"-35.4\" y=\"68.0\" width=\"70.7\" height=\"19.0\" rx=\"5.4\" fill=\"#f2b632\"/></g></g>", "small": null}, "lunar-walk": {"label": "Red and gold sidewalk", "group": "Lunar New Year", "particles": null, "alt": "Project Sidewalk logo with red and gold sidewalk segments", "rec": false, "hat": false, "svg": "<use href=\"#ps-s1\" fill=\"#c8312b\" class=\"seg\" style=\"--i:2\"/><use href=\"#ps-s2\" fill=\"#f2b632\" class=\"seg\" style=\"--i:1\"/><use href=\"#ps-s3\" fill=\"#9e1f23\" class=\"seg\" style=\"--i:0\"/><g fill=\"#2d2a3f\"><use href=\"#ps-body\"/><use href=\"#ps-head\"/><g class=\"wheel\"><use href=\"#ps-w1\"/><use href=\"#ps-w2\"/></g></g>", "small": null}};
+const VB = '0 0 1296 1296', VB_PAD = '-80 -250 1456 1456';
+const LABEL_COLORS = ['#90C31F','#E679B6','#78B0EA','#F68D3E','#BE87D8','#FABF1C','#63C0AB'];
+const $ = (id) => document.getElementById(id);
+
+/**
+ * Returns the logo SVG markup for a variant.
+ * @param {string} id variant id in DATA
+ * @param {{loader?: boolean, anim?: boolean, small?: boolean, pad?: boolean, hidden?: boolean}} [o] loader spins the wheel,
+ *   anim sways the hat, small uses the small-size hat, pad uses the padded viewBox, hidden drops it from the a11y tree.
+ */
+function logo(id, o = {}) {
+  const v = DATA[id], cls = `logo${o.loader ? ' loader' : ''}${o.anim ? ' anim' : ''}`;
+  const a11y = o.hidden ? 'aria-hidden="true"' : `role="img" aria-label="${v.alt}${o.loader ? ', as the loading icon' : ''}${o.small ? ', at navbar size' : ''}"`;
+  return `<svg class="${cls}" viewBox="${o.pad ? VB_PAD : VB}" ${a11y}>${(o.small && v.small) || v.svg}</svg>`;
+}
+
+/* ---------- cards ---------- */
+const CARDS = {
+  xmas: [
+    ['santa-classic', 'The round-1 hat, raised and with a longer tail. The most recognisable at 28 px because the pompom sits clear of the head, behind it.', 'Sway: tail lifts, pompom lags.'],
+    ['santa-tall', 'A long stocking cap. The tip rises, folds over and hangs down behind the head, so the pompom swings at shoulder height.', 'Sway: the whole drop swings like a pendulum. The liveliest on the loader.'],
+    ['santa-cap', 'A short knitted cap with a wide cuff and the pompom on top. Calm, compact, and the least likely to collide with anything above the navbar.', 'Sway: only the pompom bobs.'],
+    ['santa-jaunty', 'Leans back, then kinks up to a pompom held high. More elf than Santa, with the most character of the five.', 'Sway: the upright tip waves, pompom lags.'],
+    ['santa-fluffy', 'Scalloped fur trim and an oversized pompom. Softest and most cartoonish. The scallops merge into a plain band at 28 px.', 'Sway: as the classic, with a heavier pompom.'],
+  ],
+  hal: [
+    ['witch-crooked', 'The tip bends back and hooks down. The crook gives it a clear silhouette at any size, and it trails the right way for a rider heading right.', 'Sway: the crooked tip nods.'],
+    ['witch-floppy', 'A slouchy cone on a wide wavy brim that droops at the back, with gold stars and a teal band. Friendlier, more storybook.', 'Sway: the short tip only. The brim is wide for the navbar, so its small size drops the stars.'],
+    ['witch-buckle', 'Tall and straight with a deep orange band and a big gold buckle. The classic costume hat. Tallest of the four, so it needs the most headroom.', 'Sway: the top third flexes.'],
+    ['witch-patched', 'Darker, with a ragged brim, two stitched patches and a bent tip. The most detail, and the detail is lost under about 100 px.', 'Sway: the bent tip nods.'],
+  ],
+  ny: [
+    ['party-stripes', 'Short pink cone, diagonal gold, white and blue stripes, gold pompom, gold rim. Tipped well back. The safest read as “party”.', 'Sway: the pompom wobbles.'],
+    ['party-dots', 'Blue with dots, three paper streamers flying back from the tip, and a white elastic strap down the cheek.', 'Sway: the streamers flutter. The strap disappears below 48 px.'],
+    ['party-fringe', 'Teal with a zig-zag, a ruff of colored pompoms round the base and a starburst of foil at the tip.', 'Sway: the starburst turns slightly.'],
+    ['party-crown', 'A gold paper crown with pink and blue tips, as pulled from a cracker. No cone at all, so no dunce cap.', 'No sway. Wide and low, so it is the clearest of the four at 28 px.'],
+  ],
+  idpd: [
+    ['idpd', 'The three sidewalk slabs in purple for one day, after #PurpleLightUp. Shown here on its own, as it would look on a date outside December.', 'Needs the SVG logo, since it recolors the slabs.'],
+    ['idpd-santa', '3 Dec falls inside the Christmas window, so the palette changes and the hat stays. Shown with the classic hat; any of the five works.', 'Palette and hat are independent layers. Try 3 Dec in the date box.'],
+  ],
+  pride: [
+    ['pride', 'Five slabs in the flag’s order, red at the back to green at the front, set on a charcoal backing so the flag’s field is part of the mark.', 'Needs the SVG logo. No hat, no particles.'],
+  ],
+  earth: [
+    ['earth-crack', 'Refinement 1: the everyday slab colors stay, and the sprout comes up through a hairline crack in the first slab. A labeler will read it as a surface problem in the making.', 'Overlay only, so it works on today’s PNG logo.'],
+    ['earth-bloom', 'Refinement 2: the round-1 green sidewalk, with the sprout grown taller and in flower. The flower nods on the large logo and the loader.', 'Needs the SVG logo for the green slabs.'],
+    ['earth', 'Round 1, unchanged, for comparison.', ''],
+  ],
+  lunar: [
+    ['lunar-pole', 'One large lantern on a bamboo pole carried in the trailing hand, hanging behind the rider like a parade lantern. Big enough to read, and it swings.', 'Overlay plus optional red and gold slabs.'],
+    ['lunar-pair', 'Two lanterns at different heights on a crossbar. Pairs are the traditional way to hang them. Busier, and the crossbar stands well above the logo’s box.', 'Same pole anchor. Both swing, out of step.'],
+    ['lunar-hub', 'A round lantern fills the wheel hub and the wheel turns around it. Nothing sticks out of the logo’s box, so it is the easiest to place.', 'The hub is a still white circle in every loader frame, so this is an overlay too.'],
+    ['lunar-walk', 'No prop: only the slabs change, to red, gold and deep red. The quietest option, and a base layer for the other three.', 'Needs the SVG logo.'],
+  ],
+};
+document.querySelectorAll('[data-cards]').forEach((grid) => {
+  grid.innerHTML = CARDS[grid.dataset.cards].map(([id, text, build], i) => {
+    const v = DATA[id], letter = String.fromCharCode(65 + i);
+    const alt = v.hat ? `<span class="alt">regular hat ${logo(id, { hidden: true })}</span>` : '';
+    return `<article class="card${v.rec ? ' rec' : ''}"><div class="tile">
+      <div class="pair"><figure>${logo(id, { anim: true })}<figcaption>Logo</figcaption></figure><figure>${logo(id, { loader: true, anim: true, hidden: true })}<figcaption>Loading icon</figcaption></figure></div>
+      <div class="navstrip">${logo(id, { small: true })}<span class="word">PROJECT SIDEWALK</span>${alt}</div></div>
+      <div class="cbody"><div class="row"><h4>${letter}. ${v.label}</h4>${v.rec ? '<span class="chip rec">★ My pick</span>' : ''}</div>
+      <p>${text}</p>${build ? `<p class="build">${build}</p>` : ''}
+      <button class="btn" type="button" data-preview="${id}" aria-label="Preview ${v.label} in the header">Preview in header</button></div></article>`;
+  }).join('');
+});
+
+/* ---------- navbar size comparison ---------- */
+const SIZE_IDS = ['none', 'santa-classic', 'witch-crooked', 'party-stripes', 'party-crown'];
+const sz = (id, o, px) => logo(id, { ...o, hidden: true }).replace('<svg ', `<svg width="${px}" height="${px}" `);
+$('sizerows').innerHTML = [
+  ['Small-size hat, logo’s own box (proposed)', { small: true }],
+  ['Regular hat, logo’s own box', {}],
+  ['Regular hat, padded viewBox: the logo shrinks', { pad: true }],
+].map(([name, o]) => `<tr><th scope="row">${name}</th>${SIZE_IDS.map((id) => `<td>${sz(id, o, 28)}</td>`).join('')}</tr>`).join('')
+  + `<tr><th scope="row">Small-size hat at 2× (56 px), to see the drawing</th>${SIZE_IDS.map((id) => `<td>${sz(id, { small: true }, 56)}</td>`).join('')}</tr>`;
+
+/* ---------- date rule ---------- */
+const LUNAR_NEW_YEAR = { 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3], 2031: [1, 23] };
+/** Returns the ids of every occasion active on the given local date. */
+function activeEggs(now) {
+  const y = now.getFullYear(), t = new Date(y, now.getMonth(), now.getDate());
+  const on = (m, d) => new Date(y, m - 1, d), plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const within = (a, b) => t >= a && t <= b, eggs = [];
+  if (within(on(12, 3), on(12, 3))) eggs.push('idpd');
+  if (within(on(12, 1), on(12, 25))) eggs.push('christmas');
+  if (t >= on(12, 26) || t <= on(1, 2)) eggs.push('newyear');
+  if (within(on(10, 15), on(10, 31))) eggs.push('halloween');
+  if (within(on(7, 20), on(7, 26))) eggs.push('pride');
+  if (within(on(4, 20), on(4, 22))) eggs.push('earth');
+  const l = LUNAR_NEW_YEAR[y]; if (l && within(plus(on(l[0], l[1]), -1), plus(on(l[0], l[1]), 2))) eggs.push('lunar');
+  return eggs;
+}
+const EGG_NAMES = { idpd: 'Day of Persons with Disabilities', christmas: 'Christmas', newyear: 'New Year', halloween: 'Halloween', pride: 'Disability Pride + ADA', earth: 'Earth Day', lunar: 'Lunar New Year' };
+function variantFor(eggs) {
+  if (eggs.includes('christmas')) return eggs.includes('idpd') ? 'idpd-santa' : 'santa-classic';
+  const map = { newyear: 'party-stripes', halloween: 'witch-crooked', pride: 'pride', earth: 'earth-crack', lunar: 'lunar-pole' };
+  return eggs.length ? map[eggs[0]] : 'none';
+}
+
+/* ---------- stage ---------- */
+let current = 'none', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOTES = { snow: 'slow snow', bats: 'five bats', confetti: 'confetti' };
+function show(id) {
+  current = id;
+  const v = DATA[id];
+  $('navlogo').innerHTML = logo(id, { small: $('hint').checked, hidden: true });
+  $('biglogo').innerHTML = logo(id, { anim: true, hidden: true });
+  $('loader').innerHTML = logo(id, { loader: true, anim: true, hidden: true });
+  $('site').setAttribute('aria-label', `Mock of the Project Sidewalk header, landing page and loading icon. ${v.alt}.`);
+  document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preview === id)));
+  $('stagenote').textContent = v.particles ? (reduced ? `Reduced motion: no ${NOTES[v.particles]}, no sway, still loading icon. The decoration stays.` : `Showing ${v.group}: ${v.label}, with ${NOTES[v.particles]} over the page.`)
+    : (id === 'none' ? 'Showing the everyday logo. Nothing is in season on this date.' : `Showing ${v.group}: ${v.label}. No particles for this one.`);
+  setFx(reduced ? null : v.particles);
+}
+const groups = {};
+Object.entries(DATA).forEach(([id, v]) => { (groups[v.group] ||= []).push(id); });
+$('pills').innerHTML = Object.entries(groups).map(([g, ids]) => `<div class="pg"><span>${g}</span><div>${ids.map((id) =>
+  `<button type="button" class="pill" data-preview="${id}" aria-pressed="false">${DATA[id].rec ? '★ ' : ''}${DATA[id].label}</button>`).join('')}</div></div>`).join('');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-preview]');
+  if (!b) return;
+  show(b.dataset.preview);
+  if (!b.classList.contains('pill')) $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+});
+
+function pretendDate() { const [y, m, d] = $('pretend').value.split('-').map(Number); return y ? new Date(y, m - 1, d) : new Date(); }
+function runDate(apply) {
+  const eggs = activeEggs(pretendDate());
+  $('picked').textContent = eggs.length ? eggs.map((e) => EGG_NAMES[e]).join(' + ') : 'nothing, the everyday logo';
+  if (apply) show(variantFor(eggs));
+}
+const today = new Date();
+$('pretend').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+$('pretend').addEventListener('change', () => runDate(true));
+$('follow').addEventListener('click', () => runDate(true));
+$('rm').checked = reduced;
+$('rm').addEventListener('change', (e) => { reduced = e.target.checked; document.documentElement.classList.toggle('rm', reduced); show(current); });
+$('hint').addEventListener('change', () => show(current));
+document.documentElement.classList.toggle('rm', reduced);
+
+/* ---------- particles: one canvas, never interactive ---------- */
+const cv = $('fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0, navH = 64, mode = null, parts = [], raf = 0, last = 0;
+const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
+function size() {
+  const r = $('stage').getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; navH = document.querySelector('.nav').offsetHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function seed() {
+  parts = [];
+  if (mode === 'snow') for (let i = 0; i < Math.round(W / 13); i++) parts.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(1, 2.7), vy: rnd(10, 26), ph: rnd(0, 6) });
+  if (mode === 'bats') for (let i = 0; i < 5; i++) parts.push({ x: rnd(0, W), y: rnd(20, H - 30), v: rnd(22, 44) * (i % 2 ? 1 : -1), ph: rnd(0, 6), s: rnd(.8, 1.3) });
+  if (mode === 'confetti') for (let i = 0; i < Math.round(W / 11); i++) parts.push({ x: rnd(0, W), y: rnd(-H, H), vy: rnd(28, 62), rot: rnd(0, 6), vr: rnd(-3, 3), c: pick(LABEL_COLORS), w: rnd(4, 7), h: rnd(7, 11), ph: rnd(0, 6) });
+}
+function setFx(m) {
+  mode = m; cancelAnimationFrame(raf); size(); ctx.clearRect(0, 0, W, H); seed();
+  if (mode) { last = 0; raf = requestAnimationFrame(tick); }
+}
+function tick(ts) {
+  const dt = last ? Math.min((ts - last) / 1000, .05) : 0; last = ts;
+  ctx.clearRect(0, 0, W, H);
+  if (mode === 'snow') for (const p of parts) {
+    p.ph += dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 7 * dt;
+    if (p.y > H + 4) { p.y = -4; p.x = rnd(0, W); }
+    ctx.fillStyle = p.y < navH ? '#9db1cc' : 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  if (mode === 'bats') for (const p of parts) {
+    p.ph += dt; p.x += p.v * dt;
+    if (p.x > W + 20) p.x = -20; if (p.x < -20) p.x = W + 20;
+    const y = p.y + Math.sin(p.ph * 1.3) * 10, f = .35 + .65 * Math.abs(Math.sin(p.ph * 7));
+    ctx.save(); ctx.translate(p.x, y); ctx.scale(p.s, p.s); ctx.fillStyle = y < navH ? '#5b3a8c' : '#cbb6ee';
+    ctx.beginPath(); ctx.moveTo(-12, 0); ctx.quadraticCurveTo(-7, -9 * f, -2, -2); ctx.lineTo(-1.5, -5); ctx.lineTo(0, -3); ctx.lineTo(1.5, -5); ctx.lineTo(2, -2);
+    ctx.quadraticCurveTo(7, -9 * f, 12, 0); ctx.quadraticCurveTo(8, -1, 6, 3); ctx.quadraticCurveTo(3, 1, 0, 4); ctx.quadraticCurveTo(-3, 1, -6, 3); ctx.quadraticCurveTo(-8, -1, -12, 0);
+    ctx.fill(); ctx.restore();
+  }
+  if (mode === 'confetti') for (const p of parts) {
+    p.ph += dt * 2; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 14 * dt; p.rot += p.vr * dt;
+    if (p.y > H + 10) { p.y = -10; p.x = rnd(0, W); }
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.ph)); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  }
+  raf = requestAnimationFrame(tick);
+}
+addEventListener('resize', () => { if (mode) { size(); seed(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (mode) { last = 0; raf = requestAnimationFrame(tick); } });
+
+runDate(true);
+</script>
+</body>
+</html>
