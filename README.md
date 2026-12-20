@@ -92,6 +92,11 @@ Five icons for the mobility aids in our research on personalized accessibility m
 
 <img src="Icons/MobilityAids/MobilityAids_Preview.png" width="600" alt="Five line icons in a row: a walking cane, a walker, a mobility scooter, a manual wheelchair and a motorized wheelchair">
 
+# Wild Finds patch
+The numbered badge for Wild Finds, our social-media series of striking sidewalk problems found by the community. The patch for each find, its generator and the design history are in [WildFinds](WildFinds).
+
+<img src="WildFinds/wild-finds-patch-001.png" width="160" alt="Wild Finds No. 001 patch: the Project Sidewalk wheelchair rider in a sun hat, looking through a spyglass, with a WILD FINDS banner and a No. 001 tab">
+
 # Acknowledgments
 Original logos and branding vision by the amazing [Rachael Marr](https://www.rachaelmarr.com/). 
 
