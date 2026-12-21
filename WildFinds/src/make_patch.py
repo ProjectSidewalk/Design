@@ -14,10 +14,11 @@ Usage:
     python3 WildFinds/src/make_patch.py 1 2          # writes WildFinds/wild-finds-patch-001.svg/.png and -002
     python3 WildFinds/src/make_patch.py 7 --png 400  # the PNG at 400 px wide
 
-From other code (the social-media card generator imports it from a checkout of this repo):
+From other code (the social-media repo's cards/assets/make_wild_finds_patch.py loads it this way, once, to copy
+the patch into that repo; its cards render from the copy):
     spec = importlib.util.spec_from_file_location("wf_patch", DESIGN / "WildFinds/src/make_patch.py")
     ...
-    svg = wf_patch.patch_svg(1)
+    svg = wf_patch.patch_svg(1, embed_font=True, standalone=False)
 """
 import argparse
 import base64

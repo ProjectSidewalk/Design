@@ -24,8 +24,11 @@ is on the patch.
 | `src/fonts/Raleway-ExtraBold.woff2` | Raleway, SIL Open Font License 1.1 |
 | `ideation/` | Round 6 riffs (`round6-patch*.png`, `round6-notes.md`) and the picked design on the first two cards |
 
-The social-media repo's card generator imports `src/make_patch.py` from a checkout of this repo, so a change here
-changes every card rendered after it. Earlier rounds (1–5: logos, card layouts, the safari theme) live in the
+This is the patch's source of truth. The social-media repo's card generator does not import it at render time:
+its `cards/assets/make_wild_finds_patch.py` copies `patch_svg()`'s output (with the number left as a placeholder)
+into that repo and records the commit here it came from, so its cards render from that repo alone. A change here
+reaches cards only after that script is run again and the copy is committed there; commit the change here first,
+since the script refuses a checkout with uncommitted changes to the patch's inputs. Earlier rounds (1–5: logos, card layouts, the safari theme) live in the
 social-media repo's `series/review/`, which is not tracked.
 
 ## How the design was picked (December 2026)
