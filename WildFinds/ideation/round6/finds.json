@@ -1,0 +1,116 @@
+{
+ "chicago-il:24566": {
+  "crop": "cards/cache/chicago-il/24566.png",
+  "size": [
+   1093,
+   729
+  ],
+  "marker": [
+   0.49954254345837146,
+   0.5006858710562414
+  ],
+  "label_type": "Obstacle",
+  "type_name": "Obstacle in Path",
+  "severity": 3,
+  "place": "Chicago, Illinois",
+  "date": "Photo Jun 2021",
+  "credit": "Image \u00a9 Google Street View",
+  "link": "chicago.projectsidewalk.org/label/24566",
+  "human_agree": 8
+ },
+ "cliffside-park-nj:24995": {
+  "crop": "cards/cache/cliffside-park-nj/24995.png",
+  "size": [
+   1440,
+   960
+  ],
+  "marker": [
+   0.525,
+   0.50625
+  ],
+  "label_type": "Obstacle",
+  "type_name": "Obstacle in Path",
+  "severity": 3,
+  "place": "Cliffside Park, New Jersey",
+  "date": "Photo Nov 2022",
+  "credit": "Image \u00a9 Google Street View",
+  "link": "cliffside.projectsidewalk.org/label/24995",
+  "human_agree": 6
+ },
+ "cdmx:43205": {
+  "crop": "cards/cache/cdmx/43205.png",
+  "size": [
+   1440,
+   960
+  ],
+  "marker": [
+   0.5,
+   0.4995366079703429
+  ],
+  "label_type": "SurfaceProblem",
+  "type_name": "Surface Problem",
+  "severity": 3,
+  "place": "Mexico City, Mexico",
+  "date": "Photo Jan 2022",
+  "credit": "Image \u00a9 Google Street View",
+  "link": "cdmx.projectsidewalk.org/label/43205",
+  "human_agree": 1
+ },
+ "burnaby:1804": {
+  "crop": "cards/cache/burnaby/1804.png",
+  "size": [
+   1440,
+   960
+  ],
+  "marker": [
+   0.4997269251774986,
+   0.5004095004095004
+  ],
+  "label_type": "Obstacle",
+  "type_name": "Obstacle in Path",
+  "severity": 3,
+  "place": "Burnaby, Canada",
+  "date": "Photo Apr 2023",
+  "credit": "Image \u00a9 Google Street View",
+  "link": "burnaby.projectsidewalk.org/label/1804",
+  "human_agree": 2
+ },
+ "santiago-chile:25492": {
+  "crop": "cards/cache/santiago-chile/25492.png",
+  "size": [
+   1440,
+   960
+  ],
+  "marker": [
+   0.41805555555555557,
+   0.31666666666666665
+  ],
+  "label_type": "Obstacle",
+  "type_name": "Obstacle in Path",
+  "severity": 3,
+  "place": "Santiago, Chile",
+  "date": "Photo Jun 2024",
+  "credit": "Image \u00a9 Google Street View",
+  "link": "santiago.projectsidewalk.org/label/25492",
+  "human_agree": 1
+ },
+ "st-louis-mo:7964": {
+  "crop": "cards/cache/st-louis-mo/7964.png",
+  "size": [
+   1440,
+   960
+  ],
+  "marker": [
+   0.6013888888888889,
+   0.48333333333333334
+  ],
+  "label_type": "SurfaceProblem",
+  "type_name": "Surface Problem",
+  "severity": 3,
+  "place": "St. Louis, Missouri",
+  "date": "Photo Jun 2022",
+  "credit": "Image \u00a9 Google Street View",
+  "link": "st-louis.projectsidewalk.org/label/7964",
+  "human_agree": 2
+ }
+}
